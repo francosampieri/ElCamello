@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConjuntoPropuestas from '../components/ConjuntoPropuestas.astro';
+
+export const prerender = false;
+---
+
+<BaseLayout title="Revisión de propuestas · El Camello">
+  <h1>Revisión editorial</h1>
+  <ConjuntoPropuestas revision />
+</BaseLayout>

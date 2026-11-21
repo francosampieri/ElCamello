@@ -62,15 +62,17 @@ El registro es un cache local. Si falta después de clonar o cambiar de equipo, 
 
 ## Roadmap de Changes
 
-El índice completo está en [CHANGES.md](CHANGES.md): **13 changes en cinco fases**. La dirección visual y el prototipo se trabajan temprano, como parte central del producto.
+El índice completo de [CHANGES.md](CHANGES.md) reúne **14 changes en cinco fases**. C-03 establece la dirección inicial y su prototipo. C-12 lleva esa identidad al sitio integrado y revisa la experiencia con Franco.
 
 - C-01: cimientos.
 - C-02 a C-05: contenido, dirección visual, medios y estructura.
 - C-06 a C-09: secciones y páginas de la experiencia.
-- C-10 a C-12: revisión, integración/SEO y verificación.
-- C-13: publicación y entrega.
+- C-10 y C-11: revisión editorial, integración funcional y SEO.
+- C-12: diseño integral y movimiento.
+- C-13: verificación integral y ajustes.
+- C-14: publicación y entrega.
 
-Cadena estructural de ocho changes: `C-01 → C-03 → C-04 → C-09 → C-10 → C-11 → C-12 → C-13`. No es una estimación temporal ni permite omitir las otras ramas. Consultar en el índice todas las dependencias y el ownership; C-11 integra la composición final de la principal.
+La cadena estructural de nueve changes es `C-01 → C-03 → C-04 → C-09 → C-10 → C-11 → C-12 → C-13 → C-14`. Consultar las demás dependencias en el índice. C-11 integra la principal y su navegación. C-12 define el acabado visual.
 
 **Primer change:** C-01, nombre CLI `foundation-setup`, rama `feature/change_1`. Los IDs documentales C-01, C-02, etc. corresponden a ramas `feature/change_1`, `feature/change_2`, etc.; no son los nombres kebab-case usados por OpenSpec.
 
@@ -104,4 +106,4 @@ Estas reglas fueron confirmadas con Franco. Complementan las instrucciones activ
 6. Presentar cambios, comprobaciones y pendientes. Commits, pushes y merges necesitan autorización explícita. Archivar mediante `/opsx:archive <nombre>` cuando se solicite y se cumplan sus instrucciones; archivar no implica autorización para Git.
 7. Actualizar autónomamente documentación y estado a partir de hechos verificados y decisiones aprobadas, comunicar el resultado y consultar solo las dudas o riesgos indicados en las reglas 3, 11 y 12. Mantener sincronizados `AGENTS.md`/`CLAUDE.md` y conservar en memoria las decisiones y el próximo paso.
 
-Este documento no inicia un change, no crea ramas y no autoriza publicar el sitio. La configuración externa de publicación se prepara para revisión antes de ejecutarla, conforme a C-13 y la gobernanza aplicable.
+Este documento no inicia un change, no crea ramas y no autoriza publicar el sitio. La configuración externa de publicación se prepara para revisión antes de ejecutarla, conforme a C-14 y la gobernanza aplicable.

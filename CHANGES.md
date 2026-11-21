@@ -10,7 +10,7 @@
 
 Cada change se trabaja en su propia rama `feature/change_x`, usando su número sin cero inicial: C-01 → `feature/change_1`, C-02 → `feature/change_2`. Comprobar rama y cambios existentes antes de escribir artifacts o implementación; no mezclar ni descartar trabajo previo. **Nunca commitear, pushear ni mergear sin pedido o confirmación explícita de Franco.** Ver [las reglas del proyecto](AGENTS.md).
 
-1. Identificar el change y consultar `openspec list --json` y, cuando exista, `openspec status --change "<nombre>" --json`. Comprobar que sus dependencias estén implementadas y verificadas; el CLI es la fuente de estado real. Los checks de este índice describen el plan, no sustituyen al CLI.
+1. Identificar el change y consultar `openspec list --json` y, cuando exista, `openspec status --change "<nombre>" --json`. Al implementar, comprobar que las dependencias técnicas estén verificadas. El CLI refleja el estado vigente de los artifacts.
 2. Leer los archivos y secciones de la KB indicados en «Leer antes». Revisar los pendientes asociados y distinguir decisiones aprobadas de propuestas técnicas.
 
 3. Ejecutar `/opsx:propose <nombre-del-change>`, usando el nombre kebab-case de su ficha. Completar allí especificaciones, decisiones y tareas; resolver con Franco las decisiones materiales todavía abiertas.
@@ -19,7 +19,9 @@ Cada change se trabaja en su propia rama `feature/change_x`, usando su número s
 
 Este roadmap cubre el lanzamiento en español de la principal y cuatro páginas de propuestas. Conserva Astro, TypeScript, CSS estándar, React selectivo, contenido compartido en TypeScript y fotografías seleccionadas dentro del repositorio. Los originales quedan fuera. Agenda, analítica, cuentas, CMS, reservas automáticas y pagos no son dependencias del lanzamiento.
 
-Al 20/11/2026, C-01 a C-06 están archivados y sus requisitos están en las especificaciones principales. C-07 a C-13 siguen pendientes. Consultar el CLI para recuperar el estado vigente.
+Al 21/11/2026, C-01 a C-07 están archivados y sus requisitos están en las especificaciones principales. C-08 a C-14 están planificados. Consultar el CLI para recuperar el estado vigente.
+
+En registros históricos como el archivo de C-03, C-12 designaba la verificación integral (ahora C-13) y C-13 designaba la publicación (ahora C-14).
 
 La dirección visual inicial es parte central del producto y se valida temprano. Los efectos concretos, las tipografías y la distribución de videos se deciden mediante pruebas; no se presupone 3D, contracción de portada, Cloudinary ni una librería. Solo se usan recursos gratuitos. El objetivo expresado de un mes a un mes y medio orienta la priorización, sin convertir este grafo en una estimación temporal.
 
@@ -49,8 +51,9 @@ C-01 foundation-setup
             │
             └── C-10 revision-editorial-y-aprobacion-de-medios (+ C-06, C-07, C-08)
                 └── C-11 integracion-general-y-seo
-                    └── C-12 verificacion-integral-y-ajustes
-                        └── C-13 publicacion-y-entrega
+                    └── C-12 diseno-integral-y-movimiento
+                        └── C-13 verificacion-integral-y-ajustes
+                            └── C-14 publicacion-y-entrega
 ```
 
 C-04 y C-05 requieren **C-02 y C-03**. C-06 a C-09 requieren **C-04 y C-05**. C-10 requiere **C-06, C-07, C-08 y C-09**. Los materiales y aprobaciones humanas son condiciones adicionales explícitas dentro del scope, no changes técnicos imaginarios.
@@ -84,21 +87,24 @@ GATE 5: C-10 ✓
   → C-11 integracion-general-y-seo                      [Agente A]
 
 GATE 6: C-11 ✓
-  → C-12 verificacion-integral-y-ajustes                 [Agente B]
+  → C-12 diseno-integral-y-movimiento                    [Agente B + Franco]
 
 GATE 7: C-12 ✓
-  → C-13 publicacion-y-entrega                          [Agente A + Franco]
+  → C-13 verificacion-integral-y-ajustes                 [Agente B]
+
+GATE 8: C-13 ✓
+  → C-14 publicacion-y-entrega                          [Agente A + Franco]
 ```
 
-Hay ocho puntos de sincronización, tres aperturas de paralelismo y un límite sugerido de tres agentes simultáneos. En GATE 3, C-09 puede ocupar el lugar de otra rama si el material ya está listo; esperar un agente libre no constituye una dependencia técnica de C-06.
+Hay nueve puntos de sincronización, tres aperturas de paralelismo y un límite sugerido de tres agentes simultáneos. En GATE 3, C-09 puede ocupar el lugar de otra rama si el material ya está listo. La disponibilidad de agente es una condición de planificación.
 
-### Camino crítico (8 changes — mínimo irreducible)
+### Camino crítico (9 changes — mínimo irreducible)
 
 ```text
-C-01 → C-03 → C-04 → C-09 → C-10 → C-11 → C-12 → C-13
+C-01 → C-03 → C-04 → C-09 → C-10 → C-11 → C-12 → C-13 → C-14
 ```
 
-Es una cadena de ocho unidades dependientes bajo la comparación estructural de unidades, no un cálculo de duración. Hay cadenas de la misma longitud pasando por C-02, C-05 o C-06 a C-08. **Los trece changes son necesarios para el alcance acordado**: la cadena no permite omitir las ramas que convergen en C-10. No se suman tiempos ficticios; el material de portada y la aprobación de la dueña pueden determinar el plazo real. La programación de tres agentes requiere nueve tandas en el ejemplo siguiente.
+El camino contiene nueve unidades dependientes. Hay cadenas de la misma longitud pasando por C-02, C-05 o C-06 a C-08. Los catorce changes abarcan el lanzamiento, incluidas las ramas que convergen en C-10. El material de portada y la aprobación de la dueña pueden determinar el plazo real. La distribución de tres agentes usa diez tandas en el ejemplo siguiente.
 
 ### Plan óptimo con 3 agentes
 
@@ -113,10 +119,11 @@ Distribución inicial por responsabilidad, ajustable a tamaños reales y disponi
 | 5 | — | C-09 | — |
 | 6 | — | — | C-10, con validación humana |
 | 7 | C-11 | — | — |
-| 8 | — | C-12 | — |
-| 9 | C-13, con Franco | — | — |
+| 8 | — | C-12, con revisión de Franco | — |
+| 9 | — | C-13 | — |
+| 10 | C-14, con Franco | — | — |
 
-C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es dueño de la integración final de `src/pages/index.astro`; no se permite que las cuatro ramas editen simultáneamente ese archivo. La atención de pendientes, el pedido temprano de tomas y la revisión parcial de contenidos pueden continuar mientras se desarrolla, sin dar por completado C-10 anticipadamente.
+C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra los componentes en `src/pages/index.astro` y conecta el recorrido. C-12 trabaja sobre esa base para definir el acabado visual, el ritmo y las transiciones. La atención de pendientes, el pedido de tomas y la revisión previa de contenidos pueden continuar en paralelo.
 
 ---
 
@@ -214,7 +221,7 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
   - Construir los componentes de presentación textual y El Parador: fortalezas, instalaciones y actividades, con estructura de contenido centralizada. Mantener la presentación después de portada y El Parador antes de propuestas.
   - Implementar la galería o recurso de scroll seleccionado en C-03 con fotografías optimizadas, rótulos y alternativas táctiles. Mantener información y contacto accesibles si el efecto no puede ejecutarse.
   - Mostrar habitaciones dentro de instalaciones y tratar el pernocte como posibilidad adicional. Identificar estacionalidad y excluir afirmaciones pendientes sobre fútbol, aptitud universal o personal.
-  - Verificar la identificación de espacios, lectura y navegación en móvil/desktop y los estados de la interacción elegida. Entregar componentes aislados; la composición definitiva de la principal queda para C-11.
+  - Verificar la identificación de espacios, lectura y navegación en móvil y escritorio y los estados de la interacción elegida. Entregar componentes aislados para la integración funcional de C-11 y el acabado visual de C-12.
 - **Dependencias**: C-04, C-05
 - **Governance**: MEDIO
 - **Leer antes**:
@@ -224,7 +231,7 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
   - [06 — Funcionalidades](knowledge-base/06_funcionalidades.md) § «US-002 — Comprender el lugar y sus posibilidades».
 
 ### [C-07] `propuestas-y-paginas-de-detalle`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` implementado, verificado y archivado. Ver [verificación de C-07](openspec/changes/archive/2026-11-21-propuestas-y-paginas-de-detalle/verification.md).
 - **Scope**:
   - Implementar los cuatro previews y una estructura reutilizable de detalle que produzca las páginas de empresas, cumpleaños adultos, infantiles y encuentros de primaria organizados por padres.
   - Reutilizar registros TypeScript para resumen, descripción, incluidos, opcionales, condiciones, medios y FAQs de cada página. Preparar entradas directas comprensibles sin pasar por la principal.
@@ -272,7 +279,7 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
 
 ---
 
-## FASE 3 — Consolidación, aprobación y calidad
+## FASE 3 — Integración, diseño y verificación
 
 ### [C-10] `revision-editorial-y-aprobacion-de-medios`
 - **Estado**: `[ ]` pendiente
@@ -293,7 +300,7 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
 ### [C-11] `integracion-general-y-seo`
 - **Estado**: `[ ]` pendiente
 - **Scope**:
-  - Integrar los componentes de la principal en su orden acordado y ajustar continuidad entre secciones, transiciones, navegación y las cuatro páginas de detalle. Centralizar aquí los cambios de composición de `src/pages/index.astro`.
+  - Integrar los componentes de la principal en el orden acordado en `src/pages/index.astro`. Conectar navegación, anclas y páginas de detalle para que el recorrido sea completo desde cualquier entrada. Entregar esa base para el acabado visual de C-12.
   - Preparar títulos, descripciones, imágenes de presentación y URLs canónicas con datos aprobados; confirmar el dominio de PA-12 antes de generar el sitemap y configurar las indicaciones de indexación del entorno real.
   - Verificar contenido útil en HTML, enlaces entre páginas/anclas y una salida para rutas inexistentes. Mantener correcto el acceso directo a cada propuesta y la reutilización de información.
   - Comprobar que imágenes y videos sigan sus estrategias aprobadas y que el sitio no incorpore scripts de medición, feeds, formularios o servicios no acordados.
@@ -306,15 +313,28 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
   - [07 — Flujos principales](knowledge-base/07_flujos_principales.md) § «Flujo 2: Entrada directa a una propuesta».
   - [08 — Arquitectura propuesta](knowledge-base/08_arquitectura_propuesta.md) § «Componentes y comportamiento» y «Despliegue y mantenimiento».
 
-### [C-12] `verificacion-integral-y-ajustes`
+### [C-12] `diseno-integral-y-movimiento`
+- **Estado**: `[ ]` planificado, pendiente de propose
+- **Scope**:
+  - Comparar con Franco dos direcciones visuales aplicadas a portada, Presentación y El Parador con el mismo contenido y medios disponibles. Mostrar composición e interacción en móvil y escritorio, explicar los tradeoffs y registrar la elección antes de extenderla.
+  - Aplicar la dirección elegida a la principal y las cuatro páginas de propuesta. Afinar jerarquía, composición fotográfica, ritmo, transiciones y comportamiento de las galerías donde ayuden al recorrido. Mantener la identidad Aventura, el contenido aprobado, las rutas y las consultas existentes.
+  - Comprobar lectura, toque, teclado, foco y alternativas con movimiento reducido o scripts de efectos desactivados. Revisar en navegador encuadres, peso añadido y estabilidad. Registrar evidencias para la verificación integral de C-13.
+- **Dependencias**: C-11
+- **Governance**: MEDIO
+- **Leer antes**:
+  - [01 — Visión y objetivos](knowledge-base/01_vision_y_objetivos.md) § «Evaluación del resultado».
+  - [08 — Arquitectura propuesta](knowledge-base/08_arquitectura_propuesta.md) § «Componentes y comportamiento».
+  - [11 — Identidad visual](knowledge-base/11_identidad_visual.md).
+
+### [C-13] `verificacion-integral-y-ajustes`
 - **Estado**: `[ ]` pendiente
 - **Scope**:
   - Ejecutar recorridos completos desde principal y enlaces directos en los dispositivos acordados: propuesta, información, contacto general/contextual y navegación de retorno. Comprobar enlaces de WhatsApp reales en móvil y desktop.
-  - Revisar carga inicial, encuadres, legibilidad, estabilidad, interacción táctil, foco, scroll y fluidez con medios finales; corregir causas concretas y registrar resultados respecto de los criterios definidos en C-03.
+  - Revisar carga inicial, encuadres, legibilidad, estabilidad, interacción táctil, foco, scroll y fluidez con medios finales. Corregir causas concretas y registrar resultados tomando como referencia los criterios de C-03 y las evidencias visuales de C-12.
   - Probar alternativas ante video/imagen fallidos y movimiento no disponible, pausa fuera de vista y selección de una sola variante de video. Confirmar que no sea obligatorio completar el recorrido animado para consultar.
   - Ejecutar tipos, build y pruebas relevantes. Si se corrige comportamiento existente, capturar baseline y aplicar el ciclo TDD correspondiente; una corrección puramente editorial no exige un test que repita el texto.
   - Revalidar páginas afectadas por correcciones y la aprobación editorial cuando cambie un hecho o medio. Presentar el sitio integrado a Franco y la dueña y cerrar observaciones antes de publicar; preparar el candidato con pendientes bloqueantes resueltos, sin imponer puntuaciones técnicas inventadas.
-- **Dependencias**: C-11
+- **Dependencias**: C-12
 - **Governance**: MEDIO
 - **Leer antes**:
   - [01 — Visión y objetivos](knowledge-base/01_vision_y_objetivos.md) § «Evaluación del resultado».
@@ -327,7 +347,7 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
 
 ## FASE 4 — Publicación y entrega
 
-### [C-13] `publicacion-y-entrega`
+### [C-14] `publicacion-y-entrega`
 - **Estado**: `[ ]` pendiente
 - **Scope**:
   - Verificar dominio, accesos, configuración y condiciones vigentes del alojamiento previsto. Preparar el cambio concreto de publicación y su revisión antes de modificar DNS, accesos o configuración externa, conforme a la autorización y gobernanza aplicables.
@@ -335,7 +355,7 @@ C-06 a C-09 producen componentes o módulos con ownership separado. C-11 es due�
   - Comprobar URLs canónicas, sitemap y acceso de buscadores en producción; realizar la preparación/solicitud de indexación contemplada usando accesos autorizados. No instalar analítica ni garantizar que Google indexe inmediatamente.
   - Registrar configuración, comandos, ubicación de medios, responsables y procedimiento para preparar, revisar y publicar cambios; mantener credenciales privadas fuera de la documentación versionada.
   - Entregar a Franco y la dueña el recorrido final y confirmar el inicio operativo del sitio. Conservar un procedimiento de reversión del despliegue acordado con el proveedor, sin mover o borrar datos ajenos ni originales.
-- **Dependencias**: C-12
+- **Dependencias**: C-13
 - **Governance**: ALTO
 - **Leer antes**:
   - [02 — Descripción general](knowledge-base/02_descripcion_general.md) § «Integraciones externas».

@@ -1,0 +1,17 @@
+---
+import FichaPropuesta from '../../components/FichaPropuesta.astro';
+import { resolverRutasPublicas } from '../../data/contenido.ts';
+
+export function getStaticPaths() {
+  const { destinos, problemas } = resolverRutasPublicas();
+  for (const { tipo, slug, ids } of problemas) {
+    const estado = tipo === 'slug-invalido' ? 'inválido' : 'duplicado';
+    console.warn(`Slug público ${estado} ${JSON.stringify(slug)} para ${ids.join(', ')}.`);
+  }
+  return destinos.map(({ id, slug }) => ({ params: { slug }, props: { id } }));
+}
+
+const { id } = Astro.props;
+---
+
+<FichaPropuesta id={id} />

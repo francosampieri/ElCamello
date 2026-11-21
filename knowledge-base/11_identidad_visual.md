@@ -25,6 +25,8 @@ La proporción **60–30–10** es una guía visual para crema, naranja y petró
 - **C-04:** usar los encuadres del prototipo como referencia para seleccionar medios y pedir tomas con un punto de interés reconocible en móvil y escritorio. Revisar el espacio de lectura de los textos.
 - **C-05:** trasladar los roles de color y tipografía a variables CSS comunes y comprobar estados normales, activos y de foco.
 - **C-09:** aplicar la dirección elegida a la portada definitiva. Revalidar contraste y encuadre cuando estén las tomas en ambos formatos. El montaje y las transiciones mantienen su etapa de evaluación.
-- **C-12:** comprobar lectura, foco, gesto y adaptación en dispositivos físicos y con la red registrada. Los presupuestos cuantitativos siguen en PA-14.
+- **C-11:** integrar el recorrido funcional de la principal y sus enlaces a las propuestas. Sobre esa base se trabaja la composición visual.
+- **C-12:** comparar dos direcciones de la portada a El Parador, pasando por Presentación, con el mismo contenido y medios disponibles. Revisar con Franco el resultado en móvil y escritorio y registrar aquí la dirección elegida, las reglas de composición y los patrones de movimiento antes de extenderlos a todo el sitio. Las vistas técnicas previas son referencia de funcionamiento.
+- **C-13:** comprobar recorridos completos, lectura, foco, gesto y adaptación en dispositivos físicos y con la red registrada. Los presupuestos cuantitativos siguen en PA-14.
 
 Ver el [registro de C-03](../openspec/changes/archive/2026-11-20-direccion-visual-y-prototipo/revision-visual.md) y [preguntas abiertas](10_preguntas_abiertas.md).

@@ -27,10 +27,10 @@ export const medios: readonly Medio[] = [
   foto('relieve-montana', 'Relieve montañoso y árboles bajo el cielo de Cacheuta', originales + 'Paisaje/_DSC0119.jpg', 'Entorno para El Parador, sin atribuir un nombre al cerro.'),
 ];
 
-export function resolverFoto(id: string) {
-  const medio = medios.find(item => item.id === id && item.recurso.tipo === 'imagen');
+export function resolverFoto(id: string, fuente: readonly Medio[] = medios) {
+  const medio = fuente.find(item => item.id === id && item.recurso.tipo === 'imagen');
   const alt = medio?.unidades.textoAlternativo;
-  if (medio && alt?.estado === 'confirmado') {
-    return { referencia: medio.recurso.referencia, textoAlternativo: alt.valor };
+  if (medio && alt?.estado === 'confirmado' && alt.valor.trim()) {
+    return { referencia: medio.recurso.referencia, textoAlternativo: alt.valor, contexto: medio.unidades.contexto };
   }
 }

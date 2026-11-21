@@ -1,0 +1,66 @@
+---
+import FotoPropuesta from './FotoPropuesta.astro';
+import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
+import { catalogo, leerPropuesta, resolverRutasPublicas, rutasDeRevision } from '../data/contenido.ts';
+import { archivoFoto } from '../data/fotos-propuestas.ts';
+
+interface Props {
+  revision?: boolean;
+}
+
+const revision = Boolean(Astro.props.revision && import.meta.env.DEV);
+const rutas = revision ? rutasDeRevision() : resolverRutasPublicas().destinos;
+const bloques = catalogo.propuestas.flatMap(({ id }) => {
+  const ficha = leerPropuesta(id, { revision, existeFoto: referencia => Boolean(archivoFoto(referencia)) });
+  const titulo = ficha?.titulo ?? ficha?.publico;
+  if (!ficha || !titulo) return [];
+  return [{ ficha, titulo, href: rutas.find(ruta => ruta.id === id)?.href }];
+});
+---
+
+<section id="propuestas" aria-labelledby="titulo-propuestas" tabindex="-1">
+  <h2 id="titulo-propuestas">Propuestas</h2>
+  <ul class="propuestas">
+    {bloques.map(({ ficha, titulo, href }) => (
+      <li>
+        {ficha.fotos[0] && <FotoPropuesta foto={ficha.fotos[0]} sizes="(min-width: 48rem) 45vw, 90vw" />}
+        <h3>{titulo.valor}</h3>
+        {ficha.titulo && ficha.publico && <p class="publico">{ficha.publico.valor}</p>}
+        {revision && [titulo, ficha.publico, ficha.resumen].some(unidad => unidad?.estado === 'provisional') && (
+          <p class="estado">Textos de ejemplo para revisar</p>
+        )}
+        {ficha.resumen && <p>{ficha.resumen.valor}</p>}
+        {href && <a href={href} aria-label={'Ver propuesta · ' + titulo.valor}>Ver propuesta</a>}
+      </li>
+    ))}
+    <li class="personalizada">
+      {revision ? (
+        <ConsultaWhatsApp ambito={{ tipo: 'personalizado' }} etiqueta="Armá tu propuesta" revision />
+      ) : (
+        <>
+          <h3>Armá tu propuesta</h3>
+          <ConsultaWhatsApp ambito={{ tipo: 'personalizado' }} etiqueta="Consultar por WhatsApp" />
+        </>
+      )}
+    </li>
+  </ul>
+</section>
+
+<style>
+  h2 { font-size: clamp(1.7rem, 4vw, 2.65rem); margin: 0 0 1rem; }
+  .propuestas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--energia); min-width: 0; }
+  h3 { margin: .25rem 0; line-height: 1.2; font-size: clamp(1.15rem, 3vw, 1.6rem); overflow-wrap: anywhere; }
+  p { margin: .5rem 0; }
+  .publico { font-weight: 650; }
+  .estado { color: var(--energia); font-size: .9rem; }
+  a { display: inline-flex; align-items: center; min-block-size: 44px; text-underline-offset: .2em; }
+  .personalizada { grid-column: 1 / -1; }
+</style>

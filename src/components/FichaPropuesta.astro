@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FotoPropuesta from './FotoPropuesta.astro';
+import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
+import { leerPropuesta, rutaRevisionPropuestas } from '../data/contenido.ts';
+import { archivoFoto } from '../data/fotos-propuestas.ts';
+
+interface Props {
+  id: string;
+  revision?: boolean;
+}
+
+const { id } = Astro.props;
+const revision = Boolean(Astro.props.revision && import.meta.env.DEV);
+const ambito = { tipo: 'propuesta', id } as const;
+const ficha = leerPropuesta(id, { revision, existeFoto: referencia => Boolean(archivoFoto(referencia)) });
+if (!ficha) throw new Error('No se encontró la propuesta ' + id);
+
+const titulo = (ficha.titulo ?? ficha.publico)?.valor ?? 'Propuesta en revisión';
+const descripcion = ficha.descripcion ?? ficha.resumen;
+const servicios = [
+  { id: 'incluidos', etiqueta: 'Incluidos', unidad: ficha.incluidos },
+  { id: 'opcionales', etiqueta: 'Opcionales', unidad: ficha.opcionales },
+];
+const condiciones = [
+  { etiqueta: 'Duración y horario', unidad: ficha.duracion },
+  { etiqueta: 'Capacidad', unidad: ficha.capacidad },
+];
+const etiquetasEditoriales: Record<string, string> = {
+  titulo: 'Título', slug: 'URL pública', publico: 'Público', resumen: 'Resumen',
+  descripcion: 'Descripción', incluidos: 'Incluidos', opcionales: 'Opcionales',
+  duracion: 'Duración y horario', capacidad: 'Capacidad', medios: 'Fotos',
+  precio: 'Precio', contenido: 'Pregunta frecuente', mensajeWhatsApp: 'Mensaje de WhatsApp',
+};
+const ejemplo = 'Ejemplo para revisar';
+---
+
+<BaseLayout title={titulo + ' · El Camello'}>
+  <article class="ficha">
+    <header>
+      <h1>{titulo}</h1>
+      {ficha.titulo?.estado === 'provisional' && <small>Título de ejemplo para revisar</small>}
+      {ficha.titulo && ficha.publico && (
+        <p class="publico">{ficha.publico.valor}{ficha.publico.estado === 'provisional' && <small>{ejemplo}</small>}</p>
+      )}
+      {descripcion && <p>{descripcion.valor}{descripcion.estado === 'provisional' && <small>{ejemplo}</small>}</p>}
+    </header>
+
+    <div class="servicios">
+      {servicios.map(({ id, etiqueta, unidad }) => unidad && unidad.valor.length > 0 && (
+        <section aria-labelledby={id}>
+          <h2 id={id}>{etiqueta}</h2>
+          {unidad.estado === 'provisional' && <small>{ejemplo}</small>}
+          <ul>{unidad.valor.map(servicio => <li>{servicio}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+
+    {condiciones.some(({ unidad }) => unidad) && (
+      <section aria-labelledby="condiciones">
+        <h2 id="condiciones">Condiciones de la propuesta</h2>
+        <dl>
+          {condiciones.map(({ etiqueta, unidad }) => unidad && (
+            <div>
+              <dt>{etiqueta}</dt>
+              <dd>{unidad.valor}{unidad.estado === 'provisional' && <small>{ejemplo}</small>}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {ficha.precio && (
+      <section aria-labelledby="precio-propuesta">
+        <h2 id="precio-propuesta">Precio</h2>
+        <p>
+          {ficha.precio.valor.moneda} {new Intl.NumberFormat('es-AR').format(ficha.precio.valor.importe)} por {ficha.precio.valor.por}
+          <small>{ficha.precio.estado === 'provisional' ? ejemplo : 'Publicación pendiente de decisión comercial'}</small>
+        </p>
+      </section>
+    )}
+
+    {ficha.fotos.length > 0 && (
+      <section aria-labelledby="fotos-propuesta">
+        <h2 id="fotos-propuesta">Fotos</h2>
+        <ul class="fotos">
+          {ficha.fotos.map(foto => (
+            <li><FotoPropuesta foto={foto} sizes="(min-width: 48rem) 40vw, 90vw" /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {revision && ficha.fotos.length === 0 && <p>Faltan fotos preparadas para esta propuesta.</p>}
+
+    {ficha.faqs.length > 0 && (
+      <section aria-labelledby="preguntas-propuesta">
+        <h2 id="preguntas-propuesta">Preguntas frecuentes</h2>
+        {ficha.faqs.map(({ valor, estado }) => (
+          <div>
+            <h3>{valor.pregunta}</h3>
+            <p>{valor.respuesta}{estado === 'provisional' && <small>{ejemplo}</small>}</p>
+          </div>
+        ))}
+      </section>
+    )}
+    {revision && ficha.faqs.length === 0 && <p>Todavía no hay preguntas para esta propuesta.</p>}
+
+    {revision && (
+      <section aria-labelledby="consulta-propuesta">
+        <h2 id="consulta-propuesta">Consulta de la propuesta</h2>
+        <ConsultaWhatsApp ambito={ambito} etiqueta="Mensaje para WhatsApp" revision />
+      </section>
+    )}
+
+    {ficha.revisiones.length > 0 && (
+      <section aria-labelledby="datos-por-revisar">
+        <h2 id="datos-por-revisar">Datos por revisar</h2>
+        <ul>
+          {ficha.revisiones.map(dato => {
+            const campo = dato.ubicacion.split('.').at(-1) ?? dato.ubicacion;
+            return <li><strong>{etiquetasEditoriales[campo] ?? campo}.</strong> {dato.revisar}</li>;
+          })}
+        </ul>
+      </section>
+    )}
+    <div class="acciones">
+      {!revision && <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" />}
+      <a class="regreso" href={revision ? rutaRevisionPropuestas : '/'}>
+        {revision ? 'Volver a las propuestas' : 'Volver al inicio'}
+      </a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .ficha { max-width: 55rem; overflow-wrap: anywhere; }
+  .ficha > header { padding-block-end: 1rem; border-bottom: 2px solid var(--energia); }
+  header p { max-width: 65ch; }
+  .publico { font-weight: 650; }
+  small { display: block; color: var(--energia); font-size: .9rem; }
+  h2 { margin: 0 0 .5rem; font-size: clamp(1.3rem, 3vw, 1.85rem); line-height: 1.2; }
+  h3 { margin: .75rem 0 .25rem; font-size: 1.05rem; }
+  section { margin-block-start: 1.5rem; }
+  section p { margin: .3rem 0 .8rem; }
+  .servicios, .fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    column-gap: 1.5rem;
+  }
+  ul { margin-block: .5rem; padding-inline-start: 1.2rem; }
+  .fotos { padding: 0; list-style: none; row-gap: 1rem; }
+  dl { margin: 0; }
+  dl div + div { margin-top: .5rem; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1rem; }
+  .regreso { display: inline-flex; align-items: center; min-block-size: 44px; }
+</style>

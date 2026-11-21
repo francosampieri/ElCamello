@@ -1,0 +1,20 @@
+---
+import FichaPropuesta from '../components/FichaPropuesta.astro';
+import PaginaNoEncontrada from '../components/PaginaNoEncontrada.astro';
+import { buscarPropuesta, rutaRevisionPropuestas } from '../data/contenido.ts';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+const propuesta = id && buscarPropuesta(id);
+if (!propuesta) {
+  Astro.response.status = 404;
+  Astro.response.statusText = 'Not Found';
+}
+---
+
+{propuesta ? (
+  <FichaPropuesta id={propuesta.id} revision />
+) : (
+  <PaginaNoEncontrada href={rutaRevisionPropuestas} etiqueta="Volver a las propuestas" />
+)}

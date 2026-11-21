@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  href?: string;
+  etiqueta?: string;
+}
+
+const { href = '/', etiqueta = 'Volver al inicio' } = Astro.props;
+---
+
+<BaseLayout title="Página no encontrada · El Camello">
+  <h1>No encontramos esa página</h1>
+  <a href={href}>{etiqueta}</a>
+</BaseLayout>
+
+<style>
+  a { display: inline-flex; align-items: center; min-block-size: 44px; }
+</style>

@@ -1,11 +1,7 @@
-import type { Unidad } from './editorial.ts';
+import { paraLectura } from './editorial.ts';
 import { actividades, instalaciones } from './experiencias.ts';
 import { resolverFoto } from './medios.ts';
 import { identidad } from './parador.ts';
-
-function paraLectura<T>(unidad: Unidad<T>, revision: boolean) {
-  if (unidad.estado === 'confirmado' || (revision && unidad.estado === 'provisional')) return unidad;
-}
 
 export function leerPresentacion(revision = false) {
   const { presentacion, fortalezas } = identidad.unidades;

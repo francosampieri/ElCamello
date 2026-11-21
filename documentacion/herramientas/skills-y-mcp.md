@@ -2,7 +2,7 @@
 
 **Selección aprobada el 18 de noviembre de 2026:** `frontend-design`, `web-design-guidelines`, `playwright-cli` y `animate`; Stitch, Chrome DevTools y Astro Docs para tareas Astro, con Context7 para el resto de la documentación. El [registro de instalación de skills](instalacion-skills.md) documenta lo instalado realmente, sus versiones, licencias y referencias. La operatividad de MCP se verifica por separado.
 
-El resto de este documento conserva la investigación previa a esa selección; sus recomendaciones y estados de disponibilidad describen ese momento, no el inventario actual.
+Este documento conserva la investigación previa a esa selección. Sus recomendaciones, estados de disponibilidad y números de change describen el plan del 18 de noviembre. En esa numeración, C-12 era verificación integral y C-13 era publicación. La tabla «Aplicación al roadmap» usa los IDs vigentes de [CHANGES.md](../../CHANGES.md).
 
 Investigación del 18 de noviembre de 2026.
 Se consultaron el leaderboard de [skills.sh](https://skills.sh/), los archivos reales de las skills y fuentes primarias de las herramientas.
@@ -138,8 +138,9 @@ No se fija librería de animación ni alojamiento multimedia mediante esta selec
 | C-05 a C-08: navegación y contenido | Las dos skills de diseño/calidad según la tarea; pruebas de comportamiento cuando correspondan. | CLI del agente para exploración repetida. | Navegación, teclado, touch y enlaces contextualizados comprobados. |
 | C-09: portada audiovisual | Navegador y pruebas de pausa/fallback, movimiento reducido y medios adaptativos. | DevTools para carga/scroll; `animate`; auditoría amplia. | Capturas y mediciones comparables; comprobación en celular real. |
 | C-11: integración y SEO | Revisión de metadatos, enlaces, salida construida e indexación prevista. | `web-quality-audit` con sus referencias resueltas. | Señales técnicas verificadas, sin prometer posiciones de búsqueda. |
-| C-12: verificación | Suite persistente, revisión manual móvil/desktop y evidencia de correcciones. | DevTools y auditoría amplia ante problemas concretos. | Assertions, reportes y limitaciones documentadas. |
-| C-13: publicación | Repetir checks relevantes contra entorno publicado. | Herramientas ya elegidas, sin ampliar por rutina. | Resultado publicado comprobado y pendientes explícitos. |
+| C-12: diseño integral y movimiento | `frontend-design`, `animate` y revisión con `web-design-guidelines`. | Stitch para explorar variantes. Playwright CLI y DevTools para revisar el resultado en navegador. | Comparación móvil y escritorio, decisión registrada y evidencia visual con y sin efectos. |
+| C-13: verificación | Suite persistente, revisión manual móvil/desktop y evidencia de correcciones. | DevTools y auditoría amplia ante problemas concretos. | Assertions, reportes y limitaciones documentadas. |
+| C-14: publicación | Repetir checks relevantes contra entorno publicado. | Herramientas ya elegidas, sin ampliar por rutina. | Resultado publicado comprobado y pendientes explícitos. |
 
 Emular un teléfono no reproduce un iPhone/Safari real. WebKit de Playwright está adaptado para pruebas y no es Safari comercial.
 La disponibilidad de codecs y reproducción de video puede diferir en Windows; probar el hero en un celular real sigue siendo relevante.

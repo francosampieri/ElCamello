@@ -22,6 +22,10 @@ export function pendiente(revisar: string, origen: Origen = {}): Unidad<never> {
   return { ...origen, estado: 'pendiente', revisar };
 }
 
+export function paraLectura<T>(unidad: Unidad<T> | undefined, revision: boolean) {
+  if (unidad?.estado === 'confirmado' || (revision && unidad?.estado === 'provisional')) return unidad;
+}
+
 export type RegistroEditorial = {
   id: string;
   unidades: Record<string, Unidad<unknown>>;

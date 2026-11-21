@@ -1,6 +1,6 @@
 # Parador El Camello - Web
 
-Repositorio del sitio web de Parador El Camello, Cacheuta, Mendoza. C-01 incorporó la base ejecutable de Astro con TypeScript estricto y CSS estándar. C-02 prepara el contenido compartido para las futuras secciones y páginas. La portada actual sigue siendo una comprobación técnica mínima. La dirección visual se trabajará en los siguientes changes.
+Repositorio del sitio web de Parador El Camello, Cacheuta, Mendoza. El sitio usa Astro, TypeScript estricto y CSS estándar. La principal todavía es una página técnica mínima. Los bloques de propuestas y sus cuatro fichas se pueden recorrer en la revisión local de C-07.
 
 ## Organización
 
@@ -12,7 +12,7 @@ ElCamello/
 │   ├── discovery/               Discovery aprobado
 │   ├── knowledge-base/          Base de conocimiento consolidada
 │   ├── openspec/               Propuestas, requisitos, tareas y verificaciones
-│   ├── src/                    Página mínima, layout, estilos y datos editoriales
+│   ├── src/                    Página mínima, fichas, componentes, estilos y datos editoriales
 │   ├── tests/                  Pruebas de contenido y comprobaciones HTTP
 │   ├── package.json            Dependencias y comandos
 │   ├── package-lock.json       Resoluciones reproducibles
@@ -46,10 +46,11 @@ Abrir la URL que muestra Astro en la consola. La aplicación no requiere claves,
 | `npm run preview` | Servir localmente el último build; ejecutar `build` antes. |
 | `npm run test:contenido` | Probar las consultas, los estados editoriales y la validación con Node. |
 | `npm run test:smoke` | Verificar por HTTP el último build. Ejecutar `build` antes. |
+| `npm run test:propuestas` | Probar lectura editorial, revisión local y rutas públicas de propuestas. Ejecutar `build` antes para verificar también el catálogo real. |
 | `npm test` | Ejecutar las pruebas de contenido y las comprobaciones HTTP. |
 | `npm run verify` | Ejecutar tipos, build y tests en secuencia. El primer fallo detiene el comando. |
 
-Para comprobar cambios, usar `npm run verify`. Los dos smokes verifican HTTP 200 e identidad semántica en español para `/`, y HTTP 404 para una ruta inexistente. Inician su propio servidor en un puerto libre y lo cierran al terminar. No acreditan diseño visual, comportamiento interactivo, accesibilidad integral, Safari real ni rendimiento del sitio final.
+Para comprobar cambios, usar `npm run verify`. Los smokes comprueban la respuesta HTTP 200, la identidad en español y el marco de navegación de `/`, además de HTTP 404 para una ruta inexistente. Inician un servidor en un puerto libre y lo cierran al terminar.
 
 La [verificación de C-01](openspec/changes/archive/2026-11-19-foundation-setup/verification.md) registra instalación, reinstalación, controles negativos, resultados y la excepción TDD aceptada para este change. C-01 está archivado y su [especificación](openspec/specs/sitio-estatico-base/spec.md) forma parte del contrato vigente. `node_modules/`, `.astro/` y `dist/` son salidas locales ignoradas por Git.
 
@@ -60,7 +61,7 @@ La [verificación de C-01](openspec/changes/archive/2026-11-19-foundation-setup/
 
 ## Contenido compartido
 
-Los módulos de [src/data](src/data/) reúnen identidad, contacto, cuatro propuestas, consulta general, instalaciones, actividades, preguntas frecuentes y medios. La futura tarjeta y el detalle consultarán el mismo registro con `buscarPropuesta(id)`. El ID es interno y permanece estable aunque cambie el título o el slug. Un ID desconocido devuelve `undefined`. Estas consultas son funciones para el código del sitio y se pueden probar sin un servidor.
+Los módulos de [src/data](src/data/) reúnen identidad, contacto, cuatro propuestas, consulta general, instalaciones, actividades, preguntas frecuentes y medios. El bloque de cada propuesta y su ficha comparten `leerPropuesta(id)`, que consulta el registro de C-02 y conserva los datos habilitados para cada vista. El ID es interno y permanece estable aunque cambie el título o el slug. Un ID desconocido devuelve `undefined`.
 
 Un valor `confirmado` conserva su fuente. Un `provisional` aporta un texto o valor para composición y registra qué verificar. Un `pendiente` indica que aún falta un valor utilizable, como el número de WhatsApp validado. Para listar los campos que requieren revisión desde la raíz:
 
@@ -96,7 +97,22 @@ Ver [registro de revisión de C-03](openspec/changes/archive/2026-11-20-direccio
 
 Ejecutá `npm run dev` y abrí `/revision-parador/` en la dirección que muestre Astro. Los enlaces `#presentacion` y `#el-parador` permiten entrar a cada sección. La galería incluye una versión en lista. Los textos rotulados «Borrador para revisar» se leen solo en esta revisión.
 
-C-11 montará [Presentación](src/components/Presentacion.astro) y [El Parador](src/components/ElParador.astro) después de portada y antes de propuestas. La ruta de revisión devuelve 404 en el build público. Ver [pruebas y traspaso de C-06](openspec/changes/archive/2026-11-20-presentacion-y-el-parador/verification.md).
+C-11 montará [Presentación](src/components/Presentacion.astro) y [El Parador](src/components/ElParador.astro) después de portada y antes de propuestas. Esta vista técnica sirve para revisar el funcionamiento de C-06. El diseño integral del sitio se trabaja en C-12. La ruta de revisión devuelve 404 en el build público. Ver [pruebas y traspaso de C-06](openspec/changes/archive/2026-11-20-presentacion-y-el-parador/verification.md).
+
+## Revisar las propuestas
+
+Ejecutá `npm run dev` y abrí `/revision-propuestas/` en la dirección que muestre Astro. Podés entrar directamente en estas fichas y volver al listado desde cada una.
+
+- Empresas · `/revision-propuestas/empresas/`
+- Cumpleaños de adultos · `/revision-propuestas/cumpleanos-adultos/`
+- Cumpleaños infantiles · `/revision-propuestas/cumpleanos-infantiles/`
+- Encuentros de primaria · `/revision-propuestas/primaria-padres/`
+
+La revisión usa los ejemplos del catálogo, muestra qué datos requieren confirmación y permite leer los mensajes sin abrir WhatsApp. Si agregás un WebP preparado en `src/assets/medios/`, reiniciá Astro para incorporar el archivo al listado de recursos.
+
+El build genera `/propuestas/<slug>/` cuando el título y el slug están confirmados y el slug es único y válido. Hoy el catálogo produce cero fichas públicas. Los precios requieren la decisión comercial PA-06. El build excluye las rutas internas y los derivados sin un uso público aprobado. Una URL inexistente responde HTTP 404 y ofrece regresar al inicio.
+
+C-11 puede montar [ConjuntoPropuestas](src/components/ConjuntoPropuestas.astro) en la principal y enlazar a `/#propuestas`. Al incorporar ese destino, puede conectar el regreso de las fichas a la sección. C-10 revisa los pendientes comerciales y C-12 trabaja la composición visual.
 
 ## Documentación de partida
 

@@ -8,6 +8,8 @@ El modelo representa el contenido editorial centralizado en TypeScript. C-02 imp
 
 C-02 mantiene el estado por unidad editorial que se confirma de forma independiente, sin envolver cada ID técnico. `buscarPropuesta(id)` consulta el registro compartido. `listarPendientes()` deriva la ubicación, el valor representativo, la revisión y la fuente o responsable cuando se conocen. `validarCatalogo()` señala identificadores duplicados y referencias rotas. Ver el [diseño de C-02](../openspec/changes/archive/2026-11-20-contenido-centralizado/design.md) y el [ejemplo de edición](../README.md#contenido-compartido).
 
+C-07 usa `leerPropuesta(id)` para proyectar la misma fuente en bloques y fichas. En público lee unidades confirmadas y limita las preguntas frecuentes a las vinculadas por ID. Para mostrar una foto exige que el medio esté asociado a la propuesta, tenga contexto y texto alternativo confirmados y disponga de un derivado local. La revisión utiliza el mismo catálogo con ejemplos señalados. La publicación de precios continúa sujeta a PA-06. Ver [revisión de propuestas](../README.md#revisar-las-propuestas).
+
 - **Identidad del parador:** presentación, fortalezas, historia y contacto público.
 - **Propuestas:** cuatro experiencias con información propia y referencias a servicios y medios.
 - **Instalaciones y actividades:** espacios, equipamiento, recreación y su disponibilidad informativa.

@@ -26,14 +26,15 @@ web/
 ├── tests/smoke.test.mjs        Dos comprobaciones HTTP de la base
 ├── tests/contenido.test.mjs    Consultas, edición y referencias del catálogo
 ├── src/                       Base creada en C-01
-│   ├── pages/index.astro       Página técnica mínima; propuestas futuras
+│   ├── pages/index.astro       Página técnica mínima
+│   ├── pages/propuestas/       Ruta estática de detalle por slug aprobado
 │   ├── layouts/BaseLayout.astro Layout base compartido
 │   ├── styles/global.css      CSS estándar inicial
-│   ├── components/            Previsto: componentes de la experiencia
+│   ├── components/            Componentes compartidos de la experiencia
 │   ├── data/                  C-02: datos editoriales y consultas compartidas
 │   ├── types/                 Previsto cuando sean útiles tipos compartidos
 │   ├── scripts/               Previsto: comportamiento sin React
-│   └── assets/images/         Previsto: fotografías seleccionadas
+│   └── assets/medios/         Derivados WebP seleccionados
 └── public/                    Previsto: archivos sin procesamiento
 ```
 
@@ -46,6 +47,8 @@ Los componentes Astro organizan contenido y estructura. El CSS de cada component
 Las galerías, transiciones y recursos de scroll se seleccionarán mediante pruebas con el material real. La arquitectura debe permitir adaptar encuadre e interacción para móvil y desktop. No se elige todavía librería de animación, navegación con transiciones especiales ni tecnología 3D.
 
 C-06 entrega `Presentacion.astro` y `ElParador.astro` para C-11. Leen del catálogo con proyección confirmada por defecto y borradores identificados en desarrollo. La galería usa fotografías de contexto con rótulos y conserva las fichas de los espacios sin foto. Las anclas estables son `presentacion` y `el-parador`. Ver [revisión y composición](../README.md#revisar-la-presentación-y-el-parador).
+
+C-07 entrega `ConjuntoPropuestas.astro` con el ancla `propuestas` para C-11 y `FichaPropuesta.astro` para el detalle. El build usa slugs elegibles del catálogo y genera `404.html` con regreso al inicio. Las rutas inyectadas de desarrollo usan los ID estables del catálogo. Los medios de propuestas se filtran antes de importarse en el build para limitar la salida a los derivados aprobados. Ver [revisión de propuestas](../README.md#revisar-las-propuestas).
 
 ## Tratamiento de medios
 
