@@ -10,7 +10,12 @@ export const identidad = {
     localidad: confirmado('Cacheuta, Mendoza', relevamiento),
     presentacion: provisional('Un parador de montaña para disfrutar en grupo. El predio es exclusivo para cada reserva y la jornada se adapta a lo que quieren compartir.', 'Revisar el texto de presentación.', origenComercial),
     fortalezas: confirmado(['Exclusividad', 'Paisaje de montaña', 'Variedad de actividades', 'Personalización'], relevamiento),
-    historia: provisional('La familia que lleva El Camello tiene más de 15 años de experiencia en complejos recreativos. Hoy recibe grupos en Cacheuta para compartir la montaña.', 'Validar el texto de historia y el origen del nombre.', origenComercial),
+    historia: provisional('El nombre del parador está relacionado con el cerro El Camello. La familia que recibe a los grupos tiene más de 15 años de experiencia en complejos turísticos y recreativos.', 'Validar el texto de historia y el origen del nombre.', {
+      ...origenComercial, fuente: `${estructura} y ${relevamiento}`,
+    }),
+    retratos: pendiente('Identificar y aprobar los retratos de la dueña y la familia para Nosotros.', {
+      fuente: 'documentacion/revision-medios/faltantes-c04.md', responsable: 'La dueña',
+    }) as Unidad<readonly string[]>,
   },
 };
 
@@ -22,6 +27,8 @@ export const contacto: {
     mensajePersonalizado: Unidad<string>;
     instagram: Unidad<string>;
     direccion: Unidad<string>;
+    indicaciones: Unidad<string>;
+    enlaceMapa: Unidad<string>;
   };
 } = {
   id: 'canales',
@@ -33,7 +40,9 @@ export const contacto: {
     mensajeGeneral: provisional('¡Hola! Quisiera conocer las actividades y opciones para visitar El Camello con mi grupo.', 'Revisar con la dueña antes de habilitar el enlace.', validarContacto),
     mensajePersonalizado: provisional('¡Hola! Quisiera armar una propuesta a medida para mi grupo. ¿Podemos conversar sobre la fecha y las actividades?', 'Revisar con la dueña antes de habilitar el enlace.', validarContacto),
     instagram: confirmado('https://www.instagram.com/parador_elcamello/', 'Perfil compartido por Franco en el chat del proyecto'),
-    direccion: pendiente('Confirmar dirección, indicaciones de acceso y mapa.', validarContacto),
+    direccion: pendiente('Confirmar la dirección escrita del predio.', validarContacto),
+    indicaciones: pendiente('Confirmar las indicaciones para acceder al predio.', validarContacto),
+    enlaceMapa: confirmado('https://maps.app.goo.gl/UcHsSwvudnN9VFFT9', 'Enlace directo a Google Maps proporcionado por Franco durante C-08'),
   },
 };
 

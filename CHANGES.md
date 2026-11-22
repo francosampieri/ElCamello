@@ -19,7 +19,7 @@ Cada change se trabaja en su propia rama `feature/change_x`, usando su número s
 
 Este roadmap cubre el lanzamiento en español de la principal y cuatro páginas de propuestas. Conserva Astro, TypeScript, CSS estándar, React selectivo, contenido compartido en TypeScript y fotografías seleccionadas dentro del repositorio. Los originales quedan fuera. Agenda, analítica, cuentas, CMS, reservas automáticas y pagos no son dependencias del lanzamiento.
 
-Al 21/11/2026, C-01 a C-07 están archivados y sus requisitos están en las especificaciones principales. C-08 a C-14 están planificados. Consultar el CLI para recuperar el estado vigente.
+Al 22/11/2026, C-01 a C-08 están archivados y sus requisitos están en las especificaciones principales. C-09 a C-14 están planificados. Consultar el CLI para recuperar el estado vigente.
 
 En registros históricos como el archivo de C-03, C-12 designaba la verificación integral (ahora C-13) y C-13 designaba la publicación (ahora C-14).
 
@@ -247,11 +247,11 @@ C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra 
   - [06 — Funcionalidades](knowledge-base/06_funcionalidades.md) § «US-003 — Explorar propuestas desde la principal» y «US-004 — Consultar el detalle de una propuesta».
 
 ### [C-08] `nosotros-e-informacion-practica`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` implementado, verificado y archivado el 22/11/2026 en `feature/change_8`. Ver [diseño](openspec/changes/archive/2026-11-22-nosotros-e-informacion-practica/design.md) y [verificación y traspaso](openspec/changes/archive/2026-11-22-nosotros-e-informacion-practica/verification.md).
 - **Scope**:
   - Construir Nosotros con el origen del nombre, experiencia familiar y retratos identificados; redactar borradores para revisión sin convertir quince años de experiencia en antigüedad del predio.
   - Implementar ubicación/acceso, FAQs generales, acceso a Instagram y contenido de cierre usando los módulos compartidos y el contacto de C-05.
-  - Resolver con Franco el mecanismo de mapa/enlace y preparar dirección e indicaciones confirmables. Registrar textos o fotos que todavía requieren a la dueña, sin inventar datos.
+  - Usar el enlace directo de Maps aprobado por Franco. Mantener dirección, indicaciones, itinerario físico y aprobación de materiales en los pendientes de C-10.
   - Verificar lectura, controles de FAQ y enlaces en móvil/desktop; revisar coherencia con respuestas de propuestas. Entregar secciones independientes para integración posterior.
 - **Dependencias**: C-04, C-05
 - **Governance**: BAJO

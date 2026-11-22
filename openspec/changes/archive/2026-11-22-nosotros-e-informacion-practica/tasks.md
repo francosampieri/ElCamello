@@ -1,0 +1,23 @@
+# Tasks
+
+## 1. Preparación y protocolo de pruebas
+
+- [x] 1.1 Revisar con Franco la recomendación de acceso de D-02 antes de implementar el enlace. Registrar el enlace directo confirmado y contrastarlo con el delta. Mantener PA-08 abierto para la verificación física y los datos textuales.
+- [x] 1.2 Antes de modificar código existente, correr la línea base de contenido, medios, Parador, navegación, propuestas y smoke HTTP. El flujo `npm run verify` registró 53 pruebas aprobadas con acceso HTTP local.
+- [x] 1.3 Aplicar Strict TDD a cada comportamiento de los grupos 2 a 4. Escribir y ejecutar primero la prueba que demuestra el comportamiento faltante (RED), implementar el mínimo y correrla (GREEN), incorporar y comprobar el caso alternativo y los restantes escenarios (TRIANGULATE), y ejecutar después de cada ajuste sin cambio de comportamiento (REFACTOR). Registrar archivo, capa, línea base y resultados de cada ciclo en `verification.md` antes de marcar su tarea. Usar datos confirmados únicamente en fixtures aisladas cuando falte la confirmación real, sin modificar el catálogo productivo ni abrir destinos externos de prueba.
+
+## 2. Nosotros y acceso
+
+- [x] 2.1 Implementar la lectura y render de Nosotros según D-01 con pruebas de lectura y HTML. Comprobar el caso con relato confirmado y retrato permitido y el caso de relato provisional y retrato sin identificar. Verificar que el borrador cita la relación con el cerro y atribuye los más de 15 años a la familia, que un recurso ausente no produce una imagen rota y que el texto sigue legible cuando falta la foto. Registrar el faltante en el inventario editorial y contrastarlo con el registro de C-04.
+- [x] 2.2 Implementar Ubicación y acceso desde las unidades de D-02 con pruebas de lectura y HTML. Probar el enlace real confirmado por Franco y usar fixtures para todos los datos de acceso pendientes, una confirmación parcial, destinos provisionales o inválidos y un destino HTTPS confirmado. Comprobar los estados independientes de dirección e indicaciones, los faltantes en revisión y la lectura del HTML sin solicitar recursos cartográficos. Mantener en PA-08 la comprobación física de la entrada y el itinerario.
+
+## 3. Preguntas frecuentes y cierre
+
+- [x] 3.1 Leer las FAQs generales y renderizar los controles de D-03. Fijar con pruebas de datos y HTML los casos confirmado/provisional, ausencia de preguntas utilizables y preguntas vinculadas a una o más fichas. Mantener las pruebas de C-07 verdes. Verificar a teclado y toque la apertura, cierre, lectura y continuidad del foco sin JavaScript. Revisar que el pernocte siga sujeto a consulta y condiciones, y llevar las decisiones pendientes sobre respuestas a PA-09 y PA-10 según corresponda.
+- [x] 3.2 Implementar el cierre con acceso al perfil oficial y el ámbito general de C-05. Verificar por HTML con fixtures que ambos enlaces son correctos cuando están confirmados y que Instagram permanece disponible cuando falta un destino o mensaje de WhatsApp utilizable. Comprobar con los datos actuales que el borrador de mensaje se ve solo como texto en revisión, que el cierre no carga un feed ni solicita recursos a Instagram y que la acción personalizada de C-07 conserva su ámbito.
+
+## 4. Vista interna y entrega para integración
+
+- [x] 4.1 Componer `/revision-informacion/` con `BaseLayout` y navegación de C-05. Con `tests/soporte/astro.mjs`, probar la respuesta HTTP 200 en desarrollo, el orden de las cuatro secciones, sus IDs únicos, saltos con fragmentos válidos, los pendientes, el enlace cartográfico aprobado y la ausencia de enlaces sintéticos o de WhatsApp. Verificar que la URL responde 404 en preview y no existe como HTML en `dist`; comprobar que la principal y las rutas de C-07 mantienen su comportamiento, sin muestras ni anclas públicas prematuras.
+- [x] 4.2 Documentar en `README.md` la ruta de revisión y su alcance. Dejar en `verification.md` el contrato de IDs y el orden de montaje para C-11, y un traspaso a C-10 con las unidades y medios que requieren aprobación y quién los confirma. Actualizar el roadmap y los pendientes de KB afectados conforme a hechos y decisiones verificadas. Comprobar que cada dato provisional o pendiente conserva su estado trazable en el catálogo.
+- [x] 4.3 Ejecutar `npm run verify` y `openspec validate nosotros-e-informacion-practica --strict`. Recorrer la ruta interna en navegador a ancho móvil y desktop, con teclado, toque y JavaScript desactivado. Comprobar lectura, foco visible, fragmentos, continuidad del desplazamiento y ausencia de solicitudes a terceros al cargar sin activar enlaces. Registrar entornos, estados probados, resultados y comprobaciones aplazadas hasta la validación del acceso o de WhatsApp.

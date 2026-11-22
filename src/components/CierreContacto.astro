@@ -1,0 +1,37 @@
+---
+import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
+import { contacto } from '../data/parador.ts';
+
+interface Props {
+  revision?: boolean;
+}
+
+const revision = Astro.props.revision === true && import.meta.env.DEV;
+const { instagram } = contacto.unidades;
+---
+
+<section id="consulta" aria-labelledby="titulo-consulta" tabindex="-1">
+  <h2 id="titulo-consulta">Contacto</h2>
+  <div class="acciones">
+    <ConsultaWhatsApp ambito={{ tipo: 'general' }} etiqueta="Consultá por tu grupo" {revision} />
+    {instagram.estado === 'confirmado' && (
+      <a href={instagram.valor}>Visitá el perfil de El Camello en Instagram</a>
+    )}
+  </div>
+</section>
+
+<style>
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: baseline;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    text-underline-offset: .2em;
+  }
+</style>

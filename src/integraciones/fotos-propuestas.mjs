@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { catalogo, leerPropuesta } from '../data/contenido.ts';
+import { leerNosotros } from '../data/informacion-practica.ts';
 
 const modulo = 'virtual:fotos-de-propuestas';
 const idResuelto = '\0' + modulo;
@@ -15,10 +16,12 @@ export function incluirFotosDePropuestas({ command, config, updateConfig }) {
     : []);
 
   // Vite también emite archivos de imágenes importadas que no llegan al HTML.
-  const publicables = catalogo.propuestas.flatMap(({ id }) =>
-    leerPropuesta(id, { existeFoto: referencia => archivos.has(referencia) })?.fotos.map(foto => foto.referencia) ?? []
+  const existeFoto = referencia => archivos.has(referencia);
+  const fotosPropuestas = catalogo.propuestas.flatMap(({ id }) =>
+    leerPropuesta(id, { existeFoto })?.fotos.map(foto => foto.referencia) ?? []
   );
-  const referencias = command === 'dev' ? [...archivos] : [...new Set(publicables)];
+  const retratos = leerNosotros({ existeFoto }).fotos.map(foto => foto.referencia);
+  const referencias = command === 'dev' ? [...archivos] : [...new Set([...fotosPropuestas, ...retratos])];
 
   updateConfig({
     vite: {

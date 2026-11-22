@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { archivoFoto } from '../data/fotos-propuestas.ts';
+import { leerNosotros } from '../data/informacion-practica.ts';
+
+interface Props {
+  revision?: boolean;
+}
+
+const revision = Astro.props.revision === true && import.meta.env.DEV;
+const { historia, fotos } = leerNosotros({ revision, existeFoto: referencia => !!archivoFoto(referencia) });
+---
+
+{(revision || historia || fotos.length > 0) && (
+  <section id="nosotros" aria-labelledby="titulo-nosotros" tabindex="-1">
+    <h2 id="titulo-nosotros">Nosotros</h2>
+    {historia?.estado === 'provisional' && <p class="estado-editorial">Historia provisional</p>}
+    {historia && <p>{historia.valor}</p>}
+    {revision && fotos.length === 0 && <p class="estado-editorial">Faltan retratos disponibles para Nosotros.</p>}
+    {fotos.map(foto => {
+      const archivo = archivoFoto(foto.referencia);
+      return archivo && (
+        <figure>
+          <Image src={archivo} alt={foto.textoAlternativo} width={960} widths={[480, 960]}
+            sizes="(min-width: 48rem) 40vw, 90vw" format="webp" quality={76} />
+          <figcaption>{foto.contexto}</figcaption>
+        </figure>
+      );
+    })}
+  </section>
+)}
+
+<style>
+  figure {
+    max-inline-size: 32rem;
+    margin: 1rem 0;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  figcaption {
+    margin-block-start: .3rem;
+  }
+</style>

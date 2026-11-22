@@ -10,7 +10,7 @@ C-02 mantiene el estado por unidad editorial que se confirma de forma independie
 
 C-07 usa `leerPropuesta(id)` para proyectar la misma fuente en bloques y fichas. En público lee unidades confirmadas y limita las preguntas frecuentes a las vinculadas por ID. Para mostrar una foto exige que el medio esté asociado a la propuesta, tenga contexto y texto alternativo confirmados y disponga de un derivado local. La revisión utiliza el mismo catálogo con ejemplos señalados. La publicación de precios continúa sujeta a PA-06. Ver [revisión de propuestas](../README.md#revisar-las-propuestas).
 
-- **Identidad del parador:** presentación, fortalezas, historia y contacto público.
+- **Identidad del parador:** presentación, fortalezas, historia y selección de retratos identificados por referencias a medios. El contacto público se registra en sus propias unidades.
 - **Propuestas:** cuatro experiencias con información propia y referencias a servicios y medios.
 - **Instalaciones y actividades:** espacios, equipamiento, recreación y su disponibilidad informativa.
 - **Medios:** fotografías y videos con contexto, encuadre y estado de aprobación.
@@ -40,7 +40,7 @@ Son referencias entre objetos o módulos del proyecto. No requieren SQL, migraci
 | Medio | `id: string`, `tipo: 'imagen' o 'video'`, `referencia: string`, `textoAlternativo?: string`, `contexto?: string`, `aprobado: boolean` | Para imágenes locales, la referencia podrá ser una importación compatible con Astro. El tipo exacto se decidirá al implementar. |
 | Condición | `etiqueta: string`, `valor?: string`, `estado: 'pendiente', 'provisional' o 'confirmado'` | Distingue ausencia, ejemplo para composición y condición confirmada; un ejemplo disponible no aprueba la condición final. |
 | FAQ | `pregunta: string`, `respuesta: string`, `estado: string` | General o vinculada a una propuesta. Evitar respuestas contradictorias duplicadas. |
-| Contacto / Ubicación | `numeroWhatsApp: string`, `instagram: string`, `direccion?: string`, `indicaciones?: string`, `enlaceMapa?: string` | Número, acceso y enlace final deben validarse antes de publicar. |
+| Contacto / Ubicación | `whatsapp: Unidad<string>`, `instagram: Unidad<string>`, `direccion: Unidad<string>`, `indicaciones: Unidad<string>`, `enlaceMapa: Unidad<string>` | C-08 conserva unidades independientes. Franco confirmó el enlace de Maps. La dirección y las indicaciones siguen en PA-08 junto con la verificación física del acceso y el número de WhatsApp. |
 
 Los videos podrán necesitar referencias separadas para horizontal, vertical e imágenes de respaldo. Esos campos describen el contenido; no fijan un proveedor de distribución.
 

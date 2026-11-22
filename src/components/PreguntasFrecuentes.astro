@@ -1,0 +1,50 @@
+---
+import { leerPreguntasGenerales } from '../data/preguntas.ts';
+
+interface Props {
+  revision?: boolean;
+}
+
+const revision = Astro.props.revision === true && import.meta.env.DEV;
+const preguntas = leerPreguntasGenerales(revision);
+---
+
+{(revision || preguntas.length > 0) && (
+  <section id="preguntas-frecuentes" aria-labelledby="titulo-preguntas-frecuentes" tabindex="-1">
+    <h2 id="titulo-preguntas-frecuentes">Preguntas frecuentes</h2>
+    {preguntas.length === 0 && <p>Todavía no hay preguntas generales para revisar.</p>}
+    {preguntas.map(({ estado, valor }) => (
+      <details>
+        <summary>{valor.pregunta}</summary>
+        {estado === 'provisional' && <small class="estado-editorial">Respuesta provisional</small>}
+        <p>{valor.respuesta}</p>
+      </details>
+    ))}
+  </section>
+)}
+
+<style>
+  details {
+    border-block-start: 1px solid color-mix(in srgb, var(--tinta) 25%, transparent);
+  }
+
+  details:last-child {
+    border-block-end: 1px solid color-mix(in srgb, var(--tinta) 25%, transparent);
+  }
+
+  summary {
+    min-block-size: 44px;
+    padding: .75rem .5rem;
+    cursor: pointer;
+    color: var(--accion);
+    font-weight: 700;
+  }
+
+  details p, details small {
+    margin-inline: .5rem;
+  }
+
+  details p {
+    margin-block: .25rem 1rem;
+  }
+</style>

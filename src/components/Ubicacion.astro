@@ -1,0 +1,33 @@
+---
+import { leerUbicacion } from '../data/informacion-practica.ts';
+
+interface Props {
+  revision?: boolean;
+}
+
+const revision = Astro.props.revision === true && import.meta.env.DEV;
+const { localidad, direccion, indicaciones, hrefMapa, mapaInvalido } = leerUbicacion(revision);
+---
+
+<section id="ubicacion" aria-labelledby="titulo-ubicacion" tabindex="-1">
+  <h2 id="titulo-ubicacion">Ubicación y acceso</h2>
+  {localidad && <p>{localidad.valor}</p>}
+  {(direccion || indicaciones) && (
+    <dl>
+      {direccion && (
+        <div>
+          <dt>Dirección</dt>
+          <dd>{direccion.valor}{direccion.estado === 'provisional' && <small> Dirección provisional</small>}</dd>
+        </div>
+      )}
+      {indicaciones && (
+        <div>
+          <dt>Indicaciones</dt>
+          <dd>{indicaciones.valor}{indicaciones.estado === 'provisional' && <small> Indicaciones provisionales</small>}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+  {hrefMapa && <a class="accion-principal" href={hrefMapa}>Cómo llegar</a>}
+  {mapaInvalido && <p class="estado-editorial">Revisar el enlace al mapa. Se necesita una URL HTTPS válida.</p>}
+</section>

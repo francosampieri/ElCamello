@@ -114,6 +114,14 @@ El build genera `/propuestas/<slug>/` cuando el título y el slug están confirm
 
 C-11 puede montar [ConjuntoPropuestas](src/components/ConjuntoPropuestas.astro) en la principal y enlazar a `/#propuestas`. Al incorporar ese destino, puede conectar el regreso de las fichas a la sección. C-10 revisa los pendientes comerciales y C-12 trabaja la composición visual.
 
+## Revisar Nosotros e información práctica
+
+Ejecutá `npm run dev` y abrí `/revision-informacion/` en la dirección que muestre Astro. El menú lleva a Nosotros, Ubicación y acceso, Preguntas frecuentes y Contacto. «Cómo llegar» abre el enlace de Google Maps confirmado por Franco. Las preguntas se abren con un toque, Enter o Espacio. El cierre ofrece Instagram y muestra el borrador de WhatsApp como texto de revisión.
+
+El inventario señala qué debe confirmarse antes de integrar los bloques. La dueña revisa el relato, las respuestas y la identidad de los retratos. La dirección, las indicaciones, el itinerario de acceso y WhatsApp siguen en PA-08. El build estático responde 404 en la ruta interna. `npm run verify` comprueba el aislamiento, las variantes editoriales y los enlaces de ejemplo.
+
+C-11 monta en orden `#nosotros`, `#ubicacion`, `#preguntas-frecuentes` y `#consulta` después de Propuestas. El [traspaso de C-08](openspec/changes/archive/2026-11-22-nosotros-e-informacion-practica/verification.md) reúne los nombres de los componentes y las aprobaciones necesarias.
+
 ## Documentación de partida
 
 - [Estructura del sitio](documentacion/estructura-web.md).

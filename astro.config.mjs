@@ -18,6 +18,7 @@ export default defineConfig({
           injectRoute({ pattern: '/revision-parador', entrypoint: './src/prototipo/RevisionParador.astro' });
           injectRoute({ pattern: '/revision-propuestas', entrypoint: './src/prototipo/RevisionPropuestas.astro' });
           injectRoute({ pattern: '/revision-propuestas/[id]', entrypoint: './src/prototipo/RevisionFichaPropuesta.astro' });
+          injectRoute({ pattern: '/revision-informacion', entrypoint: './src/prototipo/RevisionInformacion.astro' });
         }
       },
     },

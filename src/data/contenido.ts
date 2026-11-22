@@ -125,6 +125,20 @@ export function listarPendientes() {
   });
 }
 
-export function validarCatalogo(fuente: CatalogoReferenciable = catalogo) {
-  return revisarReferencias(fuente);
+export function validarCatalogo(fuente: CatalogoReferenciable & Partial<Pick<typeof catalogo, 'identidad'>> = catalogo) {
+  const problemas = revisarReferencias(fuente);
+  const retratos = fuente.identidad?.unidades.retratos;
+  if (retratos && 'valor' in retratos) {
+    const idsMedios = new Set(fuente.medios.map(medio => medio.id));
+    for (const id of new Set(retratos.valor)) {
+      if (!idsMedios.has(id)) {
+        problemas.push({
+          tipo: 'referencia-inexistente',
+          ubicacion: `identidad.${fuente.identidad?.id}.retratos`,
+          destino: `medios.${id}`,
+        });
+      }
+    }
+  }
+  return problemas;
 }
