@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-parador.ts';
+---
+
+<div class="recorrido-parador" data-recorrido-parador>
+  <section class="actividades" data-recorrido-actividades aria-labelledby="titulo-actividades">
+    <div class="escena" data-escena-actividades>
+      <header class="encabezado">
+        <div>
+          <h2 id="titulo-el-parador">El Parador</h2>
+          <h3 id="titulo-actividades">Actividades</h3>
+        </div>
+        <p class="indicacion">Deslizá para recorrer <span aria-hidden="true">↓</span></p>
+      </header>
+      <div class="composicion">
+        <div class="marco">
+          {actividadesDeMuestra.map(({ foto, alt, foco }, indice) => (
+            <Image class="foto-actividad" src={foto} alt={alt} data-foto-actividad data-activa={indice === 0 || undefined}
+              style={`--foco-foto: ${foco}`} widths={[360, 720]} sizes="(min-width: 40rem) 46vw, 90vw" />
+          ))}
+        </div>
+        <ul class="lista">
+          {actividadesDeMuestra.map(({ titulo }) => (
+            <li class="actividad" data-titulo-actividad>
+              <h4>{titulo}<span aria-hidden="true">{titulo}</span></h4>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="instalaciones" data-recorrido-instalaciones aria-labelledby="titulo-instalaciones">
+    <div class="ventana" data-ventana-instalaciones>
+      <div class="pista" data-pista-instalaciones>
+        <header class="titulo-instalaciones">
+          <h3 id="titulo-instalaciones">Nuestras <span>instalaciones</span></h3>
+          <p class="indicacion">Bajá para recorrer <span aria-hidden="true">→</span></p>
+        </header>
+        {instalacionesDeMuestra.map(({ foto, alt, foco, titulo }) => (
+          <figure class="estampa">
+            <Image src={foto} alt={alt} style={`--foco-foto: ${foco}`} widths={[360, 720]}
+              sizes="(min-width: 40rem) 52vw, 86vw" />
+            <figcaption>{titulo}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .recorrido-parador {
+    --alto: min(100svh - var(--alto-cabecera), 43rem);
+    --tope: calc((100svh - var(--alto)) / 2 + var(--alto-cabecera) / 2);
+    --distancia-actividades: clamp(30rem, 74svh, 38rem);
+    --tinta-apagada: #8f806a;
+    --regla: #baa88a;
+    container-type: inline-size;
+  }
+
+  .escena {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(.875rem, 3cqi, 1.9rem);
+    padding: clamp(1rem, 3svh, 1.85rem) clamp(1.125rem, 5cqi, 3.5rem);
+    background: var(--superficie);
+  }
+
+  .actividades[data-animado] { height: calc(var(--alto) + var(--distancia-actividades)); }
+  [data-animado] > .escena, [data-animado] > .ventana { position: sticky; top: var(--tope); height: var(--alto); }
+  .encabezado { display: flex; align-items: end; justify-content: space-between; gap: .875rem; }
+  .encabezado h2 {
+    margin: 0;
+    font-size: clamp(2.45rem, 7cqi, 4.45rem);
+    line-height: .94;
+    letter-spacing: -.062em;
+  }
+  .encabezado h3 {
+    margin: .35rem 0 0;
+    color: var(--energia);
+    font: 700 .9375rem/1.2 var(--fuente-lectura);
+  }
+  .indicacion { display: none; margin: 0; font: 700 .8125rem/1.25 var(--fuente-lectura); }
+  [data-animado] .indicacion { display: block; }
+  .encabezado .indicacion { color: var(--accion); }
+  .composicion { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(1.25rem, 5cqi, 3.35rem); }
+  .marco {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: start;
+    gap: .5rem;
+  }
+  .foto-actividad, .estampa img { width: 100%; height: auto; object-fit: cover; object-position: var(--foco-foto); border-radius: 3px; }
+  .foto-actividad { aspect-ratio: 1; }
+  [data-animado] .marco { display: block; position: relative; align-self: stretch; isolation: isolate; }
+  [data-animado] .foto-actividad {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    mix-blend-mode: plus-lighter;
+    transition: opacity 880ms cubic-bezier(.23, 1, .32, 1);
+    /* Ritmo medido en el recorrido de Bellevoire. */
+    transition-timing-function: linear(
+      0, .04 2%, .11 4%, .271 7.6%, .416 11.4%, .535 15.2%, .632 19%,
+      .74 24.7%, .854 34.1%, .928 45.5%, .964 56.8%, .982 68.2%,
+      .991 79.5%, .996 91%, 1
+    );
+  }
+  [data-animado] .foto-actividad[data-activa] { opacity: 1; }
+
+  .lista { align-self: center; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--regla); }
+  .actividad { --foco-titulo: 0; padding-block: clamp(.65rem, min(2.3cqi, 3svh), 1.45rem); border-top: 1px solid var(--regla); }
+  .actividad:first-child { --foco-titulo: 1; }
+  .actividad h4 {
+    position: relative;
+    width: fit-content;
+    margin: 0;
+    color: var(--tinta-apagada);
+    font-size: clamp(2rem, min(5.5cqi, 7.3svh), 3.375rem);
+    line-height: 1;
+    letter-spacing: -.052em;
+  }
+  .actividad span { display: none; position: absolute; inset: 0; color: var(--energia); opacity: var(--foco-titulo); pointer-events: none; }
+  [data-animado] .actividad span { display: block; }
+
+  .instalaciones {
+    --margen-galeria: 6.3cqi;
+    --separacion-galeria: 5.2cqi;
+    background: var(--accion);
+    color: var(--superficie);
+  }
+  .instalaciones[data-animado] { height: calc(var(--alto) + var(--distancia-instalaciones, 0px)); }
+  [data-animado] > .ventana { overflow: clip; }
+  .pista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.4rem var(--separacion-galeria);
+    padding: 1.75rem var(--margen-galeria);
+  }
+  [data-animado] .pista {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: flex;
+    width: max-content;
+    height: 100%;
+    padding-block: 0;
+    padding-inline-end: 4cqi;
+  }
+  .titulo-instalaciones { align-self: center; grid-column: 1 / -1; }
+  [data-animado] .titulo-instalaciones { width: 58.5cqi; }
+  .titulo-instalaciones h3 {
+    margin: 0;
+    font-size: clamp(2rem, 7.6cqi, 5.15rem);
+    line-height: .91;
+    letter-spacing: -.063em;
+  }
+  .titulo-instalaciones h3 span { display: block; color: #f5ce91; }
+  .titulo-instalaciones .indicacion { margin-top: 1.125rem; }
+
+  .estampa { align-self: start; }
+  .estampa img { aspect-ratio: 4 / 3; }
+  .estampa figcaption { margin-block-start: .55rem; font: 700 .9375rem/1.2 var(--fuente-lectura); }
+  [data-animado] .estampa {
+    width: var(--ancho-foto);
+    margin-block-start: calc(var(--alto) * var(--posicion-foto));
+  }
+  [data-animado] .estampa img { height: calc(var(--alto) * var(--alto-foto)); aspect-ratio: auto; }
+  .estampa:nth-of-type(1) { --ancho-foto: 54cqi; --posicion-foto: .115; --alto-foto: .678; }
+  .estampa:nth-of-type(2) { --ancho-foto: 40cqi; --posicion-foto: .222; --alto-foto: .545; }
+  .estampa:nth-of-type(3) { --ancho-foto: 49cqi; --posicion-foto: .07; --alto-foto: .712; }
+
+  @container (max-width: 36.875rem) {
+    .escena { padding-inline: clamp(.95rem, 5cqi, 1.5rem); gap: 1rem; }
+    .encabezado { display: grid; gap: .55rem; }
+    .encabezado h2 { font-size: clamp(2.45rem, 12.6cqi, 3.5rem); }
+    .composicion { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .8rem; }
+    .actividad { padding-block: clamp(.28rem, 1.35svh, .55rem); }
+    .actividad h4 { font-size: clamp(1.5rem, 7.4cqi, 2.05rem); }
+    .instalaciones { --margen-galeria: 5.7cqi; --separacion-galeria: 5.3cqi; }
+    .titulo-instalaciones h3 { font-size: clamp(1.9rem, 9.3cqi, 2.9rem); }
+    [data-animado] .titulo-instalaciones { width: 62cqi; }
+    .estampa:nth-of-type(1) { --ancho-foto: 82cqi; --posicion-foto: .175; --alto-foto: .615; }
+    .estampa:nth-of-type(2) { --ancho-foto: 69cqi; --posicion-foto: .273; --alto-foto: .483; }
+    .estampa:nth-of-type(3) { --ancho-foto: 85cqi; --posicion-foto: .128; --alto-foto: .65; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-animado] .foto-actividad { transition: opacity 120ms linear; }
+  }
+</style>
+
+<script>
+  import { activarRecorridoParador } from '../scripts/recorrido-parador.ts';
+
+  for (const recorrido of document.querySelectorAll<HTMLElement>('[data-recorrido-parador]')) {
+    activarRecorridoParador(recorrido);
+  }
+</script>

@@ -1,45 +1,275 @@
 ---
+import logo from '../assets/marcas/parador-el-camello.webp';
+import sprite from '../assets/marcas/camello-navegacion.webp';
+import WhatsApp from '../assets/marcas/whatsapp.svg';
 import type { EnlaceNavegacion } from '../data/navegacion.ts';
+import { resolverWhatsApp } from '../data/whatsapp.ts';
 
 interface Props {
   enlaces: readonly EnlaceNavegacion[];
+  marca: string;
 }
 
-const { enlaces } = Astro.props;
-const esActual = (href: string) => !href.includes('#') && href === Astro.url.pathname ? 'page' : undefined;
+const { enlaces, marca } = Astro.props;
+const escritorio = enlaces.filter(({ href }) => href !== '/#presentacion');
+const ficha = Astro.url.pathname.startsWith('/propuestas/');
+const esActual = (href: string) => ficha && href === '/#propuestas' ? 'true' : undefined;
+const consulta = resolverWhatsApp({ tipo: 'general' });
+const hrefWhatsApp = consulta.estado === 'disponible' ? consulta.href : undefined;
+const mostrarWhatsApp = Boolean(hrefWhatsApp) || import.meta.env.DEV;
+const Accion = hrefWhatsApp ? 'a' : 'button';
 ---
 
-<nav class="navegacion-escritorio" aria-label="Principal">
-  <ul>
-    {enlaces.map(({ href, etiqueta }) => <li><a href={href} aria-current={esActual(href)}>{etiqueta}</a></li>)}
-  </ul>
-</nav>
-<details class="navegacion-movil" data-menu-movil>
-  <summary>Menú</summary>
-  <nav aria-label="Principal">
-    <ul>
-      {enlaces.map(({ href, etiqueta }) => <li><a href={href} aria-current={esActual(href)}>{etiqueta}</a></li>)}
-    </ul>
-  </nav>
-</details>
+<header class="cabecera" data-cabecera>
+  <div class="barra">
+    <a class="marca" href="/" aria-label={`${marca}, inicio`}>
+      <img src={logo.src} width="48" height="48" alt="" />
+    </a>
+
+    <nav class="navegacion-escritorio" aria-label="Principal" data-navegacion-escritorio>
+      <span class="camello" data-camello aria-hidden="true">
+        <span class="sprite" data-camello-dibujo style={`--sprite: url('${sprite.src}')`}></span>
+      </span>
+      {escritorio.map(({ href, etiqueta }) => (
+        <a class="enlace" href={href} data-destino={href.slice(1)} aria-current={esActual(href)}>
+          {href === '/#preguntas-frecuentes' ? 'Preguntas' : etiqueta}
+        </a>
+      ))}
+    </nav>
+
+    {mostrarWhatsApp && (
+      <Accion class="whatsapp whatsapp-escritorio" href={hrefWhatsApp} disabled={!hrefWhatsApp || undefined} type={!hrefWhatsApp ? 'button' : undefined}>
+        <WhatsApp class="icono-whatsapp" aria-hidden="true" focusable="false" /> WhatsApp
+      </Accion>
+    )}
+
+    <details class="menu-movil" data-menu-movil>
+      <summary aria-label="Menú principal" aria-controls="panel-navegacion-movil">
+        <span class="signo" aria-hidden="true"></span>
+      </summary>
+      <div class="panel" id="panel-navegacion-movil" data-panel-movil>
+        <div class="panel-interior">
+          <nav aria-label="Principal">
+            {enlaces.map(({ href, etiqueta }, orden) => (
+              <a class="enlace" href={href} data-destino={href.slice(1)} aria-current={esActual(href)} style={`--orden: ${orden}`}>
+                {etiqueta}
+              </a>
+            ))}
+          </nav>
+          {mostrarWhatsApp && (
+            <Accion class="whatsapp" href={hrefWhatsApp} disabled={!hrefWhatsApp || undefined} type={!hrefWhatsApp ? 'button' : undefined} style={`--orden: ${enlaces.length}`}>
+              <WhatsApp class="icono-whatsapp" aria-hidden="true" focusable="false" /> WhatsApp
+            </Accion>
+          )}
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--superficie);
+  }
+  .barra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(8px, 1.8vw, 18px);
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+    min-height: var(--alto-cabecera);
+    padding-block: 42px 15px;
+  }
+  .marca {
+    position: relative;
+    z-index: 2;
+    justify-self: start;
+    border-radius: 50%;
+  }
+  .marca img { border-radius: inherit; }
+  .navegacion-escritorio {
+    position: relative;
+    display: flex;
+    justify-self: center;
+    align-items: stretch;
+    gap: 2px;
+    padding: 4px 5px;
+    border: 1px solid color-mix(in srgb, var(--tinta) 20%, transparent);
+    border-radius: 999px;
+    background: var(--superficie);
+    box-shadow: 0 4px 14px rgb(37 39 22 / 13%);
+    white-space: nowrap;
+  }
+  .enlace, .whatsapp, summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .navegacion-escritorio .enlace {
+    position: relative;
+    isolation: isolate;
+    padding-inline: clamp(7px, 1.05vw, 12px);
+    border-radius: 999px;
+    font: 700 clamp(12px, 1.43vw, 14px)/1.2 var(--fuente-lectura);
+    transition: color 180ms ease;
+  }
+  .navegacion-escritorio .enlace::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: #f3dcba;
+    opacity: 0;
+    transform: scale(.86,.76);
+    transition: opacity 180ms ease, transform 220ms ease;
+  }
+  .navegacion-escritorio .enlace:is(:hover, :focus-visible, [aria-current]) { color: #782a0d; }
+  .navegacion-escritorio .enlace:is(:hover, :focus-visible, [aria-current])::before { opacity: 1; transform: none; }
+  .navegacion-escritorio .enlace[aria-current]::before { background: #ead0ac; }
+  .navegacion-escritorio .enlace[data-entrada-pill]::before { animation: entrada-navegacion 340ms cubic-bezier(.2,.72,.29,1) both; }
+  @keyframes entrada-navegacion {
+    0% { opacity: .25; transform: scale(.75,.62); }
+    64% { opacity: 1; transform: scale(1.035,1.06); }
+    100% { opacity: 1; transform: none; }
+  }
+  .camello {
+    position: absolute;
+    bottom: calc(100% - 4px);
+    left: 0;
+    width: clamp(44px, 5.4vw, 57px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .camello[data-listo] { visibility: visible; }
+  .sprite {
+    display: block;
+    aspect-ratio: 5 / 4;
+    translate: -50%;
+    background: var(--sprite) 0% 0 / 600% 100% no-repeat;
+    filter: drop-shadow(0 1px 2px rgb(37 39 22 / 30%));
+    transition: scale 165ms cubic-bezier(.23,.65,.3,1);
+  }
+  [data-hacia='izquierda'] .sprite { scale: -1 1; }
+  [data-caminando] .sprite { animation: pasos-camello 290ms steps(1, end) infinite; transition: none; }
+  @keyframes pasos-camello {
+    0%, 100% { background-position-x: 20%; }
+    25%, 75% { background-position-x: 40%; }
+    50% { background-position-x: 60%; }
+  }
+  .whatsapp {
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px dashed color-mix(in srgb, var(--superficie) 58%, transparent);
+    border-radius: 7px;
+    background: var(--accion);
+    color: var(--superficie);
+    font: 700 14px/1 var(--fuente-lectura);
+    white-space: nowrap;
+  }
+  .whatsapp:disabled { cursor: not-allowed; }
+  .whatsapp-escritorio { justify-self: end; border: 0; border-radius: 999px; }
+  .icono-whatsapp { width: 17px; height: 17px; fill: currentColor; }
+  .whatsapp:focus-visible { outline-color: var(--tinta); }
+  .menu-movil { display: none; }
+
+  @media (max-width: 56rem) {
+    .barra { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+    .barra:not(:has(.whatsapp-escritorio)) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .navegacion-escritorio .enlace { padding-inline: 4px; }
+    .whatsapp-escritorio { padding-inline: 10px; }
+  }
+  @media (max-width: 45rem) {
+    .cabecera { border-bottom: 1px dashed #986d45; }
+    .cabecera:has(.menu-movil[open]:not([data-mejorado])) { position: relative; }
+    .barra, .barra:not(:has(.whatsapp-escritorio)) {
+      grid-template-columns: 1fr auto;
+      padding-block: 0;
+      min-height: calc(var(--alto-cabecera) - 1px);
+    }
+    .navegacion-escritorio, .whatsapp-escritorio { display: none; }
+    .menu-movil { display: block; }
+    summary {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .signo { position: relative; width: 21px; height: 16px; }
+    .signo::before, .signo::after {
+      content: '';
+      position: absolute;
+      inset: 7px 0;
+      border-radius: 1px;
+      background: currentColor;
+      transform: translateY(-3px);
+      transition: transform 280ms ease;
+    }
+    .signo::after { transform: translateY(3px); }
+    .menu-movil:is([data-abierto], [open]:not([data-mejorado])) .signo::before { transform: rotate(45deg); }
+    .menu-movil:is([data-abierto], [open]:not([data-mejorado])) .signo::after { transform: rotate(-45deg); }
+    .panel { position: absolute; inset: 100% 0 auto; z-index: 1; background: var(--superficie); }
+    .panel-interior { display: grid; align-content: start; gap: 12px; padding: 14px 18px 20px; }
+    .panel nav { display: grid; gap: 3px; }
+    .panel .enlace {
+      justify-content: flex-start;
+      padding-inline: 10px;
+      border-radius: 7px;
+      font: 800 clamp(19px, 6vw, 26px)/1.05 var(--fuente-titular);
+      letter-spacing: -.034em;
+    }
+    .panel .enlace[aria-current] { background: var(--energia); color: var(--superficie); }
+    [data-mejorado] .panel { position: fixed; inset: 0; overflow: clip; background: transparent; }
+    [data-mejorado] .panel::before, [data-mejorado] .panel-interior {
+      position: absolute;
+      inset: 0;
+      transform: translateX(101%);
+      transition: transform 390ms cubic-bezier(.75, 0, .2, 1);
+    }
+    [data-mejorado] .panel::before { content: ''; background: var(--energia); transition-delay: 70ms; }
+    [data-mejorado] .panel-interior {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-block-start: calc(var(--alto-cabecera) + 16px);
+      padding-block-end: max(20px, env(safe-area-inset-bottom));
+      background: var(--superficie);
+    }
+    [data-mejorado] .panel-interior::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--alto-cabecera) - 1px) 0 auto;
+      border-top: 1px dashed #986d45;
+    }
+    [data-abierto] .panel::before { transform: none; transition-delay: 0s; }
+    [data-abierto] .panel-interior { transform: none; transition-delay: 75ms; }
+    [data-mejorado] .panel :is(.enlace, .whatsapp) {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 220ms ease, transform 240ms ease;
+    }
+    [data-abierto] .panel :is(.enlace, .whatsapp) {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(235ms + 31ms * var(--orden));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cabecera *, .cabecera *::before, .cabecera *::after { transition: none !important; animation: none !important; }
+  }
+</style>
 
 <script>
-  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-menu-movil]')) {
-    const control = menu.querySelector('summary');
-    menu.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !menu.open) return;
-      event.preventDefault();
-      menu.open = false;
-      control?.focus();
-    });
-    menu.addEventListener('click', event => {
-      const link = event.target instanceof Element ? event.target.closest('a') : null;
-      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      const destino = new URL(link.href);
-      if (destino.origin !== location.origin || destino.pathname !== location.pathname) return;
-      const objetivo = destino.hash ? document.getElementById(decodeURIComponent(destino.hash.slice(1))) : null;
-      menu.open = false;
-      requestAnimationFrame(() => (objetivo ?? document.getElementById('contenido'))?.focus({ preventScroll: true }));
-    });
-  }
+  import { conectarNavegacion } from '../scripts/navegacion.ts';
+
+  const cabecera = document.querySelector<HTMLElement>('[data-cabecera]');
+  if (cabecera) conectarNavegacion(cabecera);
 </script>

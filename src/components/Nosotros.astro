@@ -1,22 +1,34 @@
 ---
 import { Image } from 'astro:assets';
-import { archivoFoto } from '../data/fotos-propuestas.ts';
+import { archivoFoto } from '../data/fotos.ts';
 import { leerNosotros } from '../data/informacion-practica.ts';
 
-interface Props {
-  revision?: boolean;
-}
-
-const revision = Astro.props.revision === true && import.meta.env.DEV;
-const { historia, fotos } = leerNosotros({ revision, existeFoto: referencia => !!archivoFoto(referencia) });
+const { historia, fotos } = leerNosotros({
+  revision: import.meta.env.DEV,
+  existeFoto: referencia => Boolean(archivoFoto(referencia)),
+});
+const retratoProvisional = import.meta.env.DEV && fotos.length === 0
+  ? (await import('../assets/medios/c15-nosotros-retrato.webp')).default
+  : undefined;
+const relato = historia?.estado === 'confirmado' || !retratoProvisional
+  ? historia?.valor
+  : 'El cerro El Camello le da nombre al parador. Acá, en Cacheuta, nuestra familia recibe a cada grupo para compartir un día en la montaña.';
 ---
 
-{(revision || historia || fotos.length > 0) && (
+{(relato || retratoProvisional || fotos.length > 0) && (
   <section id="nosotros" aria-labelledby="titulo-nosotros" tabindex="-1">
-    <h2 id="titulo-nosotros">Nosotros</h2>
-    {historia?.estado === 'provisional' && <p class="estado-editorial">Historia provisional</p>}
-    {historia && <p>{historia.valor}</p>}
-    {revision && fotos.length === 0 && <p class="estado-editorial">Faltan retratos disponibles para Nosotros.</p>}
+    <div class:list={['banda-nosotros', { 'con-retrato': Boolean(retratoProvisional) }]}>
+      <div class="relato">
+        <h2 id="titulo-nosotros">Nosotros</h2>
+        {relato && <p>{relato}</p>}
+      </div>
+      {retratoProvisional && (
+        <div class="retrato">
+          <Image src={retratoProvisional} alt="Retrato provisional generado con IA" widths={[300, 540, retratoProvisional.width]}
+            sizes="(min-width: 38rem) 45vw, 80vw" format="webp" quality={85} />
+        </div>
+      )}
+    </div>
     {fotos.map(foto => {
       const archivo = archivoFoto(foto.referencia);
       return archivo && (
@@ -31,12 +43,66 @@ const { historia, fotos } = leerNosotros({ revision, existeFoto: referencia => !
 )}
 
 <style>
+  section { container-type: inline-size; }
+  .banda-nosotros {
+    background: var(--energia);
+    color: var(--superficie);
+    padding-inline: clamp(20px, 5.6cqi, 62px);
+  }
+  .con-retrato {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .98fr);
+    min-height: clamp(342px, 48cqi, 487px);
+  }
+  .relato {
+    align-self: center;
+    padding-block: clamp(24px, 4.5cqi, 44px);
+  }
+  .relato h2 {
+    margin: 0 0 clamp(10px, 1.5cqi, 20px);
+    font-size: clamp(45px, 10.3cqi, 104px);
+    line-height: .91;
+    letter-spacing: -.057em;
+  }
+  .relato p {
+    margin: 0;
+    max-width: 32ch;
+    font-size: clamp(15px, 1.9cqi, 21px);
+    font-weight: 500;
+    line-height: 1.43;
+  }
+  .retrato {
+    position: relative;
+    margin-top: clamp(14px, 2.6cqi, 28px);
+  }
+  .retrato img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  @container (max-width: 545px) {
+    .banda-nosotros { padding-inline: clamp(16px, 6.5cqi, 29px); }
+    .con-retrato {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(190px, 1fr);
+      min-height: clamp(432px, 120cqi, 480px);
+    }
+    .con-retrato .relato { padding-block: 24px 10px; }
+    .relato h2 { font-size: clamp(43px, 13.8cqi, 62px); }
+    .relato p { max-width: 36ch; font-size: 16px; line-height: 1.4; }
+    .retrato { margin-top: 0; }
+  }
+
   figure {
     max-inline-size: 32rem;
     margin: 1rem 0;
   }
 
-  img {
+  figure img {
     display: block;
     inline-size: 100%;
     block-size: auto;

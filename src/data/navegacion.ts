@@ -1,13 +1,14 @@
-export type Destino = { id: string; etiqueta: string; ruta: string; fragmento?: string };
-export type EnlaceNavegacion = Pick<Destino, 'id' | 'etiqueta'> & { href: string };
+export type EnlaceNavegacion = { etiqueta: string; href: string };
 
-export function destinosHabilitados(destinos: readonly Destino[], habilitados: readonly string[]): EnlaceNavegacion[] {
-  const ids = new Set(habilitados);
-  return destinos.filter(destino => ids.has(destino.id)).map(({ id, etiqueta, ruta, fragmento }) => ({
-    id,
-    etiqueta,
-    href: fragmento ? ruta + '#' + encodeURIComponent(fragmento) : ruta,
-  }));
+export function enlacesPrincipales({ nosotros, preguntas }: { nosotros: boolean; preguntas: boolean }): EnlaceNavegacion[] {
+  return [
+    { etiqueta: 'Presentación', href: '/#presentacion' },
+    { etiqueta: 'El Parador', href: '/#el-parador' },
+    { etiqueta: 'Propuestas', href: '/#propuestas' },
+    ...(nosotros ? [{ etiqueta: 'Nosotros', href: '/#nosotros' }] : []),
+    { etiqueta: 'Ubicación', href: '/#ubicacion' },
+    ...(preguntas ? [{ etiqueta: 'Preguntas frecuentes', href: '/#preguntas-frecuentes' }] : []),
+    { etiqueta: 'Contacto', href: '/#consulta' },
+    { etiqueta: 'Galería', href: '/#galeria' },
+  ];
 }
-
-export const inicio = { id: 'inicio', etiqueta: 'Inicio', ruta: '/' } satisfies Destino;

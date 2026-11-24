@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  fotos: readonly { foto: ImageMetadata; alt: string; foco: string }[];
+  etiqueta: string;
+  hrefTodas?: string;
+}
+
+const { fotos, etiqueta, hrefTodas } = Astro.props;
+const copias = fotos.length > 1 ? [false, true] : [false];
+---
+
+<div class="franja" data-franja-galeria>
+  <div class="encuadre" tabindex="0" role="region" aria-label={etiqueta}>
+    <div class="cinta" style={`--duracion-base: ${fotos.length * 11}s`}>
+      {copias.map(copia => (
+        <ul class="serie" data-copia={copia ? '' : undefined} aria-hidden={copia ? 'true' : undefined}>
+          {fotos.map(({ foto, alt, foco }) => (
+            <li class:list={['retrato', { apaisada: foto.width > foto.height }]}>
+              <Image src={foto} alt={copia ? '' : alt}
+                width={640} widths={[320, 640]} sizes="(max-width: 45rem) 56vw, 380px"
+                style={`object-position: ${foco}`} format="webp" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+
+  {(hrefTodas || copias.length > 1) && <div class="acciones-galeria">
+    {hrefTodas && <a class="ver-fotos" href={hrefTodas}>
+      Ver todas las fotos <span aria-hidden="true">↗</span>
+    </a>}
+    {copias.length > 1 && <button hidden class="pausa" type="button" aria-label="Pausar franja de fotos" data-pausa-franja>
+      <span aria-hidden="true"></span>
+    </button>}
+  </div>}
+</div>
+
+<script>
+  const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const franja of document.querySelectorAll<HTMLElement>('[data-franja-galeria]')) {
+    const control = franja.querySelector<HTMLButtonElement>('[data-pausa-franja]');
+    const encuadre = franja.querySelector<HTMLElement>('.encuadre');
+    if (!control || !encuadre) continue;
+
+    let enVista = false;
+    let pausa = false;
+
+    function sincronizar() {
+      if (!control || !encuadre) return;
+      franja.toggleAttribute('data-movimiento', !preferencia.matches);
+      franja.toggleAttribute('data-en-marcha', !preferencia.matches && enVista && !pausa && !document.hidden);
+      control.hidden = preferencia.matches;
+      control.toggleAttribute('data-pausada', pausa);
+      control.setAttribute('aria-label', pausa ? 'Reanudar franja de fotos' : 'Pausar franja de fotos');
+      encuadre.tabIndex = preferencia.matches ? 0 : -1;
+    }
+
+    control.addEventListener('click', () => {
+      pausa = !pausa;
+      sincronizar();
+    });
+    preferencia.addEventListener('change', sincronizar);
+    document.addEventListener('visibilitychange', sincronizar);
+    new IntersectionObserver(([entrada]) => {
+      enVista = entrada.isIntersecting;
+      if (enVista && !preferencia.matches) {
+        for (const foto of encuadre.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) foto.loading = 'eager';
+      }
+      sincronizar();
+    }).observe(encuadre);
+    sincronizar();
+  }
+</script>
+
+<style>
+  .franja {
+    --alto-franja: clamp(9.5rem, 22vw, 17rem);
+    --separacion-franja: clamp(.55rem, 1.15vw, .95rem);
+  }
+
+  .encuadre {
+    inline-size: 100vw;
+    inline-size: 100cqw;
+    margin-inline: calc((100% - 100vw) / 2);
+    margin-inline: calc((100% - 100cqw) / 2);
+    margin-block: -1.25rem;
+    padding-block: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .cinta { display: flex; inline-size: max-content; }
+  .serie {
+    display: flex;
+    align-items: stretch;
+    gap: var(--separacion-franja);
+    min-inline-size: 100cqw;
+    margin: 0;
+    padding: 0 max(var(--separacion-franja), .6rem) 0 0;
+    list-style: none;
+  }
+  .franja:not(:has(.serie[data-copia])) .serie { min-inline-size: 0; padding-inline-start: var(--separacion-franja); }
+  .serie[data-copia] { display: none; }
+  .retrato {
+    inline-size: calc(var(--alto-franja) * .87);
+    flex: 1 0 auto;
+    block-size: var(--alto-franja);
+    border-radius: clamp(.6rem, 1.25vw, 1rem);
+    background: color-mix(in srgb, var(--tinta) 12%, var(--superficie));
+  }
+  .retrato.apaisada { inline-size: calc(var(--alto-franja) * 1.39); }
+  .retrato img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: inherit; }
+  [data-movimiento] .encuadre { overflow: clip; }
+  [data-movimiento] .serie[data-copia] { display: flex; }
+  [data-movimiento] .cinta { animation: pasar calc(var(--duracion-base) / 1.2) linear infinite paused; }
+  [data-en-marcha] .cinta { animation-play-state: running; }
+  @keyframes pasar { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .retrato { position: relative; perspective: 60rem; background: transparent; }
+    .retrato img {
+      pointer-events: none;
+      transition: transform .42s cubic-bezier(.21,.76,.32,1), box-shadow .42s ease;
+    }
+    .retrato:hover { z-index: 1; }
+    .retrato:hover img {
+      transform: translate3d(0, -.45rem, 1.5rem) scale(1.025);
+      box-shadow: 0 .55rem 1.15rem -.55rem #25271699;
+    }
+  }
+
+  .acciones-galeria {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-start: clamp(1.2rem, 2.5vw, 1.9rem);
+  }
+  .ver-fotos {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .7rem 1.05rem;
+    border-radius: 100vw;
+    background: var(--accion);
+    color: var(--blanco);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ver-fotos:hover { background: color-mix(in srgb, var(--accion) 79%, var(--tinta)); }
+  .ver-fotos:focus-visible { outline-color: var(--accion); }
+  .ver-fotos span { font-size: 1.15em; line-height: 1; }
+  .pausa {
+    display: grid;
+    place-items: center;
+    margin-inline-start: auto;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--accion) 55%, transparent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accion);
+    cursor: pointer;
+  }
+  .pausa:hover { background: color-mix(in srgb, var(--accion) 10%, transparent); }
+  .pausa[hidden] { display: none; }
+  .pausa span { inline-size: .62rem; block-size: .78rem; border-inline: 2px solid; }
+  .pausa[data-pausada] span {
+    inline-size: 0;
+    block-size: 0;
+    margin-inline-start: 2px;
+    border: .38rem solid transparent;
+    border-inline-start: .59rem solid currentColor;
+    border-inline-end: 0;
+  }
+</style>

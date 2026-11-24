@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { confirmado, pendiente, provisional } from '../src/data/editorial.ts';
-import { destinosHabilitados } from '../src/data/navegacion.ts';
+import { enlacesPrincipales } from '../src/data/navegacion.ts';
 import { resolverWhatsApp } from '../src/data/whatsapp.ts';
 
 const dato = valor => confirmado(valor, 'Fixture de prueba');
@@ -45,12 +45,10 @@ test('el contacto rechaza datos incompletos e IDs desconocidos sin cruzar ámbit
   }
 });
 
-test('la navegación conserva anclas de otra página y omite destinos sin habilitar', () => {
-  const items = [
-    { id: 'inicio', etiqueta: 'Inicio', ruta: '/' },
-    { id: 'propuestas', etiqueta: 'Propuestas', ruta: '/', fragmento: 'propuestas' },
-    { id: 'nosotros', etiqueta: 'Nosotros', ruta: '/', fragmento: 'nosotros' },
-  ];
-  assert.deepEqual(destinosHabilitados(items, ['inicio', 'propuestas']).map(x => x.href), ['/', '/#propuestas']);
-  assert.deepEqual(destinosHabilitados(items, ['desconocido']), []);
+test('la navegación enlaza a la principal y omite secciones vacías', () => {
+  const enlaces = enlacesPrincipales({ nosotros: false, preguntas: true });
+  assert.ok(enlaces.some(enlace => enlace.href === '/#propuestas'));
+  assert.ok(enlaces.some(enlace => enlace.href === '/#preguntas-frecuentes'));
+  assert.ok(enlaces.every(enlace => enlace.href !== '/#nosotros'));
+  assert.deepEqual(enlaces.at(-1), { etiqueta: 'Galería', href: '/#galeria' });
 });

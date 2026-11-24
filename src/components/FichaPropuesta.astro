@@ -1,158 +1,219 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FotoPropuesta from './FotoPropuesta.astro';
+import FranjaFotos from './FranjaFotos.astro';
 import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
-import { leerPropuesta, rutaRevisionPropuestas } from '../data/contenido.ts';
-import { archivoFoto } from '../data/fotos-propuestas.ts';
+import { leerPropuesta } from '../data/contenido.ts';
+import { archivoFoto } from '../data/fotos.ts';
 
 interface Props {
   id: string;
-  revision?: boolean;
 }
 
 const { id } = Astro.props;
-const revision = Boolean(Astro.props.revision && import.meta.env.DEV);
-const ambito = { tipo: 'propuesta', id } as const;
-const ficha = leerPropuesta(id, { revision, existeFoto: referencia => Boolean(archivoFoto(referencia)) });
-if (!ficha) throw new Error('No se encontró la propuesta ' + id);
+const revision = import.meta.env.DEV;
+const ficha = leerPropuesta(id, {
+  revision,
+  existeFoto: referencia => Boolean(archivoFoto(referencia)),
+});
+if (!ficha?.titulo) throw new Error('No se encontró una propuesta con título para ' + id);
 
-const titulo = (ficha.titulo ?? ficha.publico)?.valor ?? 'Propuesta en revisión';
+const titulo = ficha.titulo.valor;
 const descripcion = ficha.descripcion ?? ficha.resumen;
-const servicios = [
-  { id: 'incluidos', etiqueta: 'Incluidos', unidad: ficha.incluidos },
-  { id: 'opcionales', etiqueta: 'Opcionales', unidad: ficha.opcionales },
-];
-const condiciones = [
+const ambito = { tipo: 'propuesta', id } as const;
+const fotosDelCatalogo = ficha.fotos.flatMap(({ referencia, textoAlternativo }) => {
+  const foto = archivoFoto(referencia);
+  return foto ? [{ foto, alt: textoAlternativo, foco: 'center', focoMovil: 'center' }] : [];
+});
+const fotos = fotosDelCatalogo.length > 0 || !revision
+  ? fotosDelCatalogo
+  : (await import('../data/fichas-propuestas-muestra.ts')).fotosDeFicha[id] ?? [];
+const portada = fotos[0];
+const anchosPortada = portada && [480, 768, 1024, 1280, 1600]
+  .filter(ancho => ancho < portada.foto.width).concat(portada.foto.width);
+const incluidos = ficha.incluidos?.valor ?? [];
+const opcionales = ficha.opcionales?.valor ?? [];
+const datos = [
   { etiqueta: 'Duración y horario', unidad: ficha.duracion },
   { etiqueta: 'Capacidad', unidad: ficha.capacidad },
-];
-const etiquetasEditoriales: Record<string, string> = {
-  titulo: 'Título', slug: 'URL pública', publico: 'Público', resumen: 'Resumen',
-  descripcion: 'Descripción', incluidos: 'Incluidos', opcionales: 'Opcionales',
-  duracion: 'Duración y horario', capacidad: 'Capacidad', medios: 'Fotos',
-  precio: 'Precio', contenido: 'Pregunta frecuente', mensajeWhatsApp: 'Mensaje de WhatsApp',
-};
-const ejemplo = 'Ejemplo para revisar';
+].flatMap(({ etiqueta, unidad }) => unidad ? [{ etiqueta, valor: unidad.valor }] : []);
 ---
 
-<BaseLayout title={titulo + ' · El Camello'}>
+<BaseLayout title={titulo + ' · El Camello'} anchoCompleto>
   <article class="ficha">
-    <header>
-      <h1>{titulo}</h1>
-      {ficha.titulo?.estado === 'provisional' && <small>Título de ejemplo para revisar</small>}
-      {ficha.titulo && ficha.publico && (
-        <p class="publico">{ficha.publico.valor}{ficha.publico.estado === 'provisional' && <small>{ejemplo}</small>}</p>
+    <div class:list={['portada', { 'con-foto': portada }]} data-portada-propuesta>
+      {portada && (
+        <Image class="portada-foto" src={portada.foto} alt={portada.alt}
+          width={Math.min(portada.foto.width, 1280)} widths={anchosPortada} sizes="100vw"
+          format="webp" quality={83} loading="eager" fetchpriority="high"
+          style={`--foco-portada: ${portada.foco}; --foco-portada-movil: ${portada.focoMovil ?? portada.foco};`} />
       )}
-      {descripcion && <p>{descripcion.valor}{descripcion.estado === 'provisional' && <small>{ejemplo}</small>}</p>}
-    </header>
-
-    <div class="servicios">
-      {servicios.map(({ id, etiqueta, unidad }) => unidad && unidad.valor.length > 0 && (
-        <section aria-labelledby={id}>
-          <h2 id={id}>{etiqueta}</h2>
-          {unidad.estado === 'provisional' && <small>{ejemplo}</small>}
-          <ul>{unidad.valor.map(servicio => <li>{servicio}</li>)}</ul>
-        </section>
-      ))}
+      <div class="portada-marco">
+        <div class="portada-texto">
+          <a class="regreso" href="/#propuestas">Volver a las propuestas <span aria-hidden="true">←</span></a>
+          <h1>{titulo}</h1>
+          {descripcion && <p>{descripcion.valor}</p>}
+          <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra />
+        </div>
+      </div>
     </div>
 
-    {condiciones.some(({ unidad }) => unidad) && (
-      <section aria-labelledby="condiciones">
-        <h2 id="condiciones">Condiciones de la propuesta</h2>
-        <dl>
-          {condiciones.map(({ etiqueta, unidad }) => unidad && (
-            <div>
-              <dt>{etiqueta}</dt>
-              <dd>{unidad.valor}{unidad.estado === 'provisional' && <small>{ejemplo}</small>}</dd>
-            </div>
+    <div class="contenido-ficha">
+      {(incluidos.length > 0 || datos.length > 0 || opcionales.length > 0) && (
+        <div class="servicios">
+          {(incluidos.length > 0 || datos.length > 0) && (
+            <section class="servicio" aria-labelledby="incluidos">
+              <h2 id="incluidos">Qué incluye</h2>
+              {incluidos.length > 0 && <ul>{incluidos.map(servicio => <li>{servicio}</li>)}</ul>}
+              {datos.length > 0 && (
+                <dl class="datos">
+                  {datos.map(({ etiqueta, valor }) => <div><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}
+                </dl>
+              )}
+            </section>
+          )}
+          {opcionales.length > 0 && (
+            <section class="servicio" aria-labelledby="opcionales">
+              <h2 id="opcionales">Qué podés sumar</h2>
+              <ul>{opcionales.map(servicio => <li>{servicio}</li>)}</ul>
+            </section>
+          )}
+        </div>
+      )}
+
+      {fotos.length > 0 && (
+        <section class="fotos" aria-labelledby="fotos-propuesta">
+          <h2 id="fotos-propuesta">Fotos</h2>
+          <FranjaFotos fotos={fotos} etiqueta={`Fotos de ${titulo}`} />
+        </section>
+      )}
+
+      {ficha.faqs.length > 0 && (
+        <section class="preguntas" aria-labelledby="preguntas-propuesta">
+          <h2 id="preguntas-propuesta">Preguntas frecuentes</h2>
+          {ficha.faqs.map(({ valor }) => (
+            <details>
+              <summary>{valor.pregunta}<span class="signo" aria-hidden="true"></span></summary>
+              <p>{valor.respuesta}</p>
+            </details>
           ))}
-        </dl>
-      </section>
-    )}
+        </section>
+      )}
 
-    {ficha.precio && (
-      <section aria-labelledby="precio-propuesta">
-        <h2 id="precio-propuesta">Precio</h2>
-        <p>
-          {ficha.precio.valor.moneda} {new Intl.NumberFormat('es-AR').format(ficha.precio.valor.importe)} por {ficha.precio.valor.por}
-          <small>{ficha.precio.estado === 'provisional' ? ejemplo : 'Publicación pendiente de decisión comercial'}</small>
-        </p>
-      </section>
-    )}
-
-    {ficha.fotos.length > 0 && (
-      <section aria-labelledby="fotos-propuesta">
-        <h2 id="fotos-propuesta">Fotos</h2>
-        <ul class="fotos">
-          {ficha.fotos.map(foto => (
-            <li><FotoPropuesta foto={foto} sizes="(min-width: 48rem) 40vw, 90vw" /></li>
-          ))}
-        </ul>
-      </section>
-    )}
-    {revision && ficha.fotos.length === 0 && <p>Faltan fotos preparadas para esta propuesta.</p>}
-
-    {ficha.faqs.length > 0 && (
-      <section aria-labelledby="preguntas-propuesta">
-        <h2 id="preguntas-propuesta">Preguntas frecuentes</h2>
-        {ficha.faqs.map(({ valor, estado }) => (
-          <div>
-            <h3>{valor.pregunta}</h3>
-            <p>{valor.respuesta}{estado === 'provisional' && <small>{ejemplo}</small>}</p>
-          </div>
-        ))}
-      </section>
-    )}
-    {revision && ficha.faqs.length === 0 && <p>Todavía no hay preguntas para esta propuesta.</p>}
-
-    {revision && (
-      <section aria-labelledby="consulta-propuesta">
-        <h2 id="consulta-propuesta">Consulta de la propuesta</h2>
-        <ConsultaWhatsApp ambito={ambito} etiqueta="Mensaje para WhatsApp" revision />
-      </section>
-    )}
-
-    {ficha.revisiones.length > 0 && (
-      <section aria-labelledby="datos-por-revisar">
-        <h2 id="datos-por-revisar">Datos por revisar</h2>
-        <ul>
-          {ficha.revisiones.map(dato => {
-            const campo = dato.ubicacion.split('.').at(-1) ?? dato.ubicacion;
-            return <li><strong>{etiquetasEditoriales[campo] ?? campo}.</strong> {dato.revisar}</li>;
-          })}
-        </ul>
-      </section>
-    )}
-    <div class="acciones">
-      {!revision && <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" />}
-      <a class="regreso" href={revision ? rutaRevisionPropuestas : '/'}>
-        {revision ? 'Volver a las propuestas' : 'Volver al inicio'}
-      </a>
+      <div class="acciones">
+        <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra />
+      </div>
     </div>
   </article>
 </BaseLayout>
 
 <style>
-  .ficha { max-width: 55rem; overflow-wrap: anywhere; }
-  .ficha > header { padding-block-end: 1rem; border-bottom: 2px solid var(--energia); }
-  header p { max-width: 65ch; }
-  .publico { font-weight: 650; }
-  small { display: block; color: var(--energia); font-size: .9rem; }
-  h2 { margin: 0 0 .5rem; font-size: clamp(1.3rem, 3vw, 1.85rem); line-height: 1.2; }
-  h3 { margin: .75rem 0 .25rem; font-size: 1.05rem; }
-  section { margin-block-start: 1.5rem; }
-  section p { margin: .3rem 0 .8rem; }
-  .servicios, .fotos {
+  .portada {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    column-gap: 1.5rem;
+    align-items: end;
+    min-block-size: clamp(24rem, 44.5cqw, 37.5rem);
+    border-block-end: .25rem solid var(--energia);
+    background: var(--superficie);
   }
-  ul { margin-block: .5rem; padding-inline-start: 1.2rem; }
-  .fotos { padding: 0; list-style: none; row-gap: 1rem; }
-  dl { margin: 0; }
-  dl div + div { margin-top: .5rem; }
-  dt { font-weight: 700; }
-  dd { margin: 0; }
-  .acciones { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1rem; }
-  .regreso { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .portada-foto, .con-foto::after { position: absolute; inset: 0; }
+  .portada-foto {
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--foco-portada);
+  }
+  .con-foto { background: #392515; color: #fff5df; }
+  .con-foto::after {
+    z-index: -1;
+    background: linear-gradient(90deg, #20190ff7 1%, #20190fe6 24%, #20190f80 48%, transparent 73%);
+    content: '';
+  }
+  .portada-marco, .contenido-ficha {
+    inline-size: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+  }
+  .portada-texto { padding-block: clamp(2.25rem, 5vw, 4rem); }
+  .portada h1 {
+    max-inline-size: 13ch;
+    margin: .85rem 0 1rem;
+    color: var(--energia);
+    font-size: clamp(2.8rem, 6.1cqw, 5.4rem);
+    line-height: .92;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .con-foto h1 { color: inherit; }
+  .portada p {
+    max-inline-size: min(32ch, 47cqw);
+    margin: 0 0 1.4rem;
+    font-size: clamp(1rem, 1.82vw, 1.18rem);
+    line-height: 1.45;
+  }
+  .regreso {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: .55rem;
+    min-block-size: 44px;
+    color: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .regreso:hover { text-decoration: underline; }
+  .contenido-ficha { padding-block: clamp(1.8rem, 4vw, 3.4rem); }
+  .servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem clamp(1rem, 4vw, 3rem);
+  }
+  .contenido-ficha h2 { margin: 0 0 .75rem; color: var(--energia); letter-spacing: -.035em; }
+  .servicio { padding-block-start: .75rem; border-block-start: 1px solid #a93b1255; }
+  .servicio ul { margin: 0; padding-inline-start: 1.1rem; }
+  .servicio li::marker { color: var(--energia); }
+  .datos { display: grid; gap: .55rem; margin: 0; font-size: .94rem; }
+  .servicio ul + .datos { margin-block-start: .85rem; }
+  .datos dt { font-weight: 700; }
+  .datos dd { margin: 0; }
+  .fotos, .preguntas, .acciones { margin-block-start: clamp(2rem, 5vw, 4rem); }
+  .fotos h2 { margin-block-end: clamp(1rem, 3vw, 1.8rem); }
+  .preguntas details { border-block-start: 1px solid #a93b1255; }
+  .preguntas details:last-child { border-block-end: 1px solid #a93b1255; }
+  .preguntas summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3.25rem;
+    padding-block: .5rem;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .preguntas summary::-webkit-details-marker { display: none; }
+  .preguntas p { margin: 0 0 1rem; }
+  .signo {
+    position: relative;
+    flex: 0 0 1rem;
+    block-size: 1rem;
+    color: var(--accion);
+    transition: transform .25s ease;
+  }
+  .signo::before, .signo::after { position: absolute; inset: calc(50% - 1px) 0; background: currentColor; content: ''; }
+  .signo::after { rotate: 90deg; }
+  details[open] .signo { transform: rotate(45deg); }
+  .acciones:empty { display: none; }
+  @media (max-width: 45rem) {
+    .portada { min-block-size: clamp(29rem, 66svh, 34rem); }
+    .portada-texto { padding-block: 2rem; }
+    .portada-foto { object-position: var(--foco-portada-movil); }
+    .con-foto::after { background: linear-gradient(0deg, #20190ff5 5%, #20190fd6 31%, #20190f77 51%, transparent 78%); }
+    .portada h1 { font-size: clamp(2.35rem, 11vw, 3.8rem); }
+    .portada p { max-inline-size: 32ch; }
+    .servicios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .signo { transition: none; } }
 </style>

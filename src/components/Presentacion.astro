@@ -1,33 +1,104 @@
 ---
 import { leerPresentacion } from '../data/presentacion-parador.ts';
 
-const { revision = false } = Astro.props as { revision?: boolean };
-const { fortalezas, introduccion } = leerPresentacion(revision);
+const { encabezado, fortalezas, introduccion } = leerPresentacion(import.meta.env.DEV);
+const frases = introduccion?.valor.split(/\r?\n/).map(frase => frase.trim()).filter(Boolean) ?? [];
 ---
 
 <section class="presentacion" id="presentacion" aria-labelledby="titulo-presentacion" tabindex="-1">
-  <h2 id="titulo-presentacion">Un lugar para compartir la montaña</h2>
-  <div>
-    {introduccion && (
-      <p>
-        {introduccion.estado === 'provisional' && <small>Borrador para revisar</small>}
-        {introduccion.valor}
-      </p>
+  <div class="escena">
+    <h1 id="titulo-presentacion">{encabezado}</h1>
+    {frases.length > 0 ? (
+      <div class="relato">
+        {frases.map(frase => <p data-enfasis-presentacion>{frase}</p>)}
+      </div>
+    ) : fortalezas.length > 0 && (
+      <ul class="relato fortalezas" role="list">
+        {fortalezas.map(fortaleza => <li data-enfasis-presentacion>{fortaleza}</li>)}
+      </ul>
     )}
-    <ul>
-      {fortalezas.map(fortaleza => <li>{fortaleza}</li>)}
-    </ul>
   </div>
 </section>
 
 <style>
-  .presentacion { padding-block: clamp(1.75rem, 7vw, 4rem); border-block-start: .25rem solid var(--energia); }
-  h2 { font-size: clamp(1.8rem, 4vw, 3.15rem); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 1rem; max-inline-size: 17ch; }
-  p { max-inline-size: 55ch; margin-block: 0 1.4rem; font-size: 1.06rem; }
-  small { display: block; color: var(--accion); font-weight: 700; margin-block-end: .35rem; }
-  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem 1rem; padding-inline-start: 1.15rem; margin: 0; }
-  li::marker { color: var(--energia); }
-  @media (min-width: 52rem) {
-    .presentacion { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2.5rem; }
+  .presentacion { container-type: inline-size; }
+  .escena {
+    display: grid;
+    align-items: center;
+    align-content: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(22px, 5.5cqi, 72px);
+    min-block-size: 428px;
+    padding: clamp(32px, 6.4cqi, 72px) clamp(22px, 6.4cqi, 66px);
+  }
+  h1 {
+    margin: 0;
+    max-width: 11ch;
+    color: var(--energia);
+    font-size: clamp(48px, 7.2cqi, 82px);
+    line-height: .94;
+    letter-spacing: -.061em;
+  }
+  .relato { display: grid; gap: clamp(14px, 1.9cqi, 22px); }
+  .fortalezas { list-style: none; padding: 0; margin: 0; }
+  [data-enfasis-presentacion] {
+    margin: 0;
+    font-size: clamp(19px, 3.07cqi, 32px);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -.021em;
+    color: color-mix(in srgb, var(--tinta) var(--avance-texto, 100%), #795d44);
+    transition: color 130ms linear;
+  }
+  @container (max-width: 560px) {
+    .escena { grid-template-columns: minmax(0, 1fr); gap: 23px; min-block-size: 420px; }
+    h1 { font-size: clamp(43px, 12.6cqi, 65px); }
+    .relato { gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-enfasis-presentacion] { color: var(--tinta); transition: none; }
   }
 </style>
+
+<script>
+  const seccion = document.getElementById('presentacion');
+  if (seccion) activarPresentacion(seccion);
+
+  function activarPresentacion(raiz: HTMLElement) {
+    const frases = Array.from(raiz.querySelectorAll<HTMLElement>('[data-enfasis-presentacion]'));
+    if (!frases.length) return;
+
+    const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
+    const limitar = (valor: number) => Math.max(0, Math.min(1, valor));
+    const fundido = .8;
+    let cuadro = 0;
+    let avanceAnterior = -1;
+
+    function actualizar() {
+      cuadro = 0;
+      const rect = raiz.getBoundingClientRect();
+      const altura = window.innerHeight;
+      const inicio = Math.max(0, window.scrollY + rect.top - altura * .7);
+      const distancia = Math.max(1, Math.min(altura * .4, rect.height * .55));
+      const avance = movimientoReducido.matches ? 1 : limitar((window.scrollY - inicio) / distancia);
+      if (avance === avanceAnterior) return;
+      avanceAnterior = avance;
+
+      const posicion = avance * (frases.length - 1 + fundido);
+      frases.forEach((frase, indice) => {
+        const contraste = limitar((posicion - indice) / fundido);
+        frase.style.setProperty('--avance-texto', `${contraste * 100}%`);
+      });
+    }
+
+    function solicitarActualizacion() {
+      if (!cuadro) cuadro = requestAnimationFrame(actualizar);
+    }
+
+    window.addEventListener('scroll', solicitarActualizacion, { passive: true });
+    window.addEventListener('resize', solicitarActualizacion);
+    movimientoReducido.addEventListener('change', solicitarActualizacion);
+    new ResizeObserver(solicitarActualizacion).observe(raiz);
+    solicitarActualizacion();
+  }
+</script>

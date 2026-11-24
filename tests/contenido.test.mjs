@@ -92,13 +92,13 @@ test('el catálogo admite que toda la selección audiovisual siga pendiente', as
 
 test('la validación ubica tanto IDs duplicados como vínculos a registros y medios inexistentes', async () => {
   const { catalogo, validarCatalogo } = await import('../src/data/contenido.ts');
-  const [empresas] = catalogo.propuestas;
+  const [empresas, ...otrasPropuestas] = catalogo.propuestas;
   const propuesta = { ...empresas, unidades: {
     ...empresas.unidades, medios: { estado: 'confirmado', valor: ['foto-faltante'] },
   }, referencias: { actividades: ['actividad-faltante'] } };
   const instalacion = catalogo.instalaciones[0];
   const problemas = validarCatalogo({ ...catalogo,
-    propuestas: [propuesta], instalaciones: [instalacion, instalacion],
+    propuestas: [propuesta, ...otrasPropuestas], instalaciones: [instalacion, instalacion],
   });
   assert.deepEqual(problemas, [
     { tipo: 'id-duplicado', ubicacion: 'instalaciones.sector-acuatico' },

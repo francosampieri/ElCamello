@@ -1,23 +1,38 @@
 ---
-import { mensajeDeConsulta, resolverWhatsApp } from '../data/whatsapp.ts';
+import WhatsApp from '../assets/marcas/whatsapp.svg';
+import { resolverWhatsApp } from '../data/whatsapp.ts';
 import type { AmbitoConsulta } from '../data/whatsapp.ts';
 
 interface Props {
   ambito: AmbitoConsulta;
   etiqueta: string;
-  revision?: boolean;
+  conIcono?: boolean;
+  mostrarMuestra?: boolean;
 }
 
-const { ambito, etiqueta, revision = false } = Astro.props;
+const { ambito, etiqueta, conIcono = false, mostrarMuestra = false } = Astro.props;
 const resultado = resolverWhatsApp(ambito);
-const mensaje = revision ? mensajeDeConsulta(ambito) : undefined;
+const href = resultado.estado === 'disponible' ? resultado.href : undefined;
+const Accion = href ? 'a' : 'button';
 ---
 
-{revision ? (
-  <div class="consulta-ejemplo">
-    <h3>{etiqueta}</h3>
-    {mensaje && mensaje.estado !== 'pendiente' ? <p>{mensaje.valor}</p> : <p>Mensaje pendiente.</p>}
-  </div>
-) : resultado.estado === 'disponible' && (
-  <a class="accion-principal" href={resultado.href}>{etiqueta}</a>
+{(href || (import.meta.env.DEV && mostrarMuestra)) && (
+  <Accion class:list={['accion-principal', { 'con-icono': conIcono }]} href={href}
+    type={!href ? 'button' : undefined} disabled={!href || undefined}>
+    {conIcono && <WhatsApp aria-hidden="true" focusable="false" />}
+    {etiqueta}
+  </Accion>
 )}
+
+<style>
+  .con-icono {
+    gap: .6rem;
+    padding: .6rem 1.05rem;
+    border: 1px solid #fff5df83;
+    border-radius: 999px;
+    font: 700 .9rem/1.2 var(--fuente-lectura);
+    text-decoration: none;
+  }
+  .con-icono svg { inline-size: 1rem; block-size: 1rem; fill: currentColor; }
+  a.con-icono:hover { background: color-mix(in srgb, var(--accion) 79%, var(--tinta)); }
+</style>

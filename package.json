@@ -13,14 +13,8 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "test:contenido": "node --test tests/contenido.test.mjs",
-    "test:smoke": "node --test tests/smoke.test.mjs",
-    "test:prototipo": "node --test tests/prototipo-visual.test.mjs",
-    "test:navegacion": "node --test tests/navegacion.test.mjs",
-    "test:propuestas": "node --test tests/propuestas.test.mjs tests/propuestas-html.test.mjs",
-    "test:informacion": "node --test --test-concurrency=1 tests/informacion.test.mjs tests/informacion-html.test.mjs tests/informacion-revision.test.mjs",
-    "test": "npm run test:contenido && node --test tests/medios.test.mjs tests/parador.test.mjs && npm run test:smoke && npm run test:prototipo && npm run test:navegacion && npm run test:propuestas && npm run test:informacion",
-    "verify": "npm run check && npm run build && npm test"
+    "test": "node --test \"tests/*.test.mjs\"",
+    "verify": "npm run check && npm test"
   },
   "dependencies": {
     "astro": "7.4.13"

@@ -4,8 +4,11 @@ import { resolverFoto } from './medios.ts';
 import { identidad } from './parador.ts';
 
 export function leerPresentacion(revision = false) {
-  const { presentacion, fortalezas } = identidad.unidades;
+  const { tituloPresentacion, presentacion, fortalezas } = identidad.unidades;
+  const titulo = paraLectura(tituloPresentacion, revision);
   return {
+    titulo,
+    encabezado: titulo?.valor || 'Un lugar para compartir la montaña',
     fortalezas: paraLectura(fortalezas, revision)?.valor ?? [],
     introduccion: paraLectura(presentacion, revision),
   };
@@ -33,6 +36,7 @@ export function leerEspacios(revision = false) {
 
 const vistas = [
   { id: 'predio-atardecer', rotulo: 'El predio al atardecer' },
+  { id: 'pileta-deck', rotulo: 'Pileta y deck' },
   { id: 'relieve-montana', rotulo: 'El entorno de montaña' },
 ];
 

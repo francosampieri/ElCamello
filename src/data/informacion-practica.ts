@@ -38,6 +38,5 @@ export function leerUbicacion(revision = false, fuente: FuenteUbicacion = catalo
     direccion: paraLectura(direccion, revision),
     indicaciones: paraLectura(indicaciones, revision),
     hrefMapa,
-    mapaInvalido: revision && enlaceMapa.estado === 'confirmado' && !hrefMapa,
   };
 }

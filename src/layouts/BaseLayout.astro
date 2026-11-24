@@ -1,24 +1,28 @@
 ---
 import '../styles/global.css';
 import Navegacion from '../components/Navegacion.astro';
-import { destinosHabilitados, inicio } from '../data/navegacion.ts';
-import type { EnlaceNavegacion } from '../data/navegacion.ts';
-import { contacto, identidad } from '../data/parador.ts';
+import PiePaisaje from '../components/PiePaisaje.astro';
+import { archivoFoto } from '../data/fotos.ts';
+import { leerNosotros } from '../data/informacion-practica.ts';
+import { enlacesPrincipales } from '../data/navegacion.ts';
+import { identidad } from '../data/parador.ts';
+import { leerPreguntasGenerales } from '../data/preguntas.ts';
 
 interface Props {
   title?: string;
-  enlaces?: readonly EnlaceNavegacion[];
-  rutaInicio?: string;
+  inmersivo?: boolean;
+  anchoCompleto?: boolean;
 }
 
-const {
-  title = 'Parador El Camello',
-  enlaces = destinosHabilitados([inicio], ['inicio']),
-  rutaInicio = '/',
-} = Astro.props;
-const { nombre } = identidad.unidades;
-const marca = nombre.estado !== 'pendiente' ? nombre.valor : title;
-const { instagram } = contacto.unidades;
+const nombre = identidad.unidades.nombre;
+const marca = nombre.estado === 'confirmado' ? nombre.valor : 'Parador El Camello';
+const { title = marca, inmersivo = false, anchoCompleto = false } = Astro.props;
+const borradores = import.meta.env.DEV;
+const nosotros = leerNosotros({ revision: borradores, existeFoto: referencia => Boolean(archivoFoto(referencia)) });
+const enlaces = enlacesPrincipales({
+  nosotros: Boolean(nosotros.historia || nosotros.fotos.length),
+  preguntas: leerPreguntasGenerales(borradores).length > 0,
+});
 ---
 
 <!doctype html>
@@ -30,16 +34,15 @@ const { instagram } = contacto.unidades;
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
-    <header class="cabecera">
-      <a class="marca-del-sitio" href={rutaInicio}>{marca}</a>
-      <Navegacion enlaces={enlaces} />
-    </header>
-    <main id="contenido" tabindex="-1">
+    {!inmersivo && <Navegacion enlaces={enlaces} marca={marca} />}
+    <main id="contenido" tabindex="-1" class:list={{ 'contenido-inmersivo': inmersivo, 'contenido-completo': anchoCompleto }}>
       <slot />
     </main>
-    <footer class="pie">
-      <p>{marca}</p>
-      {instagram.estado === 'confirmado' && <a href={instagram.valor}>Instagram</a>}
-    </footer>
+    {!inmersivo && <PiePaisaje marca={marca} />}
   </body>
 </html>
+
+<style>
+  .contenido-inmersivo, .contenido-completo { width: 100%; margin: 0; padding: 0; }
+  .contenido-completo { container-type: inline-size; }
+</style>

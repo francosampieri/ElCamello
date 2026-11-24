@@ -1,6 +1,19 @@
-# CHANGES — Secuencia de Implementación
+# CHANGES — Etapas vigentes e historial
 
-> Índice canónico de los changes de **Parador El Camello**.
+El diseño de **Parador El Camello** se trabaja directamente en la principal y las fichas, por secciones y con revisión de Franco. Ver el [flujo vigente](AGENTS.md#trabajo-de-diseño).
+
+## Secuencia vigente
+
+| Change | Estado | Alcance |
+| --- | --- | --- |
+| [C-15 · Diseño frontend por secciones](openspec/changes/archive/2026-11-24-diseno-frontend-por-secciones/registro.md) | Cerrado y archivado | Base visual de la principal, cuatro fichas y galería. |
+| C-16 · Revisión de contenido | Pendiente de apertura | Preparar textos, fotos y datos predefinitivos. Identificar material faltante y preparar la revisión con la dueña. |
+| C-17 · Revisión final de diseño | Previsto después de C-16 | Ajustar animaciones, transiciones, cohesión, fondos, encuadres y detalles de las secciones. Retomar la portada cuando estén las tomas H/V. |
+
+C-16 concentra la revisión editorial prevista en C-10. C-17 continúa el trabajo visual de C-12 y mantiene la dependencia de material para la portada de C-09. Las fichas de abajo conservan el contexto del plan anterior.
+
+## Plan histórico de implementación
+
 > Cada change delimita una unidad de trabajo revisable. Su duración se estimará al proponerlo; este índice no promete sesiones de una cantidad fija de horas ni una fecha contractual.
 > **Leer este archivo antes de ejecutar cualquier `/opsx:propose`.**
 

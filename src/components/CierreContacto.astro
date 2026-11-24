@@ -1,37 +1,119 @@
 ---
-import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
-import { contacto } from '../data/parador.ts';
+import { canalesDeContacto } from './canales-contacto.ts';
 
-interface Props {
-  revision?: boolean;
-}
-
-const revision = Astro.props.revision === true && import.meta.env.DEV;
-const { instagram } = contacto.unidades;
+const canales = canalesDeContacto(import.meta.env.DEV);
 ---
 
-<section id="consulta" aria-labelledby="titulo-consulta" tabindex="-1">
-  <h2 id="titulo-consulta">Contacto</h2>
-  <div class="acciones">
-    <ConsultaWhatsApp ambito={{ tipo: 'general' }} etiqueta="Consultá por tu grupo" {revision} />
-    {instagram.estado === 'confirmado' && (
-      <a href={instagram.valor}>Visitá el perfil de El Camello en Instagram</a>
-    )}
-  </div>
-</section>
+{canales.length > 0 && (
+  <section id="consulta" aria-labelledby="titulo-consulta" tabindex="-1">
+    <div class="banda">
+      <h2 id="titulo-consulta">Contacto</h2>
+      <div class="canales">
+        {canales.map(({ id, nombre, Icono, href }) => {
+          const Tarjeta = href ? 'a' : 'button';
+          return (
+            <Tarjeta class:list={['canal', { principal: id === 'whatsapp' }]} data-canal={id}
+              href={href} type={!href ? 'button' : undefined} disabled={!href || undefined}>
+              <span class="medallon" aria-hidden="true"><Icono class="marca" focusable="false" /></span>
+              <span>{nombre}</span>
+              <span class="flecha" aria-hidden="true">↗</span>
+            </Tarjeta>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}
 
 <style>
-  .acciones {
+  section { container-type: inline-size; }
+  .banda {
+    --petroleo-oscuro: #004f52;
+    padding: clamp(33px, 5.9cqi, 61px) clamp(20px, 6cqi, 64px) clamp(44px, 6.8cqi, 70px);
+    background: var(--accion);
+    color: var(--superficie);
+  }
+  h2 {
+    margin: 0 0 clamp(26px, 4.6cqi, 42px);
+    font-size: clamp(51px, 8.8cqi, 90px);
+    line-height: .9;
+    letter-spacing: -.06em;
+    text-align: center;
+  }
+  .canales {
     display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-    align-items: baseline;
+    justify-content: center;
+    gap: clamp(12px, 2cqi, 18px);
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .canal {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 215px;
+    justify-items: center;
+    align-content: center;
+    gap: clamp(14px, 2.35cqi, 24px);
+    min-height: clamp(155px, 20.5cqi, 196px);
+    padding: 15px 10px;
+    border: 1px solid color-mix(in srgb, var(--superficie) 58%, transparent);
+    border-radius: 16px;
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    font: 700 clamp(16px, 2.1cqi, 21px)/1.2 var(--fuente-lectura);
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+  .canal:disabled { cursor: not-allowed; }
+  .principal {
+    background: var(--superficie);
+    border-color: var(--superficie);
+    color: var(--petroleo-oscuro);
+  }
+  .medallon {
+    display: grid;
+    place-items: center;
+    width: clamp(52px, 8.45cqi, 82px);
+    aspect-ratio: 1;
+    border: 4px solid color-mix(in srgb, var(--superficie) 20%, transparent);
+    border-radius: 50%;
+    background: var(--petroleo-oscuro);
+    color: var(--superficie);
+    outline: 1px solid color-mix(in srgb, var(--superficie) 55%, transparent);
+    outline-offset: 3px;
+    transition: transform 250ms cubic-bezier(.2, .8, .2, 1), outline-offset 250ms ease;
+  }
+  .principal .medallon { background: var(--accion); outline-color: var(--accion); }
+  .medallon .marca { width: clamp(22px, 3cqi, 30px); height: auto; fill: currentColor; }
+  .flecha { display: none; }
+  .canal:focus-visible { outline-color: var(--superficie); outline-offset: 4px; }
+  a.canal:active .medallon { transform: scale(.96); }
+
+  @media (hover: hover) {
+    .canal:not(.principal):hover { border-color: var(--superficie); background: var(--petroleo-oscuro); }
+    .canal:hover .medallon { transform: translateY(-3px); outline-offset: 6px; }
   }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    text-underline-offset: .2em;
+  @container (max-width: 540px) {
+    .banda { padding-bottom: 48px; }
+    .canales { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .canal {
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      justify-items: start;
+      align-items: center;
+      gap: 11px;
+      max-width: none;
+      min-height: 77px;
+      padding: 11px 15px;
+      font-size: 18px;
+    }
+    .medallon { width: 44px; border-width: 3px; }
+    .flecha { display: block; width: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .canal, .medallon { transition: none; }
+    .canal:is(:hover, :active) .medallon { transform: none; }
   }
 </style>

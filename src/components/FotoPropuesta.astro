@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import { archivoFoto } from '../data/fotos-propuestas.ts';
+import { archivoFoto } from '../data/fotos.ts';
 
 interface Props {
-  foto: { referencia: string; textoAlternativo: string; provisional: boolean };
+  foto: { referencia: string; textoAlternativo: string };
   sizes: string;
 }
 
@@ -11,16 +11,4 @@ const { foto, sizes } = Astro.props;
 const archivo = archivoFoto(foto.referencia);
 ---
 
-{archivo && (
-  <figure>
-    <Image src={archivo} alt={foto.textoAlternativo} width={960}
-      widths={[480, 960]} sizes={sizes} format="webp" quality={76} />
-    {foto.provisional && <figcaption>Imagen de ejemplo para revisar</figcaption>}
-  </figure>
-)}
-
-<style>
-  figure { margin: 0; }
-  img { display: block; width: 100%; height: auto; }
-  figcaption { font-size: .9rem; margin-top: .35rem; }
-</style>
+{archivo && <Image src={archivo} alt={foto.textoAlternativo} width={960} widths={[480, 960]} sizes={sizes} format="webp" />}

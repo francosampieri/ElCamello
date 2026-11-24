@@ -1,6 +1,6 @@
 # Arquitectura propuesta
 
-Las tecnologías y versiones verificadas están en [02](02_descripcion_general.md). C-01 creó la base técnica estática y C-02 implementó el catálogo editorial reutilizable. La organización siguiente distingue archivos existentes de carpetas previstas para changes posteriores.
+Las tecnologías y versiones verificadas están en [02](02_descripcion_general.md). C-01 creó la base técnica estática, C-02 implementó el catálogo editorial reutilizable y C-15 llevó la base visual a la principal, las fichas y la galería.
 
 ## Patrones aplicados
 
@@ -9,10 +9,10 @@ Las tecnologías y versiones verificadas están en [02](02_descripcion_general.m
 | Generación de páginas | Principal y propuestas Astro. | Publicar contenido informativo preparado y compartible. |
 | Componentes reutilizables | Navegación, tarjetas, botones, FAQs y estructuras de propuesta. | Mantener consistencia y facilitar cambios. |
 | Datos separados de presentación | Módulos TypeScript. | Reutilizar una fuente de contenido entre principal y detalle. |
-| Interactividad selectiva | Componentes que requieran JavaScript o React. | Incorporar comportamiento donde aporte valor. |
+| Interactividad selectiva | Scripts TypeScript para navegación, recorridos, preguntas y galería. | Incorporar comportamiento donde aporta valor y conservar el acceso al contenido con movimiento reducido. |
 | Variables de diseño | Colores, espacios y tipografías compartidos. | Aplicar los roles de la [identidad visual aprobada por Franco](11_identidad_visual.md) con CSS estándar. |
 
-## Estructura de directorios propuesta
+## Estructura del sitio
 
 ```text
 web/
@@ -23,19 +23,19 @@ web/
 ├── openspec/                  Especificaciones del proyecto
 ├── package.json               Versiones directas y comandos actuales
 ├── package-lock.json          Árbol reproducible de dependencias
-├── tests/smoke.test.mjs        Dos comprobaciones HTTP de la base
+├── tests/sitio.test.mjs        Recorrido HTTP local y builds de prueba
 ├── tests/contenido.test.mjs    Consultas, edición y referencias del catálogo
-├── src/                       Base creada en C-01
-│   ├── pages/index.astro       Página técnica mínima
+├── src/
+│   ├── pages/index.astro       Página principal
+│   ├── pages/galeria.astro     Galería a pantalla completa
 │   ├── pages/propuestas/       Ruta estática de detalle por slug aprobado
 │   ├── layouts/BaseLayout.astro Layout base compartido
-│   ├── styles/global.css      CSS estándar inicial
+│   ├── styles/global.css      Variables visuales y estilos comunes
 │   ├── components/            Componentes compartidos de la experiencia
-│   ├── data/                  C-02: datos editoriales y consultas compartidas
-│   ├── types/                 Previsto cuando sean útiles tipos compartidos
-│   ├── scripts/               Previsto: comportamiento sin React
+│   ├── data/                  Datos editoriales y consultas compartidas
+│   ├── scripts/               Comportamiento de los componentes
 │   └── assets/medios/         Derivados WebP seleccionados
-└── public/                    Previsto: archivos sin procesamiento
+└── public/fuentes/            Tipografías WOFF2 y licencias
 ```
 
 Desde la raíz `web/`, `../fotos/Fotos` contiene originales y `../tmp` derivados auxiliares. No se incluyen en el build ni se trasladan íntegros al repositorio. No se crea todavía una carpeta definitiva de videos: su distribución está pendiente.
@@ -44,11 +44,11 @@ Desde la raíz `web/`, `../fotos/Fotos` contiene originales y `../tmp` derivados
 
 Los componentes Astro organizan contenido y estructura. El CSS de cada componente describe su presentación, con variables compartidas para decisiones visuales comunes. React se incorpora solo cuando simplifique una interacción concreta o permita adaptar un componente adecuado; no es obligatorio para portada, texto o cada animación.
 
-Las galerías, transiciones y recursos de scroll se seleccionarán mediante pruebas con el material real. La arquitectura debe permitir adaptar encuadre e interacción para móvil y desktop. No se elige todavía librería de animación, navegación con transiciones especiales ni tecnología 3D.
+Los recorridos y el movimiento de C-15 se implementaron con CSS y TypeScript. `FranjaFotos.astro` comparte el carrusel entre la principal y las fichas. Los encuadres y la continuidad entre secciones se revisarán con el material predefinitivo. Ver el [registro de C-15](../openspec/changes/archive/2026-11-24-diseno-frontend-por-secciones/registro.md).
 
-C-06 entrega `Presentacion.astro` y `ElParador.astro` para C-11. Leen del catálogo con proyección confirmada por defecto y borradores identificados en desarrollo. La galería usa fotografías de contexto con rótulos y conserva las fichas de los espacios sin foto. Las anclas estables son `presentacion` y `el-parador`. Ver [revisión y composición](../README.md#revisar-la-presentación-y-el-parador).
+`src/pages/index.astro` compone Presentación, El Parador, Propuestas, Nosotros, Ubicación, Preguntas frecuentes, Contacto y Galería. Los bloques leen el catálogo compartido o sus selecciones de muestra en desarrollo. El build público aplica los estados editoriales. La navegación de la principal actualiza la sección activa al hacer scroll. Ver [cómo abrir la principal](../README.md#abrir-el-sitio).
 
-C-07 entrega `ConjuntoPropuestas.astro` con el ancla `propuestas` para C-11 y `FichaPropuesta.astro` para el detalle. El build usa slugs elegibles del catálogo y genera `404.html` con regreso al inicio. Las rutas inyectadas de desarrollo usan los ID estables del catálogo. Los medios de propuestas se filtran antes de importarse en el build para limitar la salida a los derivados aprobados. Ver [revisión de propuestas](../README.md#revisar-las-propuestas).
+`ConjuntoPropuestas.astro` enlaza las fichas que usa `FichaPropuesta.astro`. La ruta `/propuestas/<segmento>/` usa IDs en desarrollo y slugs aprobados en el build. Una ficha vuelve a `/#propuestas`. La salida genera `404.html` para los destinos inexistentes. Las fotos aptas para incluir en el sitio se registran mediante imports explícitos en `src/data/fotos.ts`.
 
 ## Tratamiento de medios
 
@@ -64,7 +64,7 @@ No hay autenticación, autorización de aplicación ni almacenamiento de cliente
 
 Los enlaces externos se construyen desde valores controlados; WhatsApp utiliza un mensaje correctamente codificado y el número validado. No se necesita una API key para abrir ese enlace. Los permisos de las cuentas de desarrollo, alojamiento y dominio pertenecen a la operación externa.
 
-C-05 aplica la estructura compartida a la principal y deja el contenido de sección en el slot de `BaseLayout`. Los destinos habilitados se vinculan a rutas y fragmentos existentes. El menú móvil funciona como desplegable nativo y conserva el scroll. La revisión local permite probar anclas entre páginas y consultar borradores. La salida pública incluye la acción de WhatsApp cuando están confirmados el destinatario y el mensaje de ese contexto. Ver [operación y ubicación de datos](../README.md#navegación-y-mensajes-de-consulta).
+`BaseLayout` comparte navegación y pie entre la principal y las fichas. El menú móvil abre un panel y conserva un desplegable nativo como respaldo. La revisión local permite probar anclas entre páginas y consultar borradores. La salida pública incluye la acción de WhatsApp cuando están confirmados el destinatario y el mensaje de ese contexto. Ver [ubicación de los datos](../README.md#dónde-editar).
 
 ## Variables de entorno
 
@@ -74,8 +74,8 @@ No hay variables de entorno obligatorias cerradas en esta fase. Dominio canónic
 
 Vercel es el alojamiento previsto por el acuerdo anterior. La publicación requiere configurar dominio, build y distribución de archivos según las condiciones y límites vigentes del servicio; no se asume capacidad gratuita ilimitada. Esto representa infraestructura simple de publicación, sin backend, contenedores ni base de datos propios.
 
-Las versiones de la base quedaron fijadas en C-01 y se registran en [02](02_descripcion_general.md). Los scripts actuales son `npm run dev`, `npm run check`, `npm run build`, `npm run preview`, `npm test` y `npm run verify`; sus instrucciones están en el [README raíz](../README.md). `verify` ejecuta tipos, build y dos smokes HTTP con `node --test`: portada técnica con HTTP 200 e identidad en español, y ruta inexistente con HTTP 404. No se instaló `@playwright/test`.
+Las versiones de la base quedaron fijadas en C-01 y se registran en [02](02_descripcion_general.md). El [README raíz](../README.md#verificar) explica el uso de los comandos. `npm run verify` ejecuta `astro check` y las pruebas con `node --test`. Estas comprueban el catálogo, las rutas locales, la generación de builds y el filtro de contenido provisional.
 
-Las verificaciones de instalación limpia, servidor local y propagación de errores están documentadas en [la evidencia de C-01](../openspec/changes/archive/2026-11-19-foundation-setup/verification.md). Las pruebas de contenido comercial, navegación e interacción se ampliarán con las funcionalidades correspondientes; esta verificación de base no acredita el diseño visual ni las experiencias de C-03 en adelante.
+Las verificaciones de instalación limpia, servidor local y propagación de errores están documentadas en [la evidencia de C-01](../openspec/changes/archive/2026-11-19-foundation-setup/verification.md). Las pruebas visuales de la principal, las fichas y la galería se registraron en [C-15](../openspec/changes/archive/2026-11-24-diseno-frontend-por-secciones/registro.md#verificación-al-cierre).
 
 Las futuras agenda y analítica se tratarán mediante un alcance posterior, sin reservar ahora infraestructura innecesaria para ellas.

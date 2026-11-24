@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import type { PanelDePropuesta } from '../data/propuestas-diseno.ts';
+
+interface Props { paneles: PanelDePropuesta[] }
+const { paneles } = Astro.props;
+---
+
+<div class="acordeon" data-acordeon-propuestas>
+  {paneles.map(({ id, titulo, resumen, foto, alt, foco, href }) => (
+    <article class="panel" data-panel-propuesta>
+      <Image class="foto" src={foto} alt={alt} style={`--foco-foto: ${foco}`}
+        widths={[400, 720, 960]} sizes="(min-width: 42rem) 68vw, 92vw" />
+      <div class="cuerpo">
+        <h3>
+          <span class="titulo-estatico">{titulo}</span>
+          <button class="disparador" type="button" aria-controls={`resumen-propuesta-${id}`} aria-expanded="true">
+            <span>{titulo}</span>
+            <span class="marca" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="detalle" id={`resumen-propuesta-${id}`}>
+          <p>{resumen}</p>
+          <a class="enlace" href={href} aria-label={`Ver más sobre ${titulo}`}>
+            Ver más <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .acordeon {
+    container-type: inline-size;
+    display: flex;
+    gap: .5rem;
+    --sombra: #101812;
+  }
+
+  .panel {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 16rem;
+    flex: 1 1 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--sombra);
+    color: var(--blanco);
+    align-content: end;
+  }
+
+  .foto {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--foco-foto);
+  }
+
+  .panel::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    background: linear-gradient(180deg, transparent 23%, rgb(16 24 18 / 14%) 41%, rgb(13 21 16 / 94%) 100%);
+    pointer-events: none;
+  }
+
+  .cuerpo { padding: clamp(.75rem, 1.6cqi, .95rem); }
+  .cuerpo h3 { margin: 0; }
+  .disparador { display: none; }
+  .detalle {
+    display: grid;
+    gap: .5rem .875rem;
+    margin-block-start: .625rem;
+  }
+  .detalle[hidden] { display: none; }
+  .detalle p { margin: 0; max-width: 39ch; font-size: .9375rem; line-height: 1.4; }
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    gap: .45rem;
+    min-height: 44px;
+    padding-inline: .8125rem;
+    border-radius: 3px;
+    background: var(--accion);
+    color: var(--blanco);
+    font: 700 .875rem/1.2 var(--fuente-lectura);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .enlace:hover { background: #005458; }
+  .disparador:focus-visible, .enlace:focus-visible {
+    outline: 2px solid var(--superficie);
+    outline-offset: 3px;
+  }
+
+  .acordeon[data-listo] { height: clamp(24.375rem, 49vw, 30.3125rem); }
+  [data-listo] .panel {
+    min-height: 0;
+    transition: flex-grow 460ms cubic-bezier(.77, 0, .175, 1);
+  }
+  [data-listo] .panel[data-abierto] { flex-grow: 4.4; }
+  [data-listo] .foto {
+    transform: scale(1.08);
+    transition: transform 620ms cubic-bezier(.23, 1, .32, 1);
+  }
+  [data-listo] [data-abierto] > .foto { transform: none; }
+  [data-listo] .panel:not([data-abierto])::after {
+    background: linear-gradient(180deg, rgb(15 21 15 / 14%) 35%, rgb(12 19 14 / 94%) 100%);
+  }
+  [data-listo] .cuerpo { position: absolute; inset: auto 0 0; }
+  [data-listo] [data-abierto] .cuerpo { padding: clamp(1rem, 3cqi, 2rem); }
+  [data-listo] .titulo-estatico { display: none; }
+  [data-listo] .disparador {
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: start;
+    justify-content: end;
+    gap: .5625rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font: 800 clamp(.875rem, 1.85cqi, 1.25rem)/1.06 var(--fuente-titular);
+    letter-spacing: -.03em;
+    cursor: pointer;
+  }
+  [data-listo] [data-abierto] .disparador {
+    font-size: clamp(2rem, 5cqi, 3.06rem);
+    letter-spacing: -.053em;
+  }
+  .marca { flex: 0 0 auto; font: 400 1.3125rem/1 var(--fuente-lectura); color: var(--superficie); }
+  [data-abierto] .marca { display: none; }
+  [data-listo] .detalle {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: end;
+    animation: abrir-propuesta 300ms cubic-bezier(.23, 1, .32, 1) both;
+  }
+
+  @keyframes abrir-propuesta {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @container (min-width: 38.8125rem) and (max-width: 45.625rem) {
+    [data-listo] .panel[data-abierto] { flex-grow: 3.8; }
+  }
+
+  @media (max-width: 42rem) {
+    .acordeon { flex-direction: column; }
+    .acordeon[data-listo] { height: 30.1875rem; }
+    [data-listo] .panel { flex: 0 0 60px; transition-property: flex-basis, flex-grow; }
+    [data-listo] .panel[data-abierto] { flex: 1 1 0; }
+    [data-listo] .cuerpo { padding: .5rem .8125rem; }
+    [data-listo] .disparador {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.1875rem;
+    }
+    [data-listo] [data-abierto] .disparador { font-size: clamp(1.875rem, 8.55cqi, 2.45rem); }
+    [data-listo] .detalle { grid-template-columns: minmax(0, 1fr); gap: .5625rem; margin-block-start: .4375rem; }
+    .detalle p { font-size: .875rem; }
+    [data-listo] .panel:not([data-abierto])::after { background: linear-gradient(90deg, rgb(12 19 14 / 93%), rgb(12 19 14 / 48%)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-listo] .panel, [data-listo] .foto { transition: none; }
+    [data-listo] .detalle { animation: none; }
+  }
+</style>
+
+<script>
+  const hoverDeEscritorio = matchMedia('(min-width: 42.001rem) and (hover: hover) and (pointer: fine)');
+
+  for (const acordeon of document.querySelectorAll<HTMLElement>('[data-acordeon-propuestas]')) {
+    const paneles = [...acordeon.querySelectorAll<HTMLElement>('[data-panel-propuesta]')].flatMap(panel => {
+      const boton = panel.querySelector<HTMLButtonElement>('.disparador');
+      const detalle = panel.querySelector<HTMLElement>('.detalle');
+      return boton && detalle ? [{ panel, boton, detalle }] : [];
+    });
+    const primero = paneles[0];
+    if (!primero) continue;
+    let activo: HTMLElement | undefined;
+
+    function abrir(elegido: HTMLElement) {
+      if (elegido === activo) return;
+      activo = elegido;
+      for (const { panel, boton, detalle } of paneles) {
+        const abierto = panel === elegido;
+        panel.toggleAttribute('data-abierto', abierto);
+        boton.setAttribute('aria-expanded', String(abierto));
+        detalle.hidden = !abierto;
+      }
+    }
+
+    for (const { panel, boton } of paneles) {
+      panel.addEventListener('pointerenter', evento => {
+        if (hoverDeEscritorio.matches && evento.pointerType === 'mouse' && !acordeon.querySelector('.enlace:focus')) abrir(panel);
+      });
+      boton.addEventListener('focus', () => abrir(panel));
+      panel.addEventListener('click', evento => {
+        if (evento.target instanceof Element && !evento.target.closest('a')) abrir(panel);
+      });
+    }
+
+    abrir(primero.panel);
+    acordeon.setAttribute('data-listo', '');
+  }
+</script>

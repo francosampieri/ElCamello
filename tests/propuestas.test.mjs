@@ -20,13 +20,17 @@ test('los cuatro públicos conservan identidad y solo reciben sus propios servic
   const opciones = { revision: true };
   const [empresas, adultos, infantiles, primaria] = ids.map(id => contenido.leerPropuesta(id, opciones));
 
-  assert.equal(new Set([empresas, adultos, infantiles, primaria].map(ficha => ficha.publico.valor)).size, 4);
+  assert.equal(new Set([empresas, adultos, infantiles, primaria].map(ficha => ficha.titulo.valor)).size, 4);
   assert.ok(adultos.opcionales.valor.includes('Barra'));
   assert.ok(infantiles.opcionales.valor.includes('Pelotero'));
   assert.ok(!infantiles.opcionales.valor.includes('Barra'));
   assert.deepEqual(primaria.incluidos.valor, ['Recreación con coordinadores']);
   assert.equal(primaria.duracion.valor, 'De 10 a 19 h');
-  assert.deepEqual([adultos, infantiles, primaria].map(ficha => ficha.faqs), [[], [], []]);
+  assert.deepEqual([adultos, infantiles, primaria].map(ficha => ficha.faqs.map(({ valor }) => valor.pregunta)), [
+    ['¿Puedo festejar de día o al atardecer?'],
+    ['¿Qué opciones de entretenimiento podemos sumar?'],
+    ['¿Las familias pueden organizar el encuentro?'],
+  ]);
   assert.equal(contenido.leerPropuesta('desconocida', opciones), undefined);
 });
 
@@ -42,20 +46,16 @@ test('una edición del título se lee desde la misma fuente por ID', () => {
   assert.equal(contenido.leerPropuesta('empresas', { fuente }).titulo, titulo);
 });
 
-test('la revisión identifica ejemplos y faltantes y la lectura pública los omite', () => {
+test('el desarrollo usa borradores del catálogo y la lectura pública los omite', () => {
   const interna = contenido.leerPropuesta('empresas', { revision: true });
   assert.equal(interna.titulo.estado, 'provisional');
-  assert.equal(interna.precio?.estado, 'provisional');
-  assert.equal(interna.precio?.valor.importe, 25000);
-  assert.ok(interna.revisiones.some(dato => dato.ubicacion === 'propuestas.empresas.medios' && dato.estado === 'pendiente'));
-  assert.ok(interna.revisiones.some(dato => dato.ubicacion === 'faqs.dinamica-empresas.contenido' && dato.estado === 'provisional'));
+  assert.equal(interna.duracion.estado, 'provisional');
+  assert.equal(interna.faqs[0].estado, 'provisional');
 
   const publica = contenido.leerPropuesta('empresas');
   assert.equal(publica.titulo, undefined);
   assert.equal(publica.duracion, undefined);
-  assert.equal(publica.precio, undefined);
   assert.deepEqual(publica.faqs, []);
-  assert.deepEqual(publica.revisiones, []);
   assert.equal(publica.incluidos.estado, 'confirmado');
 });
 
@@ -68,13 +68,6 @@ function fuenteCon(unidades, medios = contenido.catalogo.medios) {
     ),
   };
 }
-
-test('confirmar un importe editorial no decide su publicación', () => {
-  const precio = confirmado({ importe: 15001, moneda: 'ARS', por: 'persona' }, 'Fixture');
-  const fuente = fuenteCon({ precio });
-  assert.equal(contenido.leerPropuesta('empresas', { fuente }).precio, undefined);
-  assert.equal(contenido.leerPropuesta('empresas', { fuente, revision: true }).precio, precio);
-});
 
 test('una foto exige un derivado y una asociación editorial válida para el entorno', () => {
   const existeFoto = nombre => nombre === 'foto-confirmada.webp';
@@ -94,12 +87,12 @@ test('una foto exige un derivado y una asociación editorial válida para el ent
   const enRevision = fuenteCon({ medios: provisional(ids, 'Elegir selección') }, catalogoMedios);
   assert.deepEqual(contenido.leerPropuesta('empresas', { fuente: enRevision, existeFoto }).fotos, []);
   const fotosRevision = contenido.leerPropuesta('empresas', { fuente: enRevision, existeFoto, revision: true }).fotos;
-  assert.equal(fotosRevision.find(foto => foto.id === 'seleccionada')?.provisional, true);
+  assert.deepEqual(fotosRevision.map(foto => foto.id), ['seleccionada']);
 
   const fuente = fuenteCon({ medios: confirmado(ids, 'Fixture') }, catalogoMedios);
   const ficha = contenido.leerPropuesta('empresas', { fuente, existeFoto });
-  assert.deepEqual(ficha.fotos.map(foto => [foto.id, foto.textoAlternativo, foto.provisional]), [
-    ['seleccionada', 'Sector del predio de prueba', false],
+  assert.deepEqual(ficha.fotos.map(foto => [foto.id, foto.textoAlternativo]), [
+    ['seleccionada', 'Sector del predio de prueba'],
   ]);
   assert.deepEqual(contenido.leerPropuesta('empresas', { fuente, existeFoto: () => false }).fotos, []);
   assert.deepEqual(contenido.leerPropuesta('primaria-padres', { fuente, existeFoto, revision: true }).fotos, []);
@@ -112,13 +105,15 @@ test('genera la URL pública de un slug confirmado, con título confirmado y el 
   ]);
 });
 
-test('la revisión deriva cuatro enlaces de los IDs de origen, sin destino para el contacto personalizado', () => {
-  assert.deepEqual(contenido.rutasDeRevision().map(ruta => ruta.href), [
-    '/revision-propuestas/empresas/',
-    '/revision-propuestas/cumpleanos-adultos/',
-    '/revision-propuestas/cumpleanos-infantiles/',
-    '/revision-propuestas/primaria-padres/',
+test('las fichas de desarrollo mantienen rutas por ID y requieren un título utilizable', () => {
+  assert.deepEqual(contenido.rutasDeDesarrollo().map(ruta => ruta.href), [
+    '/propuestas/empresas/',
+    '/propuestas/cumpleanos-adultos/',
+    '/propuestas/cumpleanos-infantiles/',
+    '/propuestas/primaria-padres/',
   ]);
+  const sinTitulo = fuenteCon({ titulo: pendiente('Redactar') }).propuestas;
+  assert.ok(contenido.rutasDeDesarrollo(sinTitulo).every(ruta => ruta.id !== 'empresas'));
 });
 
 test('omite slugs pendientes, títulos sin confirmar y slugs confirmados de formato inválido', () => {
@@ -156,7 +151,7 @@ test('al corregir un slug público desaparece la URL anterior y la revisión con
   const corregida = fuenteCon({ titulo, slug: confirmado('jornada-2', 'Fixture') }).propuestas;
   assert.deepEqual(contenido.resolverRutasPublicas(anterior).destinos.map(ruta => ruta.href), ['/propuestas/jornada/']);
   assert.deepEqual(contenido.resolverRutasPublicas(corregida).destinos.map(ruta => ruta.href), ['/propuestas/jornada-2/']);
-  assert.deepEqual(contenido.rutasDeRevision(corregida), contenido.rutasDeRevision(anterior));
+  assert.deepEqual(contenido.rutasDeDesarrollo(corregida), contenido.rutasDeDesarrollo(anterior));
 });
 
 test('una propuesta sin texto aprobado no hereda el mensaje general ni otro ámbito', () => {

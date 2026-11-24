@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { catalogo, leerPropuesta, listarPendientes, validarCatalogo } from '../src/data/contenido.ts';
 import { confirmado, pendiente, provisional } from '../src/data/editorial.ts';
 import { leerNosotros, leerUbicacion } from '../src/data/informacion-practica.ts';
-import { leerPreguntasGenerales } from '../src/data/preguntas.ts';
+import { agruparPreguntasGenerales, leerPreguntasGenerales } from '../src/data/preguntas.ts';
 
 test('Nosotros lee el borrador de la familia en revisión y registra el faltante de C-04', () => {
   const vista = leerNosotros({ revision: true, existeFoto: () => true });
@@ -97,14 +97,14 @@ test('el enlace de mapa exige confirmación y un destino HTTPS absoluto utilizab
   for (const valor of ['', '/entrada', '//mapa.example/entrada', 'https:mapa.example', 'http://mapa.example', 'javascript:alert(1)', 'https://']) {
     const enlaceMapa = confirmado(valor, 'Fixture');
     assert.equal(ubicacionCon({ enlaceMapa }).hrefMapa, undefined, valor);
-    assert.equal(ubicacionCon({ enlaceMapa }, true).mapaInvalido, true, valor);
+    assert.equal(ubicacionCon({ enlaceMapa }, true).hrefMapa, undefined, valor);
   }
 });
 
 test('la lectura de preguntas distingue estados, textos utilizables y vínculos a una o más fichas', () => {
   const texto = { pregunta: '¿Pregunta de prueba?', respuesta: 'Respuesta informativa.' };
   const general = { id: 'general', unidades: { contenido: confirmado(texto, 'Fixture') } };
-  const borrador = { id: 'borrador', unidades: { contenido: provisional(texto, 'Revisar') } };
+  const borrador = { id: 'borrador', categoria: 'el-parador', unidades: { contenido: provisional(texto, 'Revisar') } };
   const vacia = { id: 'vacia', unidades: { contenido: confirmado({ ...texto, respuesta: ' ' }, 'Fixture') } };
   const propia = { ...general, id: 'propia', referencias: { propuestas: ['empresas'] } };
   const compartida = { ...general, id: 'compartida', referencias: { propuestas: ['empresas', 'primaria-padres'] } };
@@ -112,6 +112,10 @@ test('la lectura de preguntas distingue estados, textos utilizables y vínculos 
   assert.deepEqual(leerPreguntasGenerales(false, fuente), [general.unidades.contenido]);
   assert.deepEqual(leerPreguntasGenerales(true, fuente), [general.unidades.contenido, borrador.unidades.contenido]);
   assert.deepEqual(leerPreguntasGenerales(true, [vacia, propia, compartida]), []);
+  assert.deepEqual(agruparPreguntasGenerales(false, fuente), [
+    { id: 'reservas', nombre: 'Reservas', preguntas: [general.unidades.contenido] },
+  ]);
+  assert.deepEqual(agruparPreguntasGenerales(true, fuente).map(({ id }) => id), ['reservas', 'el-parador']);
   assert.equal(leerPropuesta('empresas', { fuente: { ...catalogo, faqs: fuente } }).faqs.length, 2);
   assert.equal(leerPropuesta('primaria-padres', { fuente: { ...catalogo, faqs: fuente } }).faqs.length, 1);
 });

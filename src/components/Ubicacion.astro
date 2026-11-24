@@ -1,33 +1,117 @@
 ---
+import { Image } from 'astro:assets';
 import { leerUbicacion } from '../data/informacion-practica.ts';
 
-interface Props {
-  revision?: boolean;
-}
-
-const revision = Astro.props.revision === true && import.meta.env.DEV;
-const { localidad, direccion, indicaciones, hrefMapa, mapaInvalido } = leerUbicacion(revision);
+const { localidad, direccion, indicaciones, hrefMapa } = leerUbicacion(import.meta.env.DEV);
+const fotoProvisional = import.meta.env.DEV
+  ? (await import('../assets/medios/c15-ubicacion-paisaje.webp')).default
+  : undefined;
 ---
 
 <section id="ubicacion" aria-labelledby="titulo-ubicacion" tabindex="-1">
-  <h2 id="titulo-ubicacion">Ubicación y acceso</h2>
-  {localidad && <p>{localidad.valor}</p>}
-  {(direccion || indicaciones) && (
-    <dl>
-      {direccion && (
-        <div>
-          <dt>Dirección</dt>
-          <dd>{direccion.valor}{direccion.estado === 'provisional' && <small> Dirección provisional</small>}</dd>
-        </div>
+  <div class:list={['panoramica', { 'con-paisaje': Boolean(fotoProvisional) }]}>
+    {fotoProvisional && (
+      <div class="paisaje">
+        <Image src={fotoProvisional} alt="" widths={[768, fotoProvisional.width]}
+          sizes="(max-width: 50rem) 752px, (min-width: 74rem) 70rem, 94vw" format="webp" quality={82} />
+      </div>
+    )}
+    <div class="ubicacion-texto">
+      <h2 id="titulo-ubicacion">Cómo llegar</h2>
+      {localidad && <p>{localidad.valor}</p>}
+      {(direccion || indicaciones) && (
+        <dl>
+          {direccion && (
+            <div>
+              <dt>Dirección</dt>
+              <dd>{direccion.valor}</dd>
+            </div>
+          )}
+          {indicaciones && (
+            <div>
+              <dt>Indicaciones</dt>
+              <dd>{indicaciones.valor}</dd>
+            </div>
+          )}
+        </dl>
       )}
-      {indicaciones && (
-        <div>
-          <dt>Indicaciones</dt>
-          <dd>{indicaciones.valor}{indicaciones.estado === 'provisional' && <small> Indicaciones provisionales</small>}</dd>
-        </div>
+      {hrefMapa && (
+        <a class="accion-principal" href={hrefMapa}>Abrir en Google Maps <span aria-hidden="true">↗</span></a>
       )}
-    </dl>
-  )}
-  {hrefMapa && <a class="accion-principal" href={hrefMapa}>Cómo llegar</a>}
-  {mapaInvalido && <p class="estado-editorial">Revisar el enlace al mapa. Se necesita una URL HTTPS válida.</p>}
+    </div>
+  </div>
 </section>
+
+<style>
+  section { container-type: inline-size; }
+  .panoramica {
+    display: grid;
+    background: var(--tinta);
+    color: var(--superficie);
+  }
+  .con-paisaje { min-height: 415px; }
+  .paisaje, .ubicacion-texto { grid-area: 1 / 1; }
+  .paisaje { position: relative; }
+  .paisaje img, .paisaje::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .paisaje img {
+    object-fit: cover;
+    object-position: 56% 55%;
+  }
+  .paisaje::after {
+    content: '';
+    background: linear-gradient(90deg, rgb(19 27 22 / 89%), rgb(19 27 22 / 62%) 38%, transparent 76%);
+  }
+  .ubicacion-texto {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-self: center;
+    justify-items: start;
+    padding: 46px clamp(24px, 5.6cqi, 58px);
+  }
+  h2 {
+    margin: 0;
+    max-width: 8.5ch;
+    font-size: clamp(46px, 8.2cqi, 88px);
+    line-height: .92;
+    letter-spacing: -.059em;
+    text-wrap: balance;
+  }
+  p {
+    margin: 16px 0 0;
+    font-size: clamp(17px, 2.25cqi, 24px);
+    line-height: 1.25;
+    font-weight: 500;
+  }
+  dl { display: grid; gap: .5rem; max-width: 30ch; margin: 1rem 0 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .accion-principal {
+    gap: 13px;
+    margin-top: 26px;
+    min-height: 48px;
+    padding: 10px 17px;
+    border: 1px solid rgb(250 234 203 / 72%);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .accion-principal:hover { text-decoration: underline; text-underline-offset: .18em; }
+  .accion-principal:focus-visible { outline-color: var(--superficie); }
+
+  @container (max-width: 620px) {
+    .con-paisaje { min-height: 423px; }
+    .ubicacion-texto { align-self: end; padding: 30px clamp(18px, 6.4cqi, 32px); }
+    h2 { max-width: none; font-size: clamp(44px, 13.8cqi, 58px); }
+    p { margin-top: 12px; }
+    .accion-principal { margin-top: 19px; }
+    .paisaje::after {
+      background: linear-gradient(0deg, rgb(19 27 22 / 97%), rgb(19 27 22 / 73%) 44%, transparent 82%);
+    }
+  }
+</style>

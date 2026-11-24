@@ -1,13 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ConsultaWhatsApp from '../components/ConsultaWhatsApp.astro';
-import { identidad } from '../data/parador.ts';
-
-const { nombre, localidad } = identidad.unidades;
+import Presentacion from '../components/Presentacion.astro';
+import ElParador from '../components/ElParador.astro';
+import ConjuntoPropuestas from '../components/ConjuntoPropuestas.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import PreguntasFrecuentes from '../components/PreguntasFrecuentes.astro';
+import CierreContacto from '../components/CierreContacto.astro';
+import FranjaGaleria from '../components/FranjaGaleria.astro';
 ---
 
 <BaseLayout>
-  {nombre.estado !== 'pendiente' && <h1>{nombre.valor}</h1>}
-  {localidad.estado !== 'pendiente' && <p>{localidad.valor}.</p>}
-  <ConsultaWhatsApp ambito={{ tipo: 'general' }} etiqueta="Consultá por tu grupo" />
+  <Presentacion />
+  <ElParador />
+  <ConjuntoPropuestas />
+  <Nosotros />
+  <Ubicacion />
+  <PreguntasFrecuentes />
+  <CierreContacto />
+  <FranjaGaleria />
 </BaseLayout>

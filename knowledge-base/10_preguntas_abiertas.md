@@ -31,16 +31,16 @@ Este registro separa lo que falta decidir de lo ya aprobado. Un pendiente de con
 |---|---|---|---|---|
 | PA-01 | Alta | Definir escenas y producir todas las tomas nuevas H/V de portada y respaldos. | Portada final; pedir material temprano, no bloquea primeras composiciones. | Franco define pedido; dueña coordina material. |
 | PA-02 | Alta | Elegir distribución de videos tras medir exportaciones, calidad, cuotas y carga móvil. | Integración audiovisual definitiva. | Franco, con condiciones del servicio verificadas. |
-| PA-03 | Alta | Probar y elegir galerías, transiciones y recorrido de scroll por sección. | Diseño interactivo final; resolver con prototipos y material real. | Franco. |
+| PA-03 | Alta | Afinar transiciones, animaciones, ritmo del scroll y continuidad visual entre las secciones ya diseñadas en C-15. | Revisión final de diseño en C-17, con el contenido predefinitivo de C-16. | Franco. |
 | PA-04 | Alta | Confirmar nombres comerciales y slugs públicos de las cuatro propuestas. | Rutas, navegación y metadatos definitivos. | Franco propone; dueña confirma. |
 | PA-05 | Alta | Precisar incluidos, extras, horarios, capacidades y condiciones por propuesta. | Publicación de información comercial; puede llegar durante desarrollo. | Dueña valida, con apoyo comercial. |
 | PA-06 | Alta | Decidir si se publican precios y bajo qué condiciones. | Presentación comercial final de propuestas. | Dueña y responsables comerciales; Franco lo implementa. |
 | PA-07 | Alta | Identificar personas y eventos de las fotos de propuestas. Elegir, identificar y autorizar el retrato de la dueña y la imagen familiar para Nosotros. | Selección audiovisual y afirmaciones de contexto. | Dueña identifica y aprueba, Franco selecciona y prepara los archivos. |
 | PA-08 | Alta | Verificar el número informado en C-05 y aprobar los seis mensajes. Confirmar la dirección escrita, las indicaciones y el acceso físico desde el enlace de Maps entregado por Franco en C-08. | Contacto y ubicación antes de publicar. | Dueña y responsable comercial confirman datos y recorrido, Franco verifica enlaces. |
-| PA-09 | Media | Aprobar los textos de presentación, historia familiar y FAQs generales. Revisar exclusividad, tamaño del grupo y consulta de fecha. | Revisión editorial final. | Franco redacta, dueña confirma. |
+| PA-09 | Media | Revisar los textos de presentación, historia familiar y preguntas generales y de cada propuesta. Confirmar exclusividad, tamaño del grupo y consulta de fecha. | Versión predefinitiva y lista para confirmar en C-16. | Franco redacta, dueña confirma. |
 | PA-10 | Media | Precisar personal calificado, condiciones de actividades, temporada de pileta y modalidad del pernocte a consulta. | Publicación de las afirmaciones sobre servicios. | Dueña. |
 | PA-12 | Media | Definir dominio final, accesos y configuración de alojamiento y publicación. | Despliegue e indexación; verificar límites y condiciones vigentes. | Cliente gestiona dominio; Franco configura lo acordado. |
-| PA-13 | Media | Franco eligió Aventura, su paleta y el carácter de titulares gruesos en C-03. Queda la revisión de marca con la dueña, la familia tipográfica definitiva y la adaptación al material final. Ver [identidad visual](11_identidad_visual.md). | Aplicación final de marca y tipografía, con recursos gratuitos. | Franco, con revisión de la dueña. |
+| PA-13 | Media | Franco eligió Aventura y su paleta en C-03 y Bricolage Grotesque con DM Sans en C-15. Queda la revisión de marca con la dueña y la adaptación de escala y composición al material final. Ver [identidad visual](11_identidad_visual.md). | Aplicación final de la identidad visual. | Franco, con revisión de la dueña. |
 | PA-14 | Media | Acordar dispositivos de prueba y criterios técnicos concretos de carga/fluidez. | Verificación de calidad antes de publicar. | Franco. |
 
 ## Resoluciones registradas

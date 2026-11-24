@@ -8,7 +8,12 @@ export const identidad = {
   unidades: {
     nombre: confirmado('Parador El Camello', relevamiento),
     localidad: confirmado('Cacheuta, Mendoza', relevamiento),
-    presentacion: provisional('Un parador de montaña para disfrutar en grupo. El predio es exclusivo para cada reserva y la jornada se adapta a lo que quieren compartir.', 'Revisar el texto de presentación.', origenComercial),
+    tituloPresentacion: provisional('La montaña para tu grupo', 'Revisar el titular de presentación.', origenComercial),
+    presentacion: provisional([
+      'El predio queda en exclusiva para tu grupo.',
+      'Hay juegos y actividades al aire libre.',
+      'Armamos el encuentro a tu medida.',
+    ].join('\n'), 'Revisar el texto de presentación.', origenComercial),
     fortalezas: confirmado(['Exclusividad', 'Paisaje de montaña', 'Variedad de actividades', 'Personalización'], relevamiento),
     historia: provisional('El nombre del parador está relacionado con el cerro El Camello. La familia que recibe a los grupos tiene más de 15 años de experiencia en complejos turísticos y recreativos.', 'Validar el texto de historia y el origen del nombre.', {
       ...origenComercial, fuente: `${estructura} y ${relevamiento}`,
@@ -25,6 +30,7 @@ export const contacto: {
     whatsapp: Unidad<string>;
     mensajeGeneral: Unidad<string>;
     mensajePersonalizado: Unidad<string>;
+    correo: Unidad<string>;
     instagram: Unidad<string>;
     direccion: Unidad<string>;
     indicaciones: Unidad<string>;
@@ -39,6 +45,7 @@ export const contacto: {
     }),
     mensajeGeneral: provisional('¡Hola! Quisiera conocer las actividades y opciones para visitar El Camello con mi grupo.', 'Revisar con la dueña antes de habilitar el enlace.', validarContacto),
     mensajePersonalizado: provisional('¡Hola! Quisiera armar una propuesta a medida para mi grupo. ¿Podemos conversar sobre la fecha y las actividades?', 'Revisar con la dueña antes de habilitar el enlace.', validarContacto),
+    correo: pendiente('Confirmar la dirección de Gmail del parador para el bloque Contacto.', validarContacto),
     instagram: confirmado('https://www.instagram.com/parador_elcamello/', 'Perfil compartido por Franco en el chat del proyecto'),
     direccion: pendiente('Confirmar la dirección escrita del predio.', validarContacto),
     indicaciones: pendiente('Confirmar las indicaciones para acceder al predio.', validarContacto),

@@ -1,50 +1,158 @@
 ---
-import { leerPreguntasGenerales } from '../data/preguntas.ts';
+import { agruparPreguntasGenerales } from '../data/preguntas.ts';
 
-interface Props {
-  revision?: boolean;
-}
-
-const revision = Astro.props.revision === true && import.meta.env.DEV;
-const preguntas = leerPreguntasGenerales(revision);
+const categorias = agruparPreguntasGenerales(import.meta.env.DEV);
+const variasCategorias = categorias.length > 1;
 ---
 
-{(revision || preguntas.length > 0) && (
+{categorias.length > 0 && (
   <section id="preguntas-frecuentes" aria-labelledby="titulo-preguntas-frecuentes" tabindex="-1">
-    <h2 id="titulo-preguntas-frecuentes">Preguntas frecuentes</h2>
-    {preguntas.length === 0 && <p>Todavía no hay preguntas generales para revisar.</p>}
-    {preguntas.map(({ estado, valor }) => (
-      <details>
-        <summary>{valor.pregunta}</summary>
-        {estado === 'provisional' && <small class="estado-editorial">Respuesta provisional</small>}
-        <p>{valor.respuesta}</p>
-      </details>
+    <h2 id="titulo-preguntas-frecuentes">Preguntas Frecuentes</h2>
+    {variasCategorias && (
+      <div class="categorias" role="tablist" aria-label="Categorías de preguntas" hidden>
+        {categorias.map(({ id, nombre }, indice) => (
+          <button class="categoria" id={`faq-pestana-${id}`} type="button" role="tab"
+            aria-controls={`faq-panel-${id}`} aria-selected={indice === 0} tabindex={indice === 0 ? 0 : -1}>
+            {nombre}<span class="relleno" aria-hidden="true">{nombre}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    {categorias.map(({ id, nombre, preguntas }) => (
+      <div class="panel" id={`faq-panel-${id}`} data-faq-panel>
+        {variasCategorias && <h3 class="nombre-categoria">{nombre}</h3>}
+        {preguntas.map(({ valor }) => (
+          <details class="pregunta" name={`faq-${id}`}>
+            <summary>
+              <span>{valor.pregunta}</span>
+              <span class="signo" aria-hidden="true"></span>
+            </summary>
+            <div class="respuesta"><p>{valor.respuesta}</p></div>
+          </details>
+        ))}
+      </div>
     ))}
   </section>
 )}
 
 <style>
-  details {
-    border-block-start: 1px solid color-mix(in srgb, var(--tinta) 25%, transparent);
+  section {
+    container-type: inline-size;
+    padding-block: clamp(1.5rem, 4vw, 3rem) 2.25rem;
   }
-
-  details:last-child {
-    border-block-end: 1px solid color-mix(in srgb, var(--tinta) 25%, transparent);
+  h2 {
+    margin: 0 auto;
+    font-size: clamp(2.375rem, 7.4cqi, 4.625rem);
+    line-height: .95;
+    letter-spacing: -.058em;
+    text-align: center;
+    text-wrap: balance;
   }
-
-  summary {
-    min-block-size: 44px;
-    padding: .75rem .5rem;
+  .categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-block: clamp(1.3125rem, 3.2cqi, 2rem) clamp(1.375rem, 4.1cqi, 2.5rem);
+  }
+  .categorias[hidden], .panel[hidden], section[data-faq-activo] .nombre-categoria { display: none; }
+  .categoria {
+    position: relative;
+    min-height: 44px;
+    padding: .5rem clamp(.625rem, 2.65cqi, 1.375rem);
+    border: 1px solid color-mix(in srgb, var(--accion) 50%, transparent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--tinta);
+    font: 700 .875rem/1.3 var(--fuente-lectura);
+    white-space: nowrap;
     cursor: pointer;
-    color: var(--accion);
+  }
+  .relleno {
+    position: absolute;
+    inset: -1px;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: var(--accion);
+    color: var(--superficie);
+    clip-path: inset(100% 0 0);
+    transition: clip-path 340ms cubic-bezier(.2, .7, .2, 1);
+    pointer-events: none;
+  }
+  .categoria[aria-selected='true'] .relleno { clip-path: inset(0); }
+  .panel {
+    display: grid;
+    gap: clamp(.4375rem, 1.1cqi, .6875rem);
+    max-width: 42.5rem;
+    margin: 1.375rem auto 0;
+  }
+  .categorias:not([hidden]) ~ .panel { margin-block-start: 0; }
+  .nombre-categoria { margin: 0; }
+  .pregunta {
+    border: 1px solid color-mix(in srgb, var(--energia) 22%, transparent);
+    border-radius: 11px;
+    background: #fff5df;
+    transition: border-color 240ms ease;
+  }
+  .pregunta[open]:not([data-cerrando]) { border-color: var(--accion); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .875rem;
+    min-height: 55px;
+    padding: .8125rem clamp(.8125rem, 2.1cqi, 1.3125rem);
+    border-radius: inherit;
+    font-size: clamp(.9375rem, 2.05cqi, 1.125rem);
     font-weight: 700;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
   }
-
-  details p, details small {
-    margin-inline: .5rem;
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible, .categoria:focus-visible { outline-color: var(--accion); }
+  summary:focus-visible { outline-offset: -4px; }
+  .signo {
+    position: relative;
+    flex: 0 0 20px;
+    height: 20px;
+    color: var(--accion);
+    transition: transform 300ms cubic-bezier(.2, .75, .25, 1);
   }
-
-  details p {
-    margin-block: .25rem 1rem;
+  .signo::before, .signo::after {
+    content: '';
+    position: absolute;
+    inset: 9px 3px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .signo::after { transform: rotate(90deg); }
+  .pregunta[open]:not([data-cerrando]) .signo { transform: rotate(45deg); }
+  .respuesta { overflow: hidden; }
+  .respuesta p {
+    max-width: 59ch;
+    margin: 0;
+    padding: 0 clamp(.8125rem, 2.1cqi, 1.3125rem) .9375rem;
+    font-size: .9375rem;
+    line-height: 1.48;
+  }
+  @container (max-width: 460px) {
+    h2 { max-width: 9.5ch; }
+    .categorias { gap: 6px; }
+  }
+  @container (max-width: 340px) {
+    .categorias { gap: 5px; }
+    .categoria { padding-inline: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .relleno, .pregunta, .signo { transition: none; }
   }
 </style>
+
+<script>
+  import { conectarPreguntasFrecuentes } from '../scripts/preguntas-frecuentes.ts';
+
+  const faq = document.getElementById('preguntas-frecuentes');
+  if (faq) conectarPreguntasFrecuentes(faq);
+</script>

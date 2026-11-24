@@ -1,0 +1,27 @@
+---
+import FranjaFotos from './FranjaFotos.astro';
+import { fotosFranja } from '../data/galeria.ts';
+---
+
+<section id="galeria" class="galeria" aria-labelledby="titulo-galeria" tabindex="-1">
+  <div class="cabecera-galeria">
+    <h2 id="titulo-galeria">Galería</h2>
+    <p>Un vistazo al parador entre montañas, agua y juegos.</p>
+  </div>
+
+  <FranjaFotos fotos={fotosFranja} etiqueta="Fotos del parador" hrefTodas="/galeria/" />
+</section>
+
+<style>
+  .galeria { padding-block: clamp(.75rem, 2vw, 1.7rem) .25rem; }
+
+  .cabecera-galeria { margin-block-end: clamp(1.3rem, 3vw, 2.1rem); }
+  .cabecera-galeria h2 {
+    margin: 0;
+    color: var(--energia);
+    font-size: clamp(3.2rem, 7.4vw, 6.65rem);
+    line-height: .92;
+    letter-spacing: -.065em;
+  }
+  .cabecera-galeria p { margin: .85rem 0 0; font-size: clamp(1rem, 1.9vw, 1.23rem); }
+</style>

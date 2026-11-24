@@ -23,7 +23,7 @@ test('el catálogo distingue grupos y permite leer habitaciones y temporada sin 
 
 test('el contexto visual usa medios reales y omite los que no tienen archivo disponible', () => {
   const fotos = fotosDeContexto(() => true);
-  assert.deepEqual(fotos.map(foto => foto.id), ['predio-atardecer', 'relieve-montana']);
+  assert.deepEqual(fotos.map(foto => foto.id), ['predio-atardecer', 'pileta-deck', 'relieve-montana']);
   assert.ok(fotos.every(foto => foto.textoAlternativo && foto.referencia.endsWith('.webp')));
   assert.deepEqual(fotosDeContexto(() => false), []);
 });

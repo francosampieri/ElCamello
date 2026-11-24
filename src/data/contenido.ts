@@ -22,10 +22,14 @@ export function buscarPropuesta(id: string, fuente: readonly Propuesta[] = catal
   return fuente.find((propuesta) => propuesta.id === id);
 }
 
-export const rutaRevisionPropuestas = '/revision-propuestas/';
+function destinoPropuesta(id: string, slug: string) {
+  return { id, slug, href: `/propuestas/${slug}/` };
+}
 
-export function rutasDeRevision(fuente = propuestas) {
-  return fuente.map(({ id }) => ({ id, href: rutaRevisionPropuestas + id + '/' }));
+export function rutasDeDesarrollo(fuente = propuestas) {
+  return fuente.flatMap(({ id, unidades }) =>
+    paraLectura(unidades.titulo, true)?.valor.trim() ? [destinoPropuesta(id, id)] : []
+  );
 }
 
 type ProblemaRuta = { tipo: 'slug-invalido' | 'slug-duplicado'; slug: string; ids: string[] };
@@ -57,7 +61,7 @@ export function resolverRutasPublicas(fuente = propuestas) {
     const [propuesta] = registros;
     const { titulo } = propuesta.unidades;
     if (titulo.estado === 'confirmado' && titulo.valor.trim()) {
-      destinos.push({ id: propuesta.id, slug, href: '/propuestas/' + slug + '/' });
+      destinos.push(destinoPropuesta(propuesta.id, slug));
     }
   }
   return { destinos, problemas };
@@ -80,9 +84,12 @@ function leerFotos(mediosDePropuesta: Unidad<string[]>, fuente: typeof medios,
       id: idMedio,
       referencia: foto.referencia,
       textoAlternativo: foto.textoAlternativo,
-      provisional: seleccion?.estado === 'provisional' || contexto.estado === 'provisional',
     }];
   });
+}
+
+export function rutasPropuestas(borradores: boolean) {
+  return borradores ? rutasDeDesarrollo() : resolverRutasPublicas().destinos;
 }
 
 export function leerPropuesta(
@@ -92,23 +99,20 @@ export function leerPropuesta(
   const propuesta = buscarPropuesta(id, fuente.propuestas);
   if (!propuesta) return;
 
-  const { titulo, publico, resumen, descripcion, incluidos, opcionales, duracion, capacidad, precio, medios } = propuesta.unidades;
+  const { titulo, resumen, descripcion, incluidos, opcionales, duracion, capacidad, medios } = propuesta.unidades;
   const preguntas = fuente.faqs.filter(pregunta => pregunta.referencias?.propuestas?.includes(id));
 
   return {
     id,
     titulo: paraLectura(titulo, revision),
-    publico: paraLectura(publico, revision),
     resumen: paraLectura(resumen, revision),
     descripcion: paraLectura(descripcion, revision),
     incluidos: paraLectura(incluidos, revision),
     opcionales: paraLectura(opcionales, revision),
     duracion: paraLectura(duracion, revision),
     capacidad: paraLectura(capacidad, revision),
-    precio: revision ? paraLectura(precio, true) : undefined,
     faqs: preguntas.flatMap(({ unidades }) => paraLectura(unidades.contenido, revision) ?? []),
     fotos: leerFotos(medios, fuente.medios, revision, existeFoto),
-    revisiones: revision ? inventarioEditorial({ propuestas: [propuesta], faqs: preguntas }) : [],
   };
 }
 

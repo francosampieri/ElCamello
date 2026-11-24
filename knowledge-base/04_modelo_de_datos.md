@@ -8,7 +8,7 @@ El modelo representa el contenido editorial centralizado en TypeScript. C-02 imp
 
 C-02 mantiene el estado por unidad editorial que se confirma de forma independiente, sin envolver cada ID técnico. `buscarPropuesta(id)` consulta el registro compartido. `listarPendientes()` deriva la ubicación, el valor representativo, la revisión y la fuente o responsable cuando se conocen. `validarCatalogo()` señala identificadores duplicados y referencias rotas. Ver el [diseño de C-02](../openspec/changes/archive/2026-11-20-contenido-centralizado/design.md) y el [ejemplo de edición](../README.md#contenido-compartido).
 
-C-07 usa `leerPropuesta(id)` para proyectar la misma fuente en bloques y fichas. En público lee unidades confirmadas y limita las preguntas frecuentes a las vinculadas por ID. Para mostrar una foto exige que el medio esté asociado a la propuesta, tenga contexto y texto alternativo confirmados y disponga de un derivado local. La revisión utiliza el mismo catálogo con ejemplos señalados. La publicación de precios continúa sujeta a PA-06. Ver [revisión de propuestas](../README.md#revisar-las-propuestas).
+`leerPropuesta(id)` proyecta la misma fuente en bloques y fichas. En público lee unidades confirmadas y limita las preguntas frecuentes a las vinculadas por ID. Para mostrar una foto exige una asociación y contexto habilitados en el entorno, texto alternativo confirmado y un derivado local importado. En desarrollo la principal y las fichas admiten contenido provisional. El catálogo conserva el público objetivo separado del título comercial y los precios pendientes de PA-06. Ver [dónde editar](../README.md#dónde-editar).
 
 - **Identidad del parador:** presentación, fortalezas, historia y selección de retratos identificados por referencias a medios. El contacto público se registra en sus propias unidades.
 - **Propuestas:** cuatro experiencias con información propia y referencias a servicios y medios.
@@ -33,14 +33,14 @@ Son referencias entre objetos o módulos del proyecto. No requieren SQL, migraci
 
 | Entidad | Atributos principales y tipos orientativos | Relaciones y condiciones |
 |---|---|---|
-| Parador | `nombre: string`, `presentacion: string`, `fortalezas: string[]`, `historia: string`, `contacto: Contacto`, `ubicacion: Ubicacion` | Contenido común reutilizado en páginas y metadatos. |
+| Parador | `nombre: string`, `tituloPresentacion: string`, `presentacion: string`, `fortalezas: string[]`, `historia: string`, `contacto: Contacto`, `ubicacion: Ubicacion` | Contenido común reutilizado en páginas y metadatos. Los saltos de línea de `presentacion` separan las frases del relato. |
 | Propuesta | `id: string`, `slug: string`, `titulo: string`, `resumen: string`, `descripcion: string`, `incluidos: string[]`, `opcionales: string[]`, `condiciones: Condicion[]`, `medios: string[]`, `faqs: FAQ[]`, `mensajeWhatsApp: string` | Cuatro registros; `id` estable y único. Slugs y nombres públicos pendientes. |
 | Instalación | `id: string`, `titulo: string`, `descripcion: string`, `medios: string[]`, `estado: string` | Puede referenciar varias fotos; una capacidad debe describir qué uso mide. |
 | Actividad | `id: string`, `titulo: string`, `descripcion: string`, `temporada?: string`, `condiciones: Condicion[]`, `medios: string[]` | La estacionalidad y las condiciones se validan; no se deducen de imágenes. |
 | Medio | `id: string`, `tipo: 'imagen' o 'video'`, `referencia: string`, `textoAlternativo?: string`, `contexto?: string`, `aprobado: boolean` | Para imágenes locales, la referencia podrá ser una importación compatible con Astro. El tipo exacto se decidirá al implementar. |
 | Condición | `etiqueta: string`, `valor?: string`, `estado: 'pendiente', 'provisional' o 'confirmado'` | Distingue ausencia, ejemplo para composición y condición confirmada; un ejemplo disponible no aprueba la condición final. |
 | FAQ | `pregunta: string`, `respuesta: string`, `estado: string` | General o vinculada a una propuesta. Evitar respuestas contradictorias duplicadas. |
-| Contacto / Ubicación | `whatsapp: Unidad<string>`, `instagram: Unidad<string>`, `direccion: Unidad<string>`, `indicaciones: Unidad<string>`, `enlaceMapa: Unidad<string>` | C-08 conserva unidades independientes. Franco confirmó el enlace de Maps. La dirección y las indicaciones siguen en PA-08 junto con la verificación física del acceso y el número de WhatsApp. |
+| Contacto / Ubicación | `whatsapp: Unidad<string>`, `correo: Unidad<string>`, `instagram: Unidad<string>`, `direccion: Unidad<string>`, `indicaciones: Unidad<string>`, `enlaceMapa: Unidad<string>` | C-08 conserva unidades independientes. Franco confirmó el enlace de Maps. La dirección y las indicaciones siguen en PA-08 junto con la verificación física del acceso y el número de WhatsApp. El correo del parador está pendiente de confirmación. |
 
 Los videos podrán necesitar referencias separadas para horizontal, vertical e imágenes de respaldo. Esos campos describen el contenido; no fijan un proveedor de distribución.
 

@@ -1,6 +1,6 @@
 # Parador El Camello — Base de conocimiento
 
-Base de conocimiento construida de forma interactiva con Franco Sampieri. Recoge el Discovery aprobado y las decisiones técnicas posteriores. C-01 implementó la base técnica mínima y C-02, el catálogo editorial compartido. Las páginas y sus funciones comerciales se trabajarán en los changes siguientes.
+Base de conocimiento construida de forma interactiva con Franco Sampieri. Recoge el Discovery aprobado y las decisiones posteriores. C-01 implementó la base técnica, C-02 incorporó el catálogo editorial compartido y C-15 consolidó la base visual de la principal, las cuatro fichas y la galería.
 
 ## Índice de archivos
 
@@ -30,7 +30,7 @@ Base de conocimiento construida de forma interactiva con Franco Sampieri. Recoge
 
 La web ayudará a comprender y desear las experiencias para grupos de El Camello mediante una presentación visual impactante, con prioridad móvil y una presentación cuidada en desktop. Tendrá una principal y cuatro páginas de propuestas; la consulta y el cierre comercial continuarán por WhatsApp.
 
-El stack aprobado es Astro con TypeScript, CSS estándar y React cuando haga falta. Los contenidos se centralizarán en archivos TypeScript y las fotografías seleccionadas para la web se versionarán en el repositorio. La distribución de videos y los efectos concretos siguen abiertos.
+El sitio usa Astro, TypeScript y CSS estándar. Los contenidos viven en archivos TypeScript y los derivados de fotografía se guardan en el repositorio. La revisión de contenidos precede al ajuste final de la experiencia visual. La portada audiovisual espera las tomas propias. Ver [CHANGES.md](../CHANGES.md#secuencia-vigente).
 
 ## Estado de las definiciones
 
