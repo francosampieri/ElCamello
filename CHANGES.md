@@ -6,9 +6,9 @@ El diseño de **Parador El Camello** se trabaja directamente en la principal y l
 
 | Change | Estado | Alcance |
 | --- | --- | --- |
-| [C-15 · Diseño frontend por secciones](openspec/changes/archive/2026-11-24-diseno-frontend-por-secciones/registro.md) | Cerrado y archivado | Base visual de la principal, cuatro fichas y galería. |
-| C-16 · Revisión de contenido | Pendiente de apertura | Preparar textos, fotos y datos predefinitivos. Identificar material faltante y preparar la revisión con la dueña. |
-| C-17 · Revisión final de diseño | Previsto después de C-16 | Ajustar animaciones, transiciones, cohesión, fondos, encuadres y detalles de las secciones. Retomar la portada cuando estén las tomas H/V. |
+| [C-15 · Diseño frontend por secciones](openspec/changes/archive/2026-11-24-diseno-frontend-por-secciones/registro.md) | Cerrado y archivado | Base visual de la principal, tres fichas y galería. |
+| [C-16 · Revisión de contenido](openspec/changes/archive/2026-11-29-revision-de-contenido/registro.md) | Cerrado y archivado | Textos y fotos preparados para revisión editorial. El registro detalla las confirmaciones y el material faltante antes de publicar. |
+| C-17 · Revisión final de diseño | Pendiente de iniciar | Ajustar animaciones, transiciones, cohesión, fondos, encuadres y detalles de las secciones. Retomar la portada cuando estén las tomas H/V. |
 
 C-16 concentra la revisión editorial prevista en C-10. C-17 continúa el trabajo visual de C-12 y mantiene la dependencia de material para la portada de C-09. Las fichas de abajo conservan el contexto del plan anterior.
 
@@ -30,7 +30,7 @@ Cada change se trabaja en su propia rama `feature/change_x`, usando su número s
 4. Implementar mediante `/opsx:apply <nombre-del-change>`, verificar el resultado y archivar mediante `/opsx:archive <nombre-del-change>` cuando corresponda. Las fases siguientes agrupan trabajo; no impiden revisar o modificar artifacts con OPSX.
 5. Marcar `[x]` solamente cuando el change esté realmente completado y verificado, manteniendo consistentes el índice y el estado del CLI.
 
-Este roadmap cubre el lanzamiento en español de la principal y cuatro páginas de propuestas. Conserva Astro, TypeScript, CSS estándar, React selectivo, contenido compartido en TypeScript y fotografías seleccionadas dentro del repositorio. Los originales quedan fuera. Agenda, analítica, cuentas, CMS, reservas automáticas y pagos no son dependencias del lanzamiento.
+Este roadmap cubre el lanzamiento en español de la principal y tres páginas de propuestas. Conserva Astro, TypeScript, CSS estándar, React selectivo, contenido compartido en TypeScript y fotografías seleccionadas dentro del repositorio. Los originales quedan fuera. Agenda, analítica, cuentas, CMS, reservas automáticas y pagos no son dependencias del lanzamiento.
 
 Al 22/11/2026, C-01 a C-08 están archivados y sus requisitos están en las especificaciones principales. C-09 a C-14 están planificados. Consultar el CLI para recuperar el estado vigente.
 
@@ -164,8 +164,8 @@ C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra 
 ### [C-02] `contenido-centralizado`
 - **Estado**: `[x]` implementado, verificado y archivado en `feature/change_2`. Ver [evidencias](openspec/changes/archive/2026-11-20-contenido-centralizado/verification.md).
 - **Scope**:
-  - Definir los tipos y módulos compartidos para identidad, contacto, cuatro propuestas, instalaciones, actividades, FAQs y referencias a medios, ajustando el modelo editorial propuesto de la KB.
-  - Cargar los cuatro registros base con IDs estables; separar incluidos y extras. Mantener condiciones, precios, nombres y slugs todavía no confirmados como pendientes editoriales, no como datos públicos reales. Para componer, usar textos y valores provisionales autorizados y registrados junto con los confirmados, con inventario de reemplazos derivado de la misma fuente.
+  - Definir los tipos y módulos compartidos para identidad, contacto, tres propuestas, instalaciones, actividades, FAQs y referencias a medios, ajustando el modelo editorial propuesto de la KB.
+  - Cargar los tres registros base con IDs estables; separar incluidos y extras. Mantener condiciones, precios, nombres y slugs todavía no confirmados como pendientes editoriales, no como datos públicos reales. Para componer, usar textos y valores provisionales autorizados y registrados junto con los confirmados, con inventario de reemplazos derivado de la misma fuente.
   - Establecer el contrato de lectura utilizado por previews y detalles para que ambos consuman una única fuente. Referenciar imágenes seleccionadas sin incorporar la biblioteca original ni fijar proveedor de video.
   - Verificar comportamiento de selección/reutilización y referencias: propuesta existente y desconocida, IDs o medios incoherentes cuando corresponda. Usar comprobación de tipos y tests significativos donde haya lógica, no tests por cada texto.
 - **Dependencias**: C-01
@@ -246,10 +246,10 @@ C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra 
 ### [C-07] `propuestas-y-paginas-de-detalle`
 - **Estado**: `[x]` implementado, verificado y archivado. Ver [verificación de C-07](openspec/changes/archive/2026-11-21-propuestas-y-paginas-de-detalle/verification.md).
 - **Scope**:
-  - Implementar los cuatro previews y una estructura reutilizable de detalle que produzca las páginas de empresas, cumpleaños adultos, infantiles y encuentros de primaria organizados por padres.
+  - Implementar los tres previews y una estructura reutilizable de detalle que produzca las páginas de empresas, cumpleaños adultos y encuentros de primaria organizados por padres.
   - Reutilizar registros TypeScript para resumen, descripción, incluidos, opcionales, condiciones, medios y FAQs de cada página. Preparar entradas directas comprensibles sin pasar por la principal.
-  - Mantener adultos e infantiles separados y «Armá tu propuesta» como último bloque con WhatsApp, sin quinta página. Configurar nombres y slugs confirmados durante el trabajo; conservar los restantes pendientes para C-10.
-  - Verificar las cuatro rutas, coherencia preview/detalle y correspondencia del mensaje de WhatsApp. Contemplar una propuesta/ruta desconocida y una salida útil, sin publicar datos ficticios para completar una ficha.
+  - Mantener «Armá tu propuesta» como último bloque con WhatsApp. Configurar nombres y slugs confirmados durante el trabajo; conservar los restantes pendientes para C-10.
+  - Verificar las tres rutas, coherencia preview/detalle y correspondencia del mensaje de WhatsApp. Contemplar una propuesta/ruta desconocida y una salida útil, sin publicar datos ficticios para completar una ficha.
   - Entregar previews como componentes, sin disputar la composición de `index.astro`; ajustar las diferencias editoriales y visuales de cada oferta dentro del contrato común.
 - **Dependencias**: C-04, C-05
 - **Governance**: MEDIO
@@ -297,7 +297,7 @@ C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra 
 ### [C-10] `revision-editorial-y-aprobacion-de-medios`
 - **Estado**: `[ ]` pendiente
 - **Scope**:
-  - Preparar con Franco un paquete de revisión de los contenidos y medios de las cinco páginas y obtener la confirmación de la dueña sobre textos, servicios, personas y contexto de las imágenes. Puede revisarse mediante vistas de componentes y fichas antes de integrar la principal; un agente no sustituye esa aprobación humana.
+  - Preparar con Franco un paquete de revisión de los contenidos y medios de las cuatro páginas y obtener la confirmación de la dueña sobre textos, servicios, personas y contexto de las imágenes. Puede revisarse mediante vistas de componentes y fichas antes de integrar la principal; un agente no sustituye esa aprobación humana.
   - Cerrar nombres/slugs, incluidos, extras, condiciones por propuesta, estacionalidad, historia, WhatsApp, ubicación y acceso. Resolver expresamente si se publican precios y bajo qué condiciones, sin imponer una respuesta.
   - Comprobar la fidelidad entre principal y detalles, la distinción pernocte/opcionales y la ausencia de afirmaciones provisionales publicables. Actualizar datos centrales y dejar trazabilidad de correcciones/aprobación.
   - Separar cualquier solicitud nueva fuera de alcance del lanzamiento; no incorporar agenda o analítica. Verificar que los medios finales y sus contextos coincidan con la revisión.
@@ -330,7 +330,7 @@ C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra 
 - **Estado**: `[ ]` planificado, pendiente de propose
 - **Scope**:
   - Comparar con Franco dos direcciones visuales aplicadas a portada, Presentación y El Parador con el mismo contenido y medios disponibles. Mostrar composición e interacción en móvil y escritorio, explicar los tradeoffs y registrar la elección antes de extenderla.
-  - Aplicar la dirección elegida a la principal y las cuatro páginas de propuesta. Afinar jerarquía, composición fotográfica, ritmo, transiciones y comportamiento de las galerías donde ayuden al recorrido. Mantener la identidad Aventura, el contenido aprobado, las rutas y las consultas existentes.
+  - Aplicar la dirección elegida a la principal y las tres páginas de propuesta. Afinar jerarquía, composición fotográfica, ritmo, transiciones y comportamiento de las galerías donde ayuden al recorrido. Mantener la identidad Aventura, el contenido aprobado, las rutas y las consultas existentes.
   - Comprobar lectura, toque, teclado, foco y alternativas con movimiento reducido o scripts de efectos desactivados. Revisar en navegador encuadres, peso añadido y estabilidad. Registrar evidencias para la verificación integral de C-13.
 - **Dependencias**: C-11
 - **Governance**: MEDIO
@@ -364,7 +364,7 @@ C-06 a C-09 producen componentes o módulos en archivos separados. C-11 integra 
 - **Estado**: `[ ]` pendiente
 - **Scope**:
   - Verificar dominio, accesos, configuración y condiciones vigentes del alojamiento previsto. Preparar el cambio concreto de publicación y su revisión antes de modificar DNS, accesos o configuración externa, conforme a la autorización y gobernanza aplicables.
-  - Publicar el candidato validado, configurar dominio y HTTPS mediante el proveedor y comprobar las cinco páginas públicas, recursos y contacto. No comprar dominio ni contratar servicios por iniciativa del agente; el cliente gestiona su dominio.
+  - Publicar el candidato validado, configurar dominio y HTTPS mediante el proveedor y comprobar las cuatro páginas públicas, recursos y contacto. No comprar dominio ni contratar servicios por iniciativa del agente; el cliente gestiona su dominio.
   - Comprobar URLs canónicas, sitemap y acceso de buscadores en producción; realizar la preparación/solicitud de indexación contemplada usando accesos autorizados. No instalar analítica ni garantizar que Google indexe inmediatamente.
   - Registrar configuración, comandos, ubicación de medios, responsables y procedimiento para preparar, revisar y publicar cambios; mantener credenciales privadas fuera de la documentación versionada.
   - Entregar a Franco y la dueña el recorrido final y confirmar el inicio operativo del sitio. Conservar un procedimiento de reversión del despliegue acordado con el proveedor, sin mover o borrar datos ajenos ni originales.

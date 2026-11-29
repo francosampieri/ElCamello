@@ -25,6 +25,9 @@ Object.assign(propuestaFixture.unidades, {
   precio: confirmado({ importe: 15001, moneda: 'ARS', por: 'persona' }, 'Fixture'),
   mensajeWhatsApp: confirmado(${JSON.stringify(mensajeFixture)}, 'Fixture'),
 });
+const cumpleFixture = propuestas.find(propuesta => propuesta.id === 'cumpleanos-adultos');
+if (!cumpleFixture) throw new Error('Falta la propuesta de cumpleaños');
+cumpleFixture.unidades.titulo = confirmado('Cumpleaños de prueba', 'Fixture');
 `);
   editor('parador.ts', `
 Object.assign(contacto.unidades, {

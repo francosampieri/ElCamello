@@ -4,7 +4,7 @@
 
 `src/data/parador.ts` ya registra localidad, relato de la familia, dirección pendiente, Instagram y las unidades del contacto comercial. `src/data/preguntas.ts` contiene cinco preguntas generales provisionales y una de empresas, identificada por su referencia. C-07 lee las preguntas por propuesta mediante `leerPropuesta`. C-05 distingue los ámbitos general, personalizado y por propuesta. C-04 documenta que faltan retratos identificados de la dueña y la familia.
 
-El orden acordado de la principal ubica estos bloques después de Propuestas. La actual `index.astro` ofrece nombre, localidad y la consulta general de C-05 cuando esté confirmada. Las vistas internas se registran en `astro.config.mjs` solo en desarrollo. Hoy los cuatro slugs de C-07 siguen provisionales y las fichas del catálogo real se revisan en desarrollo. [Estructura acordada](../../../documentacion/estructura-web.md) · [Verificación de C-07](../archive/2026-11-21-propuestas-y-paginas-de-detalle/verification.md)
+El orden acordado de la principal ubica estos bloques después de Propuestas. La actual `index.astro` ofrece nombre, localidad y la consulta general de C-05 cuando esté confirmada. Las vistas internas se registran en `astro.config.mjs` solo en desarrollo. Hoy los tres slugs de C-07 siguen provisionales y las fichas del catálogo real se revisan en desarrollo. [Estructura acordada](../../../documentacion/estructura-web.md) · [Verificación de C-07](../archive/2026-11-21-propuestas-y-paginas-de-detalle/verification.md)
 
 ## Goals / Non-Goals
 

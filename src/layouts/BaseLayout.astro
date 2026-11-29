@@ -12,11 +12,12 @@ interface Props {
   title?: string;
   inmersivo?: boolean;
   anchoCompleto?: boolean;
+  fichaPropuesta?: boolean;
 }
 
 const nombre = identidad.unidades.nombre;
 const marca = nombre.estado === 'confirmado' ? nombre.valor : 'Parador El Camello';
-const { title = marca, inmersivo = false, anchoCompleto = false } = Astro.props;
+const { title = marca, inmersivo = false, anchoCompleto = false, fichaPropuesta = false } = Astro.props;
 const borradores = import.meta.env.DEV;
 const nosotros = leerNosotros({ revision: borradores, existeFoto: referencia => Boolean(archivoFoto(referencia)) });
 const enlaces = enlacesPrincipales({
@@ -34,7 +35,7 @@ const enlaces = enlacesPrincipales({
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
-    {!inmersivo && <Navegacion enlaces={enlaces} marca={marca} />}
+    {!inmersivo && <Navegacion enlaces={enlaces} marca={marca} fichaPropuesta={fichaPropuesta} />}
     <main id="contenido" tabindex="-1" class:list={{ 'contenido-inmersivo': inmersivo, 'contenido-completo': anchoCompleto }}>
       <slot />
     </main>

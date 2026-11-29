@@ -30,7 +30,7 @@ Seis fotos y nueve clips/fotogramas candidatos. La prioridad indica utilidad den
 | Prioridad | Archivo | Dimensiones | Qué muestra y dónde puede servir | Limitaciones |
 |---|---|---|---|---|
 | Alta | `Propuestas/Cumpleaños/IMG_5634.HEIC` | 2268 × 4032, vertical | Torta completa y ambientación exterior al fondo. Buena candidata para la tarjeta inicial de cumpleaños o galería de detalle. | Centrada en una celebración concreta; confirmar cómo se presenta el servicio de torta/decoración, que puede ser opcional. |
-| Alta | `Propuestas/Cumpleaños/IMG_5614.HEIC` | 3213 × 5712, vertical | Decoración temática infantil sobre el césped, con paisaje detrás. Útil para la propuesta infantil y para mostrar una ambientación posible. | No muestra la experiencia completa ni la animación. Los elementos temáticos corresponden a un evento concreto y no prueban que estén incluidos. |
+| Alta | `Propuestas/Cumpleaños/IMG_5614.HEIC` | 3213 × 5712, vertical | Decoración temática sobre el césped, con paisaje detrás. Útil para mostrar una ambientación posible. | No muestra la experiencia completa ni la animación. Los elementos temáticos corresponden a un evento concreto y no prueban que estén incluidos. |
 | Media-alta | `Propuestas/Cumpleaños/IMG_5618.HEIC` | 2268 × 4032, vertical | Guirnalda de cumpleaños, luces y globos; deja visible el espacio exterior. Buena transición visual o detalle de ambientación. | Parte de la decoración queda cortada; menor claridad de servicio que una imagen general del evento. |
 | Media-alta | `Propuestas/Cumpleaños/IMG_5628.HEIC` | 2268 × 4032, vertical | Mesa, torta y decoración con más entorno visible. Alternativa más contextual que los primeros planos de torta. | Elegir entre esta foto y las variantes cercanas, evitando repetir la misma escena varias veces. |
 | Condicionada | `Propuestas/Escolares/IMG_4719.JPG` | 3840 × 2160, horizontal | Grupo numeroso frente a la palestra, con parte del predio y paisaje. Tiene formato útil para un bloque horizontal de experiencias grupales. | Confirmar origen y correspondencia con el público de la propuesta. No presentarla automáticamente como primaria ni como evento empresarial. |
@@ -83,13 +83,12 @@ Los siguientes nombres aparecen en Escolares y Reels con el mismo SHA-256; se se
 
 1. Material de una jornada empresarial identificada por el cliente: grupos interactuando, dinámica de integración y uso de los espacios. No suplir esta falta etiquetando cualquier grupo como empresa.
 2. Para primaria, imágenes que el cliente confirme correspondientes al público y a la experiencia ofrecida, incluyendo recreación coordinada. La carpeta Escolares no basta para confirmar esa correspondencia.
-3. Para cumpleaños infantiles, escenas de uso y celebración que complementen la decoración. Diferenciar instalación disponible, servicio incluido y extra contratado.
-4. Para cumpleaños de adultos, variedad de experiencia además de torta/decoración: encuentro, mesas preparadas y actividades que realmente se ofrezcan.
-5. Para Nosotros, retratos que el cliente identifique expresamente como dueña o familia; este alcance no permite confirmar identidades.
-6. Si un reel útil contiene rótulos o montaje de redes, pedir los clips de origen cuando sea posible. La extracción de un fotograma no elimina texto ya incrustado.
+3. Para cumpleaños, variedad de experiencia además de la torta y la decoración, como el encuentro, las mesas preparadas y las actividades que se ofrecen.
+4. Para Nosotros, retratos que el cliente identifique expresamente como dueña o familia.
+5. Si un reel útil contiene rótulos o montaje de redes, pedir los clips de origen cuando sea posible. La extracción de un fotograma conserva el texto que ya está incrustado.
 
 ## Conclusión y límites
 
-La carpeta permite iniciar las páginas de cumpleaños y una galería de experiencias grupales. Los videos agregan escenas de acción y encuentro, y algunos MOV verticales de mayor resolución pueden aportar fotogramas útiles. El soporte de empresas y del público concreto de primaria sigue pendiente de material o de confirmación de contexto.
+La carpeta permite iniciar la ficha de cumpleaños y una galería de experiencias grupales. Los videos agregan escenas de acción y encuentro, y algunos MOV verticales de mayor resolución pueden aportar fotogramas útiles. El soporte de empresas y del público concreto de primaria sigue pendiente de material o de confirmación de contexto.
 
 No se vio ni escuchó el contenido completo de los clips: se revisaron muestras estáticas. Antes de exportar un recorte hay que comprobar el tramo real, enfoque, movimiento, color, presencia de rótulos y correspondencia con la propuesta. Ninguna selección implica aprobación para publicar ni confirmación de servicios incluidos.

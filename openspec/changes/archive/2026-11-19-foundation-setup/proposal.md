@@ -28,6 +28,6 @@ Ninguna: el inventario principal de especificaciones está vacío.
 
 La implementación añadirá archivos de aplicación y configuración de Astro/TypeScript, dependencias de desarrollo, lockfile, una comprobación mínima y comandos en el README. No requiere backend, base de datos, secretos, cambios en servicios externos ni un nuevo repositorio.
 
-No incluye diseño visual definitivo, textos comerciales, las cuatro páginas de propuestas, selección o traslado de medios, portada, animaciones, React, Tailwind, analítica, despliegue ni configuración adicional de MCP. Esas tareas conservan su lugar en el roadmap.
+No incluye diseño visual definitivo, textos comerciales, las tres páginas de propuestas, selección o traslado de medios, portada, animaciones, React, Tailwind, analítica, despliegue ni configuración adicional de MCP. Esas tareas conservan su lugar en el roadmap.
 
 Se trabajará en `feature/change_1`. Este flujo produce únicamente artifacts de planificación; no realiza commits, pushes, merges ni apply.

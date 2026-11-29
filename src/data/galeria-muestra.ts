@@ -1,23 +1,68 @@
-import hamaca from '../assets/medios/c15-galeria-hamaca.webp';
-import nieve from '../assets/medios/c15-galeria-nieve.webp';
-import piletaAerea from '../assets/medios/c15-galeria-pileta-aerea.webp';
-import entrada from '../assets/medios/c15-galeria-entrada.webp';
-import terraza from '../assets/medios/c15-galeria-terraza.webp';
-import lucesNieve from '../assets/medios/c15-galeria-luces-nieve.webp';
-import montana from '../assets/medios/c15-galeria-montana.webp';
-import { actividadesDeMuestra, instalacionesDeMuestra } from './recorrido-parador.ts';
+import montanas from '../assets/medios/c16-galeria-montanas.webp';
+import familiaPalestra from '../assets/medios/c16-galeria-familia-palestra.webp';
+import mesaDelGrupo from '../assets/medios/c16-galeria-mesa-del-grupo.webp';
+import piletaDeck from '../assets/medios/c16-galeria-pileta-deck.webp';
+import metegol from '../assets/medios/c16-actividad-metegol.webp';
+import cerrosNevados from '../assets/medios/c16-galeria-cerros-nevados.webp';
+import hamaca from '../assets/medios/c16-galeria-hamaca.webp';
+import grupoPalestra from '../assets/medios/c16-primaria-img-4719.webp';
+import parrilla from '../assets/medios/c16-galeria-parrilla.webp';
+import palestra from '../assets/medios/c16-actividad-palestra.webp';
+import lucesDelPredio from '../assets/medios/c16-galeria-luces-del-predio.webp';
+import piletaDesdeArriba from '../assets/medios/c16-galeria-pileta-desde-arriba.webp';
+import equipoPalestra from '../assets/medios/c16-galeria-equipo-palestra.webp';
+import caminataCueva from '../assets/medios/c16-actividad-caminata.webp';
+import jardinDelQuincho from '../assets/medios/c16-galeria-jardin-del-quincho.webp';
+import montanaYPinos from '../assets/medios/c16-galeria-montana-y-pinos.webp';
+import mesaDePool from '../assets/medios/c16-galeria-mesa-de-pool.webp';
+import senderoEntrePinos from '../assets/medios/c16-galeria-sendero-entre-pinos.webp';
+import interiorCueva from '../assets/medios/c16-galeria-interior-cueva.webp';
+import palestraVertical from '../assets/medios/c16-galeria-palestra-vertical.webp';
+import quinchoNevado from '../assets/medios/c16-galeria-quincho-nevado.webp';
+import pergola from '../assets/medios/c16-galeria-pergola.webp';
+import canchaDeVoley from '../assets/medios/c16-galeria-cancha-de-voley.webp';
+import living from '../assets/medios/c16-galeria-living.webp';
+import piedraDelPredio from '../assets/medios/c16-galeria-piedra-del-predio.webp';
+import cascoPalestra from '../assets/medios/c16-galeria-casco-palestra.webp';
+import pingPong from '../assets/medios/c16-galeria-ping-pong.webp';
+import techoYMontana from '../assets/medios/c16-galeria-techo-y-montana.webp';
+import galeriaDelQuincho from '../assets/medios/c16-galeria-galeria-del-quincho.webp';
+import terrazaNevada from '../assets/medios/c16-galeria-terraza-nevada.webp';
+import portico from '../assets/medios/c16-galeria-portico.webp';
+import escalada from '../assets/medios/c16-galeria-escalada.webp';
 
-// Selección provisional de C-15, visible en desarrollo.
-export const fotosDeMuestra = [
-  { foto: hamaca, alt: 'Hamaca de tela entre los pinos', foco: '55% 53%' },
-  { foto: piletaAerea, alt: 'El deck y la pileta vistos desde arriba', foco: '50% 45%' },
-  actividadesDeMuestra[1],
-  { foto: nieve, alt: 'El quincho y las mesas de madera cubiertos de nieve', foco: '50% 66%' },
-  instalacionesDeMuestra[1],
-  { foto: montana, alt: 'Ladera de la montaña entre los pinos de Cacheuta', foco: '50% 56%' },
-  { foto: entrada, alt: 'Pórtico y tranquera de madera entre los pinos', foco: '50% 70%' },
-  instalacionesDeMuestra[0],
-  { foto: terraza, alt: 'Mesas largas de madera en la terraza', foco: '50% 64%' },
-  instalacionesDeMuestra[2],
-  { foto: lucesNieve, alt: 'Luces sobre un sendero nevado al pie de la palestra', foco: '50% 63%' },
+// Selección de Franco para la revisión editorial de C-16.
+export const fotosEnRevision = [
+  { foto: montanas, alt: 'Vista de las montañas de Cacheuta bajo un cielo con nubes', foco: 'center' },
+  { foto: familiaPalestra, alt: 'Una persona con arnés en la palestra, con el predio de fondo', foco: 'center 45%' },
+  { foto: mesaDelGrupo, alt: 'Un grupo comparte una comida en mesas al aire libre', foco: 'center' },
+  { foto: piletaDeck, alt: 'Pileta y deck naranja entre los árboles', foco: 'center 64%' },
+  { foto: metegol, alt: 'Un grupo juega al metegol al aire libre', foco: 'center' },
+  { foto: cerrosNevados, alt: 'Montañas y árboles cubiertos de nieve en Cacheuta', foco: 'center 68%' },
+  { foto: hamaca, alt: 'Hamaca de tela tendida entre los árboles', foco: 'center' },
+  { foto: grupoPalestra, alt: 'Un grupo posa frente a la palestra del parador', foco: 'center 65%' },
+  { foto: parrilla, alt: 'Una persona cocina en la parrilla del quincho', foco: 'center 57%' },
+  { foto: palestra, alt: 'Torre de escalada naranja entre montañas y árboles', foco: 'center' },
+  { foto: lucesDelPredio, alt: 'Guirnaldas encendidas sobre las mesas y el césped', foco: 'center' },
+  { foto: piletaDesdeArriba, alt: 'Pileta, deck y tobogán vistos desde arriba', foco: 'center' },
+  { foto: equipoPalestra, alt: 'Un grupo se prepara junto a la torre de escalada', foco: 'center' },
+  { foto: caminataCueva, alt: 'Una persona entra a una cueva entre las rocas', foco: 'center' },
+  { foto: jardinDelQuincho, alt: 'Una mesa de madera en el césped junto al quincho', foco: 'center 60%' },
+  { foto: montanaYPinos, alt: 'Montañas de Cacheuta vistas entre los pinos', foco: 'center 58%' },
+  { foto: mesaDePool, alt: 'Mesa de pool verde en un salón de madera', foco: 'center 64%' },
+  { foto: senderoEntrePinos, alt: 'Sendero de tierra entre pinos altos', foco: 'center 62%' },
+  { foto: interiorCueva, alt: 'Siluetas de un grupo en la entrada iluminada de la cueva', foco: 'center 53%' },
+  { foto: palestraVertical, alt: 'Torre naranja de la palestra vista entre los árboles', foco: 'center' },
+  { foto: quinchoNevado, alt: 'Quincho de madera y mesas cubiertas de nieve', foco: 'center 65%' },
+  { foto: pergola, alt: 'Estructura de madera en un claro entre los árboles', foco: 'center 57%' },
+  { foto: canchaDeVoley, alt: 'Cancha de vóley al aire libre entre árboles', foco: 'center 63%' },
+  { foto: living, alt: 'Sofá y televisor en el living de madera', foco: 'center 59%' },
+  { foto: piedraDelPredio, alt: 'Estructura de piedra entre los árboles del predio', foco: 'center 68%' },
+  { foto: cascoPalestra, alt: 'Una persona con casco junto a la palestra', foco: 'center 44%' },
+  { foto: pingPong, alt: 'Una persona juega al ping-pong al aire libre', foco: 'center 57%' },
+  { foto: techoYMontana, alt: 'Techo de madera entre los árboles con montañas de fondo', foco: 'center 68%' },
+  { foto: galeriaDelQuincho, alt: 'Galería exterior de madera iluminada por el sol', foco: 'center' },
+  { foto: terrazaNevada, alt: 'Nieve en los árboles junto a la construcción de madera', foco: 'center 49%' },
+  { foto: portico, alt: 'Pórtico de troncos entre árboles en la entrada del predio', foco: 'center 61%' },
+  { foto: escalada, alt: 'Una persona escala el muro naranja de la palestra', foco: 'center 55%' },
 ];

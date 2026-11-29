@@ -2,14 +2,14 @@
 
 ## Why
 
-El catálogo de C-02 reúne las cuatro propuestas y sus pendientes editoriales, pero todavía no tiene una presentación que los visitantes puedan recorrer. C-07 prepara los bloques de la principal y entradas directas de detalle para que cada público reconozca su ocasión, entienda qué incluye y llegue a una consulta con el contexto adecuado.
+El catálogo de C-02 reúne las tres propuestas y sus pendientes editoriales, pero todavía no tiene una presentación que los visitantes puedan recorrer. C-07 prepara los bloques de la principal y entradas directas de detalle para que cada público reconozca su ocasión, entienda qué incluye y llegue a una consulta con el contexto adecuado.
 
 ## What Changes
 
-- Preparar cuatro bloques reutilizables con imagen cuando esté disponible, título, resumen y acceso al detalle, distinguiendo empresas, cumpleaños de adultos, cumpleaños infantiles y encuentros de primaria organizados por padres.
-- Crear una plantilla de detalle que sirva para las cuatro propuestas y permita entrar directamente sin recorrer la principal. Mostrar la descripción, incluidos, opcionales, condiciones, fotos y preguntas frecuentes de la propuesta a partir del catálogo TypeScript.
+- Preparar tres bloques reutilizables con imagen cuando esté disponible, título, resumen y acceso al detalle, distinguiendo empresas, cumpleaños de adultos y encuentros de primaria organizados por padres.
+- Crear una plantilla de detalle que sirva para las tres propuestas y permita entrar directamente sin recorrer la principal. Mostrar la descripción, incluidos, opcionales, condiciones, fotos y preguntas frecuentes de la propuesta a partir del catálogo TypeScript.
 - Mantener «Armá tu propuesta» como último bloque de contacto, sin agregarle página. Cada detalle usa la consulta contextual de C-05 según su identificador interno.
-- Permitir revisar las cuatro fichas en desarrollo con ejemplos trazables. La salida estática genera solamente las rutas cuyos slugs estén validados y cuyo título esté confirmado, omite datos sin aprobación y responde 404 ante destinos inexistentes.
+- Permitir revisar las tres fichas en desarrollo con ejemplos trazables. La salida estática genera solamente las rutas cuyos slugs estén validados y cuyo título esté confirmado, omite datos sin aprobación y responde 404 ante destinos inexistentes.
 
 ## Capabilities
 

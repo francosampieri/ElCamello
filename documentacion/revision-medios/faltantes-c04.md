@@ -10,7 +10,6 @@ El [pedido de portada](pedido-portada.md) queda listo para que Franco lo canalic
 | Actividades | Palestra, juegos, caminata, vóley y clips de tobogán y cama elástica | Confirmar modalidad y vigencia. Buscar fotogramas o fotos mejores solo donde haga falta | Franco y dueña | Entorno del predio sin anunciar una actividad |
 | Empresas | Quincho con grupo (IMG_5221.HEIC) como candidato de revisión | Identificar evento y autorización de uso. Pedir fotos específicas si no alcanza | Dueña, Franco selecciona | Foto neutra de instalaciones |
 | Cumpleaños adultos | Ambientaciones sin evento confirmado | Identificar evento y complementar con escenas de participación si hace falta | Dueña, Franco selecciona | Vista general del predio |
-| Cumpleaños infantiles | Decoraciones candidatas | Identificar evento y contexto. Pedir foto general o de actividades si falta cobertura | Dueña, Franco selecciona | Instalaciones sin personas |
 | Primaria organizada por padres | Videos grupales del inventario | Confirmar experiencia y relación con la propuesta para familias. Pedir material específico si no hay correspondencia | Dueña, Franco selecciona | Entorno de montaña sin personas |
 | Nosotros | Sin retrato principal ni imagen familiar identificada | Pedir retrato de la dueña y foto familiar elegida e identificada | Dueña, Franco canaliza | Texto con imagen neutra del predio |
 

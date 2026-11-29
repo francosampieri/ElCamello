@@ -3,7 +3,7 @@
 ## 1. Pedido temprano y cobertura
 
 - [x] 1.1 Preparar un borrador de rodaje listo para que Franco lo canalice, con escenas nuevas, orden consecutivo H/V, luz y momento, composición tranquila, espacio para texto y respaldo estático por encuadre. Revisar que quien graba pueda ejecutar la lista y que se indique exportación sin música.
-- [x] 1.2 Crear el mapa por sección con candidato, faltante, responsable y alternativa interna. Verificar que incluya retrato/foto familiar, las cuatro propuestas y qué conviene confirmar antes de pedir material nuevo. Registrar la entrega a Franco y el estado real de confirmación.
+- [x] 1.2 Crear el mapa por sección con candidato, faltante, responsable y alternativa interna. Verificar que incluya retrato/foto familiar, las tres propuestas y qué conviene confirmar antes de pedir material nuevo. Registrar la entrega a Franco y el estado real de confirmación.
 
 ## 2. Selección y preparación de fotografías
 

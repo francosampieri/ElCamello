@@ -2,7 +2,7 @@
 
 ## Proyecto
 
-- Sitio estático en Astro, TypeScript estricto y CSS estándar. La principal vive en `src/pages/index.astro`. Las cuatro propuestas comparten una plantilla.
+- Sitio estático en Astro, TypeScript estricto y CSS estándar. La principal vive en `src/pages/index.astro`. Las tres propuestas comparten una plantilla.
 - Los textos y datos comerciales viven en `src/data/`. En desarrollo se pueden leer los borradores del catálogo. El build aplica sus estados de aprobación. El público objetivo es un dato editorial. Usar el título comercial como encabezado de cada propuesta.
 - Mantener los enlaces vigentes de ubicación e Instagram. Para habilitar WhatsApp se requieren tanto el número como el mensaje del ámbito confirmado. Los precios siguen pendientes de decisión comercial.
 - Incorporar React o una dependencia adicional solo con aprobación y una necesidad técnica concreta. Usar recursos gratuitos. Conservar originales y archivos de edición fuera de `web/`.

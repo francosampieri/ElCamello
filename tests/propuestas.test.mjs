@@ -5,32 +5,54 @@ import { resolverWhatsApp } from '../src/data/whatsapp.ts';
 import * as contenido from '../src/data/contenido.ts';
 
 test('lee el título, los servicios, las condiciones y la FAQ propios de una propuesta', () => {
-  const ficha = contenido.leerPropuesta('empresas', { revision: true });
+  const ficha = contenido.leerPropuesta('empresas', { revision: true, existeFoto: () => true });
 
-  assert.equal(ficha?.titulo.valor, 'Team building en la montaña');
-  assert.deepEqual(ficha.incluidos.valor, ['Actividades deportivas organizadas', 'Cierre con entrega de premios']);
-  assert.deepEqual(ficha.opcionales.valor, ['Gastronomía', 'Traslado', 'DJ']);
-  assert.equal(ficha.duracion.valor, 'De 10 a 20 h');
+  assert.equal(ficha?.titulo.valor, 'Team Building en la montaña');
+  assert.deepEqual(ficha.incluidos.valor, [
+    'Uso exclusivo de todo el predio',
+    'Organización de torneos de fútbol y vóley',
+    'Cierre con entrega de premios',
+  ]);
+  assert.deepEqual(ficha.opcionales.valor, ['Traslado', 'Gastronomía', 'DJ']);
+  assert.equal(ficha.duracion.valor, 'De 10:00 a 20:00 horas');
   assert.equal(ficha.capacidad.valor, 'De 10 a 35 personas');
-  assert.deepEqual(ficha.faqs.map(faq => faq.valor.pregunta), ['¿Podemos conversar la dinámica del encuentro?']);
+  assert.equal(ficha.portada?.referencia, 'c16-empresas-voley-portada.webp');
+  assert.deepEqual(ficha.fotos.map(foto => foto.referencia), [
+    'c16-empresas-palestra.webp', 'c16-empresas-voley.webp', 'c16-empresas-comida.webp',
+  ]);
+  assert.deepEqual(ficha.faqs.map(faq => faq.valor), [{
+    pregunta: '¿Podemos organizar nuestras propias actividades?',
+    respuesta: 'Sí. Pueden armar su propia jornada, combinar sus actividades con los torneos que organizamos o simplemente disfrutar del predio en exclusiva. Ustedes eligen cómo quieren pasar el día.',
+  }, {
+    pregunta: '¿Podemos conocer el parador antes de reservar?',
+    respuesta: 'Sí. Podemos coordinar una visita para que recorran el predio y para planear en conjunto la jornada y las actividades que mejor se adapten a su equipo.',
+  }]);
 });
 
-test('los cuatro públicos conservan identidad y solo reciben sus propios servicios y FAQs', () => {
-  const ids = ['empresas', 'cumpleanos-adultos', 'cumpleanos-infantiles', 'primaria-padres'];
+test('las tres propuestas conservan identidad y solo reciben sus propios servicios y FAQs', () => {
+  const ids = ['empresas', 'cumpleanos-adultos', 'primaria-padres'];
   const opciones = { revision: true };
-  const [empresas, adultos, infantiles, primaria] = ids.map(id => contenido.leerPropuesta(id, opciones));
+  const [empresas, adultos, primaria] = ids.map(id => contenido.leerPropuesta(id, opciones));
 
-  assert.equal(new Set([empresas, adultos, infantiles, primaria].map(ficha => ficha.titulo.valor)).size, 4);
-  assert.ok(adultos.opcionales.valor.includes('Barra'));
-  assert.ok(infantiles.opcionales.valor.includes('Pelotero'));
-  assert.ok(!infantiles.opcionales.valor.includes('Barra'));
-  assert.deepEqual(primaria.incluidos.valor, ['Recreación con coordinadores']);
-  assert.equal(primaria.duracion.valor, 'De 10 a 19 h');
-  assert.deepEqual([adultos, infantiles, primaria].map(ficha => ficha.faqs.map(({ valor }) => valor.pregunta)), [
-    ['¿Puedo festejar de día o al atardecer?'],
-    ['¿Qué opciones de entretenimiento podemos sumar?'],
-    ['¿Las familias pueden organizar el encuentro?'],
+  assert.equal(new Set([empresas, adultos, primaria].map(ficha => ficha.titulo.valor)).size, 3);
+  assert.deepEqual(adultos.incluidos.valor, ['Uso exclusivo de todo el predio', 'Cocina equipada y vajilla']);
+  assert.deepEqual(adultos.opcionales.valor, [
+    'Traslados', 'Torta de cumpleaños', 'Gastronomía', 'DJ', 'Iluminación', 'Barra de bebidas', 'Show',
+    'Juegos de living', 'Cotillón', 'Decoración', 'Peloteros', 'Animación',
   ]);
+  assert.deepEqual(primaria.incluidos.valor, [
+    'Recreación con coordinadores', 'Uso exclusivo de todo el predio', 'Cocina equipada y vajilla',
+  ]);
+  assert.deepEqual(primaria.opcionales.valor, ['Traslados', 'Gastronomía']);
+  assert.equal(primaria.duracion.valor, 'De 10 a 19 h');
+  assert.equal(primaria.capacidad.valor, 'Consultar');
+  assert.deepEqual([adultos, primaria].map(ficha => ficha.faqs.map(({ valor }) => valor.pregunta)), [
+    ['¿Podemos llevar nuestra propia comida?'],
+    ['Faltante'],
+  ]);
+  assert.equal(primaria.faqs[0].valor.respuesta, 'Faltante');
+  assert.deepEqual(contenido.leerPropuesta('primaria-padres').faqs, []);
+  assert.equal(adultos.faqs[0].valor.respuesta, 'Sí. Pueden traer su comida y usar la cocina equipada y las parrillas del parador. Si prefieren que nos encarguemos nosotros, ofrecemos gastronomía a medida para tu cumpleaños.');
   assert.equal(contenido.leerPropuesta('desconocida', opciones), undefined);
 });
 
@@ -52,11 +74,14 @@ test('el desarrollo usa borradores del catálogo y la lectura pública los omite
   assert.equal(interna.duracion.estado, 'provisional');
   assert.equal(interna.faqs[0].estado, 'provisional');
 
-  const publica = contenido.leerPropuesta('empresas');
+  const publica = contenido.leerPropuesta('empresas', { existeFoto: () => true });
   assert.equal(publica.titulo, undefined);
   assert.equal(publica.duracion, undefined);
   assert.deepEqual(publica.faqs, []);
-  assert.equal(publica.incluidos.estado, 'confirmado');
+  assert.equal(publica.portada, undefined);
+  assert.deepEqual(publica.fotos, []);
+  assert.equal(publica.incluidos, undefined);
+  assert.equal(publica.opcionales.estado, 'confirmado');
 });
 
 function fuenteCon(unidades, medios = contenido.catalogo.medios) {
@@ -105,11 +130,10 @@ test('genera la URL pública de un slug confirmado, con título confirmado y el 
   ]);
 });
 
-test('las fichas de desarrollo mantienen rutas por ID y requieren un título utilizable', () => {
+test('las fichas de desarrollo mantienen rutas por ID o la ruta raíz elegida y requieren un título utilizable', () => {
   assert.deepEqual(contenido.rutasDeDesarrollo().map(ruta => ruta.href), [
     '/propuestas/empresas/',
-    '/propuestas/cumpleanos-adultos/',
-    '/propuestas/cumpleanos-infantiles/',
+    '/cumpleanos',
     '/propuestas/primaria-padres/',
   ]);
   const sinTitulo = fuenteCon({ titulo: pendiente('Redactar') }).propuestas;

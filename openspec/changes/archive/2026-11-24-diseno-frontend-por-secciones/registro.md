@@ -1,6 +1,6 @@
 # C-15 · Diseño frontend por secciones
 
-**Cerrado el 24 de noviembre de 2026.** C-15 dejó implementada la base visual de la principal, las cuatro fichas y la galería a pantalla completa. El trabajo se llevó con este registro y revisiones de previews en escritorio y celular.
+**Cerrado el 24 de noviembre de 2026.** C-15 dejó implementada la base visual de la principal, las tres fichas y la galería a pantalla completa. El trabajo se llevó con este registro y revisiones de previews en escritorio y celular.
 
 ## Qué quedó implementado
 
@@ -9,7 +9,7 @@
 | Base del sitio | La principal y las fichas son el lugar de revisión. Las rutas de prototipos y revisión fueron retiradas. Se mantuvieron Astro, CSS estándar y el catálogo TypeScript. | `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, `src/data/` |
 | Identidad y Presentación | Paleta Aventura con crema, naranja tostado y petróleo. Bricolage Grotesque para titulares, DM Sans para lectura y presentación a dos columnas con realce por scroll. | `src/styles/global.css`, `public/fuentes/`, `Presentacion.astro` |
 | El Parador | Actividades con un marco fijo, fundido de imagen completa y foco progresivo. Instalaciones con un recorrido horizontal ligado al scroll vertical. | `ElParador.astro`, `RecorridoParador.astro`, `src/scripts/recorrido-parador.ts` |
-| Propuestas | Acordeón de tres paneles, acceso a cumpleaños infantiles y «Armá tu propuesta» al final. Las cuatro fichas comparten panorámica, incluidos con datos prácticos, opcionales, franja de fotos, preguntas propias y consulta. | `ConjuntoPropuestas.astro`, `AcordeonPropuestas.astro`, `FichaPropuesta.astro` |
+| Propuestas | Acordeón de tres paneles y «Armá tu propuesta» al final. Las tres fichas comparten panorámica, incluidos con datos prácticos, opcionales, franja de fotos, preguntas propias y consulta. | `ConjuntoPropuestas.astro`, `AcordeonPropuestas.astro`, `FichaPropuesta.astro` |
 | Nosotros, Ubicación, Preguntas y Contacto | Banda naranja con retrato, paisaje con degradado y acceso a Maps, preguntas por categorías con relleno vertical y tres canales de contacto reconocibles. | `Nosotros.astro`, `Ubicacion.astro`, `PreguntasFrecuentes.astro`, `CierreContacto.astro` |
 | Navegación | Camello ilustrado con giro, gesto de la pata y caminata hacia la sección activa. Menú móvil por capas que refleja la posición del scroll. | `Navegacion.astro`, `src/scripts/navegacion.ts` |
 | Galería y pie | Franja de fotos compartida entre inicio y fichas, galería inmersiva en `/galeria/` y pie «Valle al atardecer» sin grano superpuesto. | `FranjaFotos.astro`, `FranjaGaleria.astro`, `src/pages/galeria.astro`, `PiePaisaje.astro` |
@@ -72,11 +72,11 @@ Franco prefirió explorar [Accordion Gallery](https://reactbits.dev/components/a
 
 Se verificaron apertura, navegación de las fichas, vuelta al panel activo y movimiento reducido a 1024, 680, 390 y 320 px en Chromium. Franco aprobó la composición y pidió integrarla en la página.
 
-El acordeón se incorporó a la principal de desarrollo con enlaces a las fichas de empresas, cumpleaños de adultos y encuentros de primaria. Cumpleaños infantiles conserva un acceso debajo de los tres paneles y antes de «Armá tu propuesta». Se verificaron esas rutas en la home a 1024, 390 y 320 px, y el acceso a las fichas sin JavaScript. Las fotos y los textos de muestra quedan fuera del build público.
+El acordeón se incorporó a la principal de desarrollo con enlaces a las fichas de empresas, cumpleaños de adultos y encuentros de primaria. Se verificaron esas rutas en la home a 1024, 390 y 320 px, y el acceso a las fichas sin JavaScript. Las fotos y los textos de muestra quedan fuera del build público.
 
-Franco eligió la apertura panorámica de la ficha mostrada con Cumpleaños de adultos. Se aplicó a las cuatro fichas y se compartió `FranjaFotos.astro` con la Galería de inicio para conservar la velocidad, la pausa y el efecto al pasar el mouse. Las preguntas propias aparecen inmediatamente debajo y se abren con toque o teclado. Los fotogramas de prueba para cumpleaños de adultos vienen de `IMG_5641.MOV` (apertura), `IMG_5638.MOV` (torta) e `IMG_5651.MP4` (luces). La selección definitiva y las preguntas nuevas quedan en revisión editorial.
+Franco eligió la apertura panorámica de la ficha mostrada con Cumpleaños de adultos. Se aplicó a las tres fichas y se compartió `FranjaFotos.astro` con la Galería de inicio para conservar la velocidad, la pausa y el efecto al pasar el mouse. Las preguntas propias aparecen inmediatamente debajo y se abren con toque o teclado. Los fotogramas de prueba para cumpleaños de adultos vienen de `IMG_5641.MOV` (apertura), `IMG_5638.MOV` (torta) e `IMG_5651.MP4` (luces). La selección definitiva y las preguntas nuevas quedan en revisión editorial.
 
-Se revisaron las cuatro fichas en Chromium a 1440, 390 y 320 px. Se comprobó el hover y la pausa en la ficha de cumpleaños y en la principal, la apertura de preguntas con teclado y el recorrido manual de fotos con movimiento reducido.
+Se revisaron las tres fichas en Chromium a 1440, 390 y 320 px. Se comprobó el hover y la pausa en la ficha de cumpleaños y en la principal, la apertura de preguntas con teclado y el recorrido manual de fotos con movimiento reducido.
 
 Franco pidió reunir duración, horario y capacidad en «Qué incluye». Los datos quedaron debajo de los servicios incluidos en la misma columna, al lado de «Qué podés sumar».
 

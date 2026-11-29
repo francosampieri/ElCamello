@@ -22,7 +22,6 @@ El público inicial confirmado es de Mendoza y organiza experiencias para grupos
 |---|---|
 | Organizadores de empresas, especialmente Recursos Humanos | Entender el espacio, las actividades y la propuesta empresarial para consultar por un evento. |
 | Adultos que organizan su cumpleaños | Imaginar el festejo, conocer posibilidades e iniciar una consulta personalizada. |
-| Padres que organizan un cumpleaños infantil | Entender la experiencia para niños, los servicios incluidos y los extras disponibles. |
 | Padres que organizan encuentros de compañeros de primaria | Conocer una propuesta recreativa organizada por familias y consultar sus condiciones. |
 | Franco | Generar los contenidos, desarrollar el sitio y realizar las modificaciones acordadas. |
 | Dueña del parador | Confirmar que textos, servicios, condiciones e imágenes describen correctamente la oferta antes de publicar. |
@@ -63,7 +62,7 @@ La investigación del **30 de octubre de 2026** reúne veinte casos de Mendoza y
 | Archicampo, Buenos Aires | Comunicación de exclusividad y organización de paquetes para grupos. |
 | Tandil Aventura, Buenos Aires | Presentación de programas y propuesta corporativa. |
 
-La inclusión de estos casos no demuestra superioridad, menor precio o exclusividad única de El Camello. Las ideas antiguas sobre otros públicos tampoco amplían las cuatro propuestas aprobadas para el lanzamiento.
+La inclusión de estos casos no demuestra superioridad, menor precio o exclusividad única de El Camello. Las ideas antiguas sobre otros públicos tampoco amplían las tres propuestas aprobadas para el lanzamiento.
 
 ### Referencias visuales aportadas por Franco
 
@@ -92,16 +91,15 @@ Son referencias de diseño, no competidores equivalentes ni una selección de te
 
 El menú permitirá acceder directamente a las propuestas. El recorrido visual no debe obligar a completar una experiencia para poder consultar.
 
-### Cuatro páginas de propuestas
+### Tres páginas de propuestas
 
 - Eventos para empresas.
 - Cumpleaños de adultos.
-- Cumpleaños infantiles.
 - Encuentros de compañeros de primaria organizados por padres.
 
 Cada página desarrolla su propia experiencia, imágenes, información comercial, incluidos, opcionales, condiciones relevantes, preguntas frecuentes y contacto por WhatsApp. Las páginas específicas complementan los bloques de la principal; no los reemplazan.
 
-«Armá tu propuesta» es una invitación secundaria y el último bloque de propuestas. No agrega una quinta página específica al alcance aprobado.
+«Armá tu propuesta» es una invitación secundaria y el último bloque de propuestas. no agrega una página propia al alcance aprobado.
 
 ### Presentación, contacto y SEO
 
@@ -128,7 +126,7 @@ Las galerías y efectos mencionados en las referencias son alternativas de dise�
 
 - La comunicación principal se dirige a grupos y eventos de Mendoza. No se presenta una oferta general de ingreso para parejas o familias pequeñas.
 - Se destacan exclusividad, personalización, paisaje y variedad de actividades. El relevamiento confirma exclusividad del predio para el grupo; debe comunicarse de forma coherente con las condiciones finales aprobadas.
-- Las cuatro propuestas están preparadas conceptualmente. Los extras podrán ampliarse y algunas fotografías deben completarse durante el trabajo.
+- Las tres propuestas están preparadas conceptualmente. Los extras podrán ampliarse y algunas fotografías deben completarse durante el trabajo.
 - Cada propuesta distingue lo incluido de los servicios opcionales. Una imagen de un extra no significa que esté incluido en una reserva.
 - Los límites se validan por propuesta y uso. El rango general de diez a treinta y cinco personas del relevamiento no se aplica automáticamente a los cumpleaños; existen excepciones sujetas a consulta.
 - El alojamiento nocturno es una posibilidad adicional. Mostrar habitaciones no debe dar a entender que el pernocte está incluido en todas las propuestas.

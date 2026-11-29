@@ -20,8 +20,8 @@ La prioridad es combinar comprensión de la oferta con una experiencia visual im
 
 - Sitio público en español, dirigido inicialmente a organizadores de Mendoza.
 - Principal: portada audiovisual, presentación textual, El Parador, propuestas, Nosotros, ubicación/acceso, preguntas frecuentes y cierre/contacto.
-- Cuatro propuestas con páginas propias y bloques iniciales en la principal: empresas, cumpleaños de adultos, cumpleaños infantiles y encuentros de compañeros de primaria organizados por padres.
-- Último bloque de propuestas: «Armá tu propuesta», o equivalente, con contacto a WhatsApp; no suma una quinta página específica.
+- Tres propuestas con páginas propias y bloques iniciales en la principal: empresas, cumpleaños de adultos y encuentros de compañeros de primaria organizados por padres.
+- Último bloque de propuestas: «Armá tu propuesta», o equivalente, con contacto a WhatsApp; no agrega una página propia.
 - Instalaciones y actividades se presentan antes de propuestas. Las habitaciones forman parte de instalaciones; el pernocte se explica donde corresponda.
 - Experiencia visual con fotografías, video, transiciones, animaciones y recursos de scroll, seleccionados durante diseño y pruebas.
 - Portada con producción nueva horizontal y vertical, sin música, planos tranquilos, texto protagonista, pausa fuera de vista y respaldo estático.
@@ -44,7 +44,7 @@ No hay fecha contractual nueva. El objetivo expresado el 18 de noviembre de 2026
 
 ## Evaluación del resultado
 
-En el lanzamiento se comprobará que un visitante pueda reconocer el carácter grupal y exclusivo del lugar, distinguir las cuatro propuestas, entender incluidos y extras confirmados, encontrar respuestas y abrir el contacto adecuado desde celular y desktop. La dueña revisará fidelidad del contenido y Franco verificará funcionamiento y presentación.
+En el lanzamiento se comprobará que un visitante pueda reconocer el carácter grupal y exclusivo del lugar, distinguir las tres propuestas, entender incluidos y extras confirmados, encontrar respuestas y abrir el contacto adecuado desde celular y desktop. La dueña revisará fidelidad del contenido y Franco verificará funcionamiento y presentación.
 
 La evaluación inicial será cualitativa y funcional. No existe línea de base de consultas o conversión y no habrá analítica en esta versión; no se prometen cantidades de reservas ni posiciones en Google.
 

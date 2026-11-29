@@ -32,7 +32,7 @@ Redactar primero el pedido para que Franco pueda enviarlo temprano. Priorizar vi
 
 Usar pares H/V consecutivos como ya se acordó. Recortar un único archivo horizontal reduce trabajo de rodaje, pero puede perder espacio para texto y sujeto en móvil. Reservar el recorte digital para imágenes internas cuyo objeto conserve aire, revisando cada variante. Usar la base crema de Aventura, el naranja para energía en secciones y petróleo para acciones como guía de convivencia entre imagen, contraste y texto. La identidad recreativa no exige acelerar las tomas de portada.
 
-Separar el pedido de rodaje de un mapa por Portada, El Parador, instalaciones, actividades, Empresas, cumpleaños de adultos, cumpleaños infantiles, primaria organizada por padres y Nosotros. Cada fila anota qué hay, qué falta, responsable y alternativa. Priorizar retrato principal y foto familiar identificados por la dueña. Preguntar contexto de las fotos grupales antes de pedir repetir escenas. Franco prepara y canaliza el pedido. La dueña confirma personas y eventos y coordina faltantes.
+Separar el pedido de rodaje de un mapa por Portada, El Parador, instalaciones, actividades, Empresas, cumpleaños de adultos, primaria organizada por padres y Nosotros. Cada fila anota qué hay, qué falta, responsable y alternativa. Priorizar retrato principal y foto familiar identificados por la dueña. Preguntar contexto de las fotos grupales antes de pedir repetir escenas. Franco prepara y canaliza el pedido. La dueña confirma personas y eventos y coordina faltantes.
 
 ### D-04 — Evaluar exportaciones antes de resolver distribución
 

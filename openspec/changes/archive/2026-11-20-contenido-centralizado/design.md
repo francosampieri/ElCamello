@@ -43,7 +43,7 @@ Una fuente operativa documentada no acredita que toda una redacción esté aprob
 
 Organizar los tipos compartidos en `src/types/` si evitan duplicación y los datos por dominio en `src/data/`: identidad/contacto, propuestas, instalaciones/actividades, FAQs y medios. Mantener un punto de lectura coherente que reúna el catálogo y las consultas, evitando importaciones cruzadas circulares. La lista concreta de archivos se ajustará al tamaño real, sin crear carpetas vacías.
 
-Los cuatro IDs internos propuestos son `empresas`, `cumpleanos-adultos`, `cumpleanos-infantiles` y `primaria-padres`. Son claves técnicas, no slugs ni nombres comerciales aprobados. La consulta devuelve ausencia explícita para un ID desconocido; no ofrece un fallback a otro evento. Previews y detalles futuros leerán la misma unidad, sin copiar sus valores en dos módulos.
+Los tres IDs internos propuestos son `empresas`, `cumpleanos-adultos` y `primaria-padres`. Son claves técnicas, no slugs ni nombres comerciales aprobados. La consulta devuelve ausencia explícita para un ID desconocido; no ofrece un fallback a otro evento. Previews y detalles futuros leerán la misma unidad, sin copiar sus valores en dos módulos.
 
 El inventario de revisión se deriva de los estados del catálogo e informa entidad, campo/unidad, estado, valor provisional cuando exista, motivo y fuente/responsable conocidos. No crear otra lista manual que vuelva a escribir estos valores. Al confirmar una unidad, deja de figurar como provisional en la siguiente consulta del inventario.
 

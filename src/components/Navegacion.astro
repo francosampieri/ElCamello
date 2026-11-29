@@ -8,19 +8,19 @@ import { resolverWhatsApp } from '../data/whatsapp.ts';
 interface Props {
   enlaces: readonly EnlaceNavegacion[];
   marca: string;
+  fichaPropuesta: boolean;
 }
 
-const { enlaces, marca } = Astro.props;
+const { enlaces, marca, fichaPropuesta } = Astro.props;
 const escritorio = enlaces.filter(({ href }) => href !== '/#presentacion');
-const ficha = Astro.url.pathname.startsWith('/propuestas/');
-const esActual = (href: string) => ficha && href === '/#propuestas' ? 'true' : undefined;
+const esActual = (href: string) => fichaPropuesta && href === '/#propuestas' ? 'true' : undefined;
 const consulta = resolverWhatsApp({ tipo: 'general' });
 const hrefWhatsApp = consulta.estado === 'disponible' ? consulta.href : undefined;
 const mostrarWhatsApp = Boolean(hrefWhatsApp) || import.meta.env.DEV;
 const Accion = hrefWhatsApp ? 'a' : 'button';
 ---
 
-<header class="cabecera" data-cabecera>
+<header class="cabecera" data-cabecera data-ficha-propuesta={fichaPropuesta || undefined}>
   <div class="barra">
     <a class="marca" href="/" aria-label={`${marca}, inicio`}>
       <img src={logo.src} width="48" height="48" alt="" />

@@ -5,6 +5,13 @@ import { after, test } from 'node:test';
 import { cargar, cerrar, compilar, levantar, raiz } from './soporte/astro.mjs';
 import { crearFixturePropuestas, numeroFixture, mensajeFixture, slugFixture, correoFixture } from './soporte/fixture-propuestas.mjs';
 
+const lemaEnRevision = 'Encuentros en la montaña. A tu manera';
+const frasesEnRevision = [
+  'Predio exclusivo para tu grupo de 10 o más personas',
+  'Planes llenos de actividades y naturaleza',
+  'Armá tu encuentro a tu manera, nosotros lo hacemos posible',
+];
+
 function canalesRenderizados(html) {
   return Array.from(html.matchAll(/<(?<elemento>a|button)\b(?<atributos>[^>]*\bdata-canal="(?<canal>[^"]+)"[^>]*)>/g), coincidencia => coincidencia.groups);
 }
@@ -12,7 +19,7 @@ function canalesRenderizados(html) {
 const desarrollo = levantar('dev');
 after(() => cerrar(desarrollo));
 
-test('la principal de desarrollo reúne las secciones y enlaza sus cuatro fichas', async () => {
+test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas', async () => {
   const base = await desarrollo.url;
   const respuesta = await cargar(base, '/');
   assert.equal(respuesta.status, 200);
@@ -25,9 +32,12 @@ test('la principal de desarrollo reúne las secciones y enlaza sus cuatro fichas
     assert.match(html, new RegExp(`href="/#${id}"`));
     anterior = posicion;
   }
-  const ids = ['empresas', 'cumpleanos-adultos', 'cumpleanos-infantiles', 'primaria-padres'];
-  for (const id of ids) {
-    const ruta = `/propuestas/${id}/`;
+  const rutas = [
+    ['empresas', '/propuestas/empresas/'],
+    ['cumpleanos-adultos', '/cumpleanos'],
+    ['primaria-padres', '/propuestas/primaria-padres/'],
+  ];
+  for (const [id, ruta] of rutas) {
     assert.ok(html.includes(`href="${ruta}"`), `Falta el enlace a ${id}`);
     const ficha = await cargar(base, ruta);
     assert.equal(ficha.status, 200);
@@ -38,7 +48,51 @@ test('la principal de desarrollo reúne las secciones y enlaza sus cuatro fichas
     const preguntas = detalle.indexOf('id="preguntas-propuesta"');
     assert.ok(portada >= 0 && portada < fotos && fotos < preguntas, `Falta portada, franja o preguntas en ${id}`);
     const incluidos = detalle.match(/<section\b[^>]*aria-labelledby="incluidos"[\s\S]*?<\/section>/)?.[0];
-    assert.match(incluidos ?? '', /Qué incluye[\s\S]*Duración y horario[\s\S]*Capacidad/, id);
+    assert.match(incluidos ?? '', /Qué incluye[\s\S]*Duración[\s\S]*Capacidad/, id);
+    if (id === 'empresas') {
+      assert.match(detalle, /<p\b[^>]*>Sacá a tu equipo de la rutina con un día lleno de actividades en la montaña\.<\/p>\s*<p\b[^>]*>Actividades y torneos deportivos que invitan a dejar los cargos a un lado, colaborar y competir por la victoria\.<\/p>\s*<p\b[^>]*>Cerramos la jornada con una entrega de premios\.<\/p>/);
+      const fotoPortada = detalle.slice(portada, fotos).match(/<img\b[^>]*class="portada-foto\b[^>]*>/)?.[0];
+      assert.match(fotoPortada ?? '', /c16-empresas-voley-portada/);
+      const franja = detalle.slice(fotos, preguntas);
+      assert.match(franja, /data-proporciones-fijas/);
+      assert.match(franja, /c16-empresas-palestra[\s\S]*c16-empresas-voley[\s\S]*c16-empresas-comida/);
+      assert.doesNotMatch(franja, /c16-empresas-voley-portada/);
+      assert.match(incluidos ?? '', /Uso exclusivo de todo el predio[\s\S]*Organización de torneos de fútbol y vóley[\s\S]*Cierre con entrega de premios[\s\S]*>Duración<\/dt>[\s\S]*De 10:00 a 20:00 horas[\s\S]*De 10 a 35 personas/);
+      const opcionales = detalle.match(/<section\b[^>]*aria-labelledby="opcionales"[\s\S]*?<\/section>/)?.[0];
+      assert.match(opcionales ?? '', /Traslado[\s\S]*Gastronomía[\s\S]*DJ/);
+    }
+    if (id === 'cumpleanos-adultos') {
+      assert.equal(detalle.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], 'Tu cumpleaños, a tu manera');
+      const apertura = detalle.slice(portada, fotos);
+      assert.match(apertura, /c15-ficha-cumple-portada/);
+      assert.match(apertura, /<p\b[^>]*>Disfrutá con tu gente con el camping en exclusiva o con un sunset con vistas a la montaña<\/p>/);
+      assert.deepEqual(Array.from(incluidos.matchAll(/<dt\b[^>]*>([^<]*)<\/dt>\s*<dd\b[^>]*>([^<]*)<\/dd>/g), ([, etiqueta, valor]) => [etiqueta, valor]), [
+        ['Duración y Capacidad', 'Consultar según propuesta'],
+      ]);
+      const franja = detalle.slice(fotos, preguntas);
+      assert.match(franja, /data-proporciones-fijas/);
+      const serie = franja.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
+      const fuentes = Array.from(serie.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), ([, fuente]) => fuente);
+      assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-ficha-cumple-torta|c16-cumpleanos-(?:reunion|mesas|palestra)|predio-atardecer)/)?.[0]), [
+        'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas', 'c16-cumpleanos-palestra',
+      ]);
+      assert.match(detalle, /<li\b[^>]*>Peloteros<\/li>\s*<li\b[^>]*>Animación<\/li>\s*<\/ul>/);
+      assert.match(detalle, /href="\/#propuestas"[^>]*aria-current="true"/);
+    }
+    if (id === 'primaria-padres') {
+      assert.equal(detalle.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], 'Día de campo entre compañeros');
+      const apertura = detalle.slice(portada, fotos);
+      const fotoPortada = apertura.match(/<img\b[^>]*class="portada-foto\b[^>]*>/)?.[0];
+      assert.match(fotoPortada ?? '', /c16-primaria-img-4719/);
+      assert.match(apertura, /<p\b[^>]*>Día en la naturaleza para que los chicos compartan fuera del aula\.<\/p>\s*<p\b[^>]*>Recreación a cargo de nuestros coordinadores, juegos y deportes para que pasen un día inolvidable\.<\/p>/);
+      const franja = detalle.slice(fotos, preguntas);
+      assert.match(franja, /data-proporciones-fijas/);
+      const serie = franja.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
+      const fuentes = Array.from(serie.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), ([, fuente]) => fuente);
+      assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-parador-juegos|c15-propuesta-primaria|c16-primaria-(?:tobogan|caminata|cueva))/)?.[0]), [
+        'c15-parador-juegos', 'c15-propuesta-primaria', 'c16-primaria-tobogan', 'c16-primaria-caminata', 'c16-primaria-cueva',
+      ]);
+    }
     assert.doesNotMatch(detalle, /Datos para organizarte/);
     assert.doesNotMatch(detalle, /href="https:\/\/wa\.me\//);
   }
@@ -57,30 +111,54 @@ test('la principal de desarrollo reúne las secciones y enlaza sus cuatro fichas
   assert.doesNotMatch(cabecera, /href="https:\/\/wa\.me\//);
   assert.match(html, /https:\/\/maps\.app\.goo\.gl\/UcHsSwvudnN9VFFT9/);
   const presentacion = html.slice(html.indexOf('id="presentacion"'), html.indexOf('id="el-parador"'));
-  assert.match(presentacion, /<h1\b[^>]*>La montaña para tu grupo<\/h1>/);
-  assert.equal((presentacion.match(/<p\b[^>]*\bdata-enfasis-presentacion(?=[\s=>])/g) ?? []).length, 3);
-  assert.match(presentacion, /El predio queda en exclusiva para tu grupo\./);
-  assert.match(presentacion, /Armamos el encuentro a tu medida\./);
+  assert.equal(presentacion.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], lemaEnRevision);
+  assert.deepEqual([...presentacion.matchAll(/<p\b[^>]*\bdata-enfasis-presentacion(?=[\s=>])[^>]*>([^<]*)<\/p>/g)].map(([, frase]) => frase), frasesEnRevision);
   const parador = html.slice(html.indexOf('id="el-parador"'), html.indexOf('id="propuestas"'));
   assert.match(parador, /data-recorrido-actividades/);
   assert.match(parador, /data-recorrido-instalaciones/);
-  for (const texto of ['Pileta', 'Palestra', 'Vóley', 'Juegos', 'Quinchos', 'Living', 'Habitaciones']) {
+  assert.deepEqual([...parador.matchAll(/data-foto-actividad="([^"]+)"/g)].map(([, id]) => id), [
+    'caminata', 'palestra', 'pileta', 'tobogan', 'cama-elastica', 'voley', 'futbol', 'pool', 'metegol', 'ping-pong',
+  ]);
+  assert.deepEqual([...parador.matchAll(/data-foto-instalacion="([^"]+)"/g)].map(([, id]) => id), [
+    'quincho-terraza', 'quincho-mesas', 'habitaciones', 'living',
+  ]);
+  for (const texto of ['Caminata', 'Palestra', 'Pileta', 'Tobogán de agua', 'Cama elástica', 'Vóley', 'Fútbol', 'Pool', 'Metegol', 'Ping-pong', 'Quincho', 'Habitaciones', 'Living']) {
     assert.ok(parador.includes(texto), texto);
   }
+  const fotosPendientes = [...parador.matchAll(/<figure\b[^>]*data-foto-actividad="([^"]+)"[^>]*><div\b[^>]*data-foto-pendiente/g)].map(([, id]) => id);
+  assert.deepEqual(fotosPendientes, ['cama-elastica', 'futbol']);
   const fotos = Array.from(parador.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), coincidencia => coincidencia[1].replaceAll('&amp;', '&'));
-  assert.equal(fotos.length, 7);
+  assert.equal(fotos.length, 12);
   for (const foto of fotos) assert.equal((await cargar(base, foto)).status, 200, foto);
 
   const propuestas = html.slice(html.indexOf('id="propuestas"'), html.indexOf('id="nosotros"'));
   assert.equal((propuestas.match(/\sdata-panel-propuesta(?:\s|>)/g) ?? []).length, 3);
-  assert.match(propuestas, /href="\/propuestas\/cumpleanos-infantiles\/"[\s\S]*Armá tu propuesta/);
-  for (const id of ids.filter(id => id !== 'cumpleanos-infantiles')) {
-    assert.match(propuestas, new RegExp(`href="/propuestas/${id}/"[^>]*>\\s*Ver más`));
+  assert.match(propuestas, /aria-label="Ver más sobre Team Building en la montaña"/);
+  assert.match(propuestas, /<p\b[^>]*>Jornadas al aire libre con actividades para competir sanamente y trabajar en equipo<\/p>/);
+  assert.match(propuestas, /aria-label="Ver más sobre Tu cumpleaños, a tu manera"/);
+  assert.match(propuestas, /aria-label="Ver más sobre Día de campo entre compañeros"/);
+  const bajadaPrimaria = propuestas.match(/id="resumen-propuesta-primaria-padres"[^>]*>\s*<p\b[^>]*>([^<]*)<\/p>/)?.[1];
+  assert.equal(bajadaPrimaria, 'Un día para que los chicos jueguen y compartan actividades al aire libre');
+  const fotoPrimaria = propuestas.match(/<img\b[^>]*\bsrc="([^"]*c16-primaria-portada-escolar[^"]*)"/)?.[1];
+  assert.ok(fotoPrimaria);
+  assert.equal((await cargar(base, fotoPrimaria.replaceAll('&amp;', '&'))).status, 200);
+  const bajadaCumple = propuestas.match(/id="resumen-propuesta-cumpleanos-adultos"[^>]*>\s*<p\b[^>]*>([^<]*)<\/p>/)?.[1];
+  assert.equal(bajadaCumple, 'Festejá con tu gente, desde un día recreativo hasta un sunset en la montaña');
+  const fotoCumple = propuestas.match(/<img\b[^>]*\bsrc="([^"]*c16-cumpleanos-adultos-tarjeta[^"]*)"/)?.[1];
+  assert.ok(fotoCumple);
+  assert.equal((await cargar(base, fotoCumple.replaceAll('&amp;', '&'))).status, 200);
+  assert.ok(propuestas.indexOf('Armá tu propuesta') > propuestas.lastIndexOf('Ver más'));
+  for (const [, ruta] of rutas) {
+    assert.match(propuestas, new RegExp(`href="${ruta}"[^>]*>\\s*Ver más`));
   }
 
   const nosotros = html.slice(html.indexOf('id="nosotros"'), html.indexOf('id="ubicacion"'));
   assert.match(nosotros, /class="[^"]*banda-nosotros/);
-  assert.match(nosotros, /El cerro El Camello le da nombre al parador/);
+  assert.deepEqual([...nosotros.matchAll(/<p\b[^>]*>([^<]*)<\/p>/g)].map(([, parrafo]) => parrafo), [
+    'Parador El Camello es un complejo recreativo y turístico ubicado en Cacheuta, Mendoza, rodeado de montañas y naturaleza.',
+    'Somos una familia con más de 15 años de trayectoria en el rubro. Hoy seguimos trabajando con la misma pasión y dedicación.',
+    'Nos encanta recibir grupos, crear experiencias y hacer que cada visitante disfrute de un día especial y diferente.',
+  ]);
   const retrato = nosotros.match(/<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="Retrato provisional generado con IA"/)?.[1];
   assert.ok(retrato);
   assert.equal((await cargar(base, retrato.replaceAll('&amp;', '&'))).status, 200);
@@ -96,8 +174,25 @@ test('la principal de desarrollo reúne las secciones y enlaza sus cuatro fichas
   assert.match(preguntas, /<h2\b[^>]*>Preguntas Frecuentes<\/h2>/);
   assert.match(preguntas, /role="tablist"[^>]*\bhidden\b/);
   assert.equal((preguntas.match(/role="tab"/g) ?? []).length, 3);
+  assert.match(preguntas, /<button\b[^>]*id="faq-pestana-el-parador"[^>]*>\s*El Parador</);
   assert.equal((preguntas.match(/\bdata-faq-panel(?=[\s=>])/g) ?? []).length, 3);
-  assert.match(preguntas, /<details\b[^>]*name="faq-nosotros"[\s\S]*¿De dónde viene el nombre El Camello\?/);
+  const faqsGenerales = [...preguntas.matchAll(/<details\b[^>]*name="faq-([^"]+)"[^>]*>\s*<summary\b[^>]*>\s*<span\b[^>]*>([^<]*)<\/span>[\s\S]*?<p\b[^>]*>([^<]*)<\/p>/g)];
+  const faqsDe = categoria => faqsGenerales.filter(([, id]) => id === categoria).map(([, , pregunta, respuesta]) => [pregunta, respuesta]);
+  assert.deepEqual(faqsDe('reservas'), [
+    ['¿Cómo hago una reserva?', 'Escribinos por WhatsApp y contanos qué encuentro querés organizar, cuántas personas serían y qué fechas tenés en mente. Con esos datos te asesoramos y coordinamos la reserva.'],
+    ['¿Hay un mínimo o un máximo de personas para reservar?', 'Sí. El mínimo es de 10 personas por grupo. La capacidad máxima depende del tipo de encuentro. Contanos tu idea y te asesoramos.'],
+    ['¿Puedo organizar un evento distinto a los que aparecen en la web?', 'Sí. En El Camello armamos encuentros a medida. ¡Contanos qué tenés en mente y nosotros lo hacemos posible!'],
+  ]);
+  assert.deepEqual(faqsDe('el-parador'), [
+    ['¿Tenemos que compartir las instalaciones?', 'Durante la reserva, todo el parador queda en exclusiva para tu grupo.'],
+    ['¿Podemos quedarnos a dormir en el parador?', 'Sí. El parador cuenta con camas para 16 personas. Si querés organizar un campamento, consultanos y vemos la posibilidad.'],
+    ['¿Con qué equipamiento cuenta la cocina?', 'La cocina está equipada con heladera, horno, horno pizzero, utensilios de cocina y vajilla. Además, el predio cuenta con dos parrillas.'],
+    ['¿Cómo es la caminata?', 'Es una caminata optativa hasta una cueva detrás del parador. El recorrido es llano, está pensado para todo público y dura aproximadamente una hora y media.'],
+  ]);
+  assert.deepEqual(faqsDe('nosotros'), [
+    ['¿De dónde viene el nombre El Camello?', 'El nombre surge del Cerro El Camello, ubicado detrás del predio, un cerro característico de la zona y uno de los recorridos que se pueden realizar mediante trekking.'],
+    ['¿Qué formación tiene el equipo del parador?', 'En cada reserva contamos con personal capacitado para coordinar las actividades de forma segura. Entre nuestros coordinadores hay guardavidas y profesores de Educación Física.'],
+  ]);
 
   const canales = canalesRenderizados(html);
   assert.deepEqual(canales.map(({ canal, elemento }) => [canal, elemento]), [['whatsapp', 'button'], ['gmail', 'button'], ['instagram', 'a']]);
@@ -106,7 +201,7 @@ test('la principal de desarrollo reúne las secciones y enlaza sus cuatro fichas
 
   const pie = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(pie);
-  assert.match(pie, /La montaña para tu grupo/);
+  assert.ok(pie.includes(lemaEnRevision));
   assert.match(pie, /src="[^"]*valle-atardecer/);
   assert.match(pie, /alt="Parador El Camello"/);
   assert.match(pie, /<button\b[^>]*\baria-label="WhatsApp"[^>]*disabled/);
@@ -120,6 +215,7 @@ test('la franja de la principal abre la galería y permite volver a la sección'
   const principal = await (await cargar(base, '/')).text();
   const seccion = principal.match(/<section\b[^>]*id="galeria"[\s\S]*?<\/section>/)?.[0];
   assert.ok(seccion, 'La principal debe mostrar la franja de Galería');
+  assert.match(seccion, /<p\b[^>]*>Rincones del parador, momentos únicos y vistas a la montaña<\/p>/);
   assert.match(seccion, /^<section\b[^>]*\btabindex="-1"/);
   assert.ok(principal.indexOf(seccion) > principal.indexOf('id="consulta"'));
   assert.ok(principal.indexOf(seccion) < principal.indexOf('<footer'));
@@ -134,13 +230,14 @@ test('la franja de la principal abre la galería y permite volver a la sección'
   assert.doesNotMatch(html, /<button\b|data-cabecera|<footer\b/);
   const fotos = Array.from(html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"[^>]*?\balt="([^"]+)"/g))
     .filter(([, src]) => !src.includes('parador-el-camello'));
-  assert.ok(fotos.length >= 12, 'La galería de desarrollo debe ofrecer una selección amplia sin JavaScript');
+  assert.equal(fotos.length, 32, 'La galería de revisión debe ofrecer la selección sin repetir las fotos');
+  assert.equal(new Set(fotos.map(([, fuente]) => fuente)).size, fotos.length);
   for (const [, src] of fotos) assert.equal((await cargar(base, src.replaceAll('&amp;', '&'))).status, 200, src);
 });
 
 test('las vistas retiradas y las fichas inexistentes ya no tienen ruta', async () => {
   const base = await desarrollo.url;
-  for (const ruta of ['/prototipo-visual/', '/revision-parador/', '/revision-propuestas/', '/revision-informacion/', '/propuestas/inexistente/']) {
+  for (const ruta of ['/prototipo-visual/', '/revision-parador/', '/revision-propuestas/', '/revision-informacion/', '/propuestas/inexistente/', '/propuestas/cumpleanos-adultos/']) {
     assert.equal((await cargar(base, ruta)).status, 404, ruta);
   }
 });
@@ -152,26 +249,28 @@ test('el build público reúne los bloques disponibles y protege los borradores'
   assert.match(html, /href="\/galeria\//);
   const galeria = readFileSync(join(dist, 'galeria', 'index.html'), 'utf8');
   assert.match(galeria, /href="\/#galeria"/);
-  assert.doesNotMatch(galeria, /c15-galeria-/);
+  assert.doesNotMatch(galeria, /c(?:15|16)-galeria-/);
   for (const id of ['presentacion', 'el-parador', 'propuestas', 'ubicacion', 'consulta']) {
     assert.ok(html.includes(`id="${id}"`), id);
   }
-  assert.doesNotMatch(html, /#nosotros|#preguntas-frecuentes|Team building en la montaña|Recursos Humanos de empresas|wa\.me|tiene más de 15 años/);
+  assert.doesNotMatch(html, /#nosotros|#preguntas-frecuentes|Team Building en la montaña|Recursos Humanos de empresas|wa\.me|más de 15 años de trayectoria/);
   assert.doesNotMatch(html, /href="\/propuestas\//);
   assert.doesNotMatch(html, /data-recorrido-actividades|data-recorrido-instalaciones|data-panel-propuesta|c15-(?:parador|propuesta|nosotros|ubicacion)-/);
   const presentacion = html.slice(html.indexOf('id="presentacion"'), html.indexOf('id="el-parador"'));
   assert.match(presentacion, /<h1\b[^>]*>Un lugar para compartir la montaña<\/h1>/);
   assert.match(presentacion, /Exclusividad/);
-  assert.doesNotMatch(presentacion, /La montaña para tu grupo|Armamos el encuentro a tu medida\./);
+  for (const texto of [lemaEnRevision, ...frasesEnRevision]) assert.ok(!presentacion.includes(texto), texto);
   assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/UcHsSwvudnN9VFFT9"[^>]*>\s*Abrir en Google Maps/);
   assert.deepEqual(canalesRenderizados(html).map(({ canal }) => canal), ['instagram']);
   const pie = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(pie);
   assert.match(pie, /Un lugar para compartir la montaña/);
-  assert.doesNotMatch(pie, /aria-label="(WhatsApp|Correo electrónico)"|La montaña para tu grupo/);
+  assert.doesNotMatch(pie, /aria-label="(WhatsApp|Correo electrónico)"/);
+  assert.ok(!pie.includes(lemaEnRevision));
   assert.equal(existsSync(join(dist, 'propuestas')), false);
+  assert.equal(existsSync(join(dist, 'cumpleanos')), false);
   assert.equal(existsSync(join(dist, '404.html')), true);
-  assert.ok(readdirSync(dist, { recursive: true }).every(archivo => !/c15-(parador|propuesta|nosotros|ubicacion)-/.test(archivo)));
+  assert.ok(readdirSync(dist, { recursive: true }).every(archivo => !/c15-(parador|propuesta|nosotros|ubicacion)-|c16-(actividad|instalacion|empresas|cumpleanos|primaria|galeria)-/.test(archivo)));
   assert.ok(readdirSync(dist).every(archivo => !/^(revision-|prototipo-)/.test(archivo)));
 });
 
@@ -182,7 +281,10 @@ test('un build con datos aprobados conecta la principal, la ficha pública y su 
     const dist = join(fixture.raizFixture, 'dist');
     const inicio = readFileSync(join(dist, 'index.html'), 'utf8');
     const ficha = readFileSync(join(dist, 'propuestas', slugFixture, 'index.html'), 'utf8');
+    const cumple = readFileSync(join(dist, 'cumpleanos', 'index.html'), 'utf8');
     assert.ok(inicio.includes(`href="/propuestas/${slugFixture}/"`));
+    assert.match(inicio, /href="\/cumpleanos"/);
+    assert.match(cumple, /<h1\b[^>]*>Cumpleaños de prueba<\/h1>/);
     assert.match(inicio, /id="nosotros"/);
   assert.doesNotMatch(inicio, /c15-nosotros-|Retrato provisional generado con IA/);
     const inicioPreguntas = inicio.indexOf('id="preguntas-frecuentes"');
@@ -205,7 +307,7 @@ test('un build con datos aprobados conecta la principal, la ficha pública y su 
     const pie = ficha.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
     assert.ok(pie?.includes(`href="https://wa.me/${numeroFixture}?text=${encodeURIComponent(mensajeFixture)}"`));
     assert.ok(pie?.includes(`href="mailto:${correoFixture}"`));
-    assert.doesNotMatch(ficha, /15[.,]?001|De 10 a 20 h|Duración y horario|Recursos Humanos de empresas/);
+    assert.doesNotMatch(ficha, /15[.,]?001|De 10:00 a 20:00 horas|>Duración<\/dt>|Recursos Humanos de empresas|Organización de torneos de fútbol y vóley|Sacá a tu equipo de la rutina/);
     assert.ok(readdirSync(dist, { recursive: true }).every(archivo => !archivo.includes('foto-pendiente-fixture')));
   } finally {
     fixture.borrar();

@@ -1,0 +1,15 @@
+---
+import FichaPropuesta from '../components/FichaPropuesta.astro';
+import { rutasPropuestas } from '../data/contenido.ts';
+
+export function getStaticPaths() {
+  return rutasPropuestas(import.meta.env.DEV).map(({ id, href }) => ({
+    params: { ruta: href.slice(1).replace(/\/$/, '') },
+    props: { id },
+  }));
+}
+
+const { id } = Astro.props;
+---
+
+<FichaPropuesta id={id} />

@@ -15,8 +15,13 @@ const bloques = catalogo.propuestas.flatMap(({ id }) => {
 const AcordeonPropuestas = borradores ? (await import('./AcordeonPropuestas.astro')).default : undefined;
 const muestra = borradores ? (await import('../data/propuestas-diseno.ts')).propuestasDeMuestra : [];
 const paneles = muestra.flatMap(propuesta => {
-  const href = rutas.find(ruta => ruta.id === propuesta.id)?.href;
-  return href ? [{ ...propuesta, href }] : [];
+  const bloque = bloques.find(({ ficha }) => ficha.id === propuesta.id);
+  return bloque?.href ? [{
+    ...propuesta,
+    titulo: bloque.titulo,
+    resumen: bloque.ficha.resumen?.valor ?? '',
+    href: bloque.href,
+  }] : [];
 });
 const restantes = bloques.filter(({ ficha }) => !paneles.some(panel => panel.id === ficha.id));
 const personalizada = catalogo.consultaGeneral.unidades;
@@ -27,7 +32,7 @@ const descripcionPersonalizada = paraLectura(personalizada.descripcion, borrador
 <section id="propuestas" aria-labelledby="titulo-propuestas" tabindex="-1">
   <h2 id="titulo-propuestas" class:list={{ titular: paneles.length > 0 }}>Propuestas</h2>
   {AcordeonPropuestas && paneles.length > 0 && <AcordeonPropuestas paneles={paneles} />}
-  {restantes.length > 0 && <ul class:list={['propuestas', { complementarias: paneles.length > 0 }]}>
+  {restantes.length > 0 && <ul class="propuestas">
     {restantes.map(({ ficha, titulo, href }) => (
       <li>
         {ficha.fotos[0] && <FotoPropuesta foto={ficha.fotos[0]} sizes="(min-width: 48rem) 45vw, 90vw" />}
@@ -56,11 +61,5 @@ const descripcionPersonalizada = paraLectura(personalizada.descripcion, borrador
     list-style: none;
     padding: 0;
   }
-  .complementarias {
-    margin-block: 1.5rem;
-    border-block: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent);
-    padding-block: .875rem;
-  }
-  .complementarias h3, .complementarias p { margin-block: 0 .25rem; }
   a { display: inline-flex; align-items: center; min-block-size: 44px; text-underline-offset: .2em; }
 </style>

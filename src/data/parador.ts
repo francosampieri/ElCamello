@@ -2,22 +2,25 @@ import { confirmado, estructura, origenComercial, pendiente, provisional, releva
 import type { Unidad } from './editorial.ts';
 
 const validarContacto = { responsable: 'La dueña y el responsable comercial' };
+const textoElegidoC16 = { ...origenComercial, fuente: 'Texto elegido por Franco durante C-16' };
 
 export const identidad = {
   id: 'el-camello',
   unidades: {
     nombre: confirmado('Parador El Camello', relevamiento),
     localidad: confirmado('Cacheuta, Mendoza', relevamiento),
-    tituloPresentacion: provisional('La montaña para tu grupo', 'Revisar el titular de presentación.', origenComercial),
+    tituloPresentacion: provisional('Encuentros en la montaña. A tu manera', 'Confirmar el lema con la dueña.', textoElegidoC16),
     presentacion: provisional([
-      'El predio queda en exclusiva para tu grupo.',
-      'Hay juegos y actividades al aire libre.',
-      'Armamos el encuentro a tu medida.',
-    ].join('\n'), 'Revisar el texto de presentación.', origenComercial),
+      'Predio exclusivo para tu grupo de 10 o más personas',
+      'Planes llenos de actividades y naturaleza',
+      'Armá tu encuentro a tu manera, nosotros lo hacemos posible',
+    ].join('\n'), 'Confirmar las frases y el mínimo general de 10 personas con la dueña.', textoElegidoC16),
     fortalezas: confirmado(['Exclusividad', 'Paisaje de montaña', 'Variedad de actividades', 'Personalización'], relevamiento),
-    historia: provisional('El nombre del parador está relacionado con el cerro El Camello. La familia que recibe a los grupos tiene más de 15 años de experiencia en complejos turísticos y recreativos.', 'Validar el texto de historia y el origen del nombre.', {
-      ...origenComercial, fuente: `${estructura} y ${relevamiento}`,
-    }),
+    historia: provisional([
+      'Parador El Camello es un complejo recreativo y turístico ubicado en Cacheuta, Mendoza, rodeado de montañas y naturaleza.',
+      'Somos una familia con más de 15 años de trayectoria en el rubro. Hoy seguimos trabajando con la misma pasión y dedicación.',
+      'Nos encanta recibir grupos, crear experiencias y hacer que cada visitante disfrute de un día especial y diferente.',
+    ].join('\n\n'), 'Confirmar el texto de Nosotros con la dueña.', textoElegidoC16),
     retratos: pendiente('Identificar y aprobar los retratos de la dueña y la familia para Nosotros.', {
       fuente: 'documentacion/revision-medios/faltantes-c04.md', responsable: 'La dueña',
     }) as Unidad<readonly string[]>,

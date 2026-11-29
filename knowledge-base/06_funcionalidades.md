@@ -35,8 +35,8 @@ Historias del lanzamiento y criterios propuestos para comprobar el alcance aprob
 **Como** visitante, **quiero** reconocer opciones para mi ocasión **para** entrar en la propuesta que me interesa.
 
 **Criterios de aceptación**:
-- [ ] Hay cuatro bloques con imagen, título, resumen y acceso a sus páginas propias.
-- [ ] Adultos e infantiles se distinguen; primaria se dirige a padres organizadores.
+- [ ] Hay tres bloques con imagen, título, resumen y acceso a sus páginas propias.
+- [ ] Primaria se dirige a las familias que organizan la salida.
 - [ ] El último bloque es «Armá tu propuesta», o equivalente, y dirige a WhatsApp.
 - [ ] La navegación permite encontrar propuestas sin completar una secuencia visual obligatoria.
 

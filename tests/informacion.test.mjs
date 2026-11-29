@@ -8,8 +8,8 @@ import { agruparPreguntasGenerales, leerPreguntasGenerales } from '../src/data/p
 test('Nosotros lee el borrador de la familia en revisión y registra el faltante de C-04', () => {
   const vista = leerNosotros({ revision: true, existeFoto: () => true });
   assert.equal(vista.historia.estado, 'provisional');
-  assert.match(vista.historia.valor, /nombre del parador está relacionado con el cerro El Camello/);
-  assert.match(vista.historia.valor, /familia.*más de 15 años de experiencia en complejos turísticos y recreativos/);
+  assert.match(vista.historia.valor, /complejo recreativo y turístico ubicado en Cacheuta, Mendoza/);
+  assert.match(vista.historia.valor, /familia con más de 15 años de trayectoria/);
   assert.deepEqual(vista.fotos, []);
   assert.equal(leerNosotros().historia, undefined);
   const faltante = listarPendientes().find(item => item.ubicacion === 'identidad.el-camello.retratos');
@@ -120,9 +120,10 @@ test('la lectura de preguntas distingue estados, textos utilizables y vínculos 
   assert.equal(leerPropuesta('primaria-padres', { fuente: { ...catalogo, faqs: fuente } }).faqs.length, 1);
 });
 
-test('el pernocte sigue sujeto a consulta, disponibilidad y condiciones editoriales', () => {
+test('la pregunta de pernocte indica la capacidad de camas y pide consultar por campamentos', () => {
   const pernocte = leerPreguntasGenerales(true).find(({ valor }) => valor.pregunta.includes('dormir'));
   assert.equal(pernocte.estado, 'provisional');
-  assert.match(pernocte.valor.respuesta, /Consultá por disponibilidad y condiciones/);
+  assert.match(pernocte.valor.respuesta, /camas para 16 personas/);
+  assert.match(pernocte.valor.respuesta, /Si querés organizar un campamento, consultanos/);
   assert.deepEqual(leerPreguntasGenerales(), []);
 });

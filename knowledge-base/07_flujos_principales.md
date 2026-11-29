@@ -8,7 +8,7 @@ Los recorridos se apoyan en las [funcionalidades](06_funcionalidades.md). No hay
 
 1. El navegador muestra la portada y su respaldo mientras prepara el video correspondiente al formato.
 2. El visitante puede navegar o continuar con la presentación textual y El Parador.
-3. Explora espacios, actividades y los bloques de las cuatro propuestas.
+3. Explora espacios, actividades y los bloques de las tres propuestas.
 4. Entra al detalle de una propuesta o utiliza el contacto disponible.
 5. Si elige «Armá tu propuesta», pasa a una consulta general por WhatsApp.
 

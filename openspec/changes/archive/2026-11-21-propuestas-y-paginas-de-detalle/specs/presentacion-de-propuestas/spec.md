@@ -6,14 +6,14 @@ Permitir que quienes organizan un encuentro en El Camello reconozcan las propues
 
 ## ADDED Requirements
 
-### Requirement: Cuatro bloques de propuesta y un bloque de contacto al final
+### Requirement: Tres bloques de propuesta y un bloque de contacto al final
 
 El conjunto SHALL tener un bloque por público acordado, con título, resumen, acceso a la ficha e imagen pertinente cuando esos datos puedan mostrarse en el entorno correspondiente. Cada acceso al detalle SHALL apuntar a un destino existente. «Armá tu propuesta» SHALL ser el último bloque de contacto del conjunto, utilizar el ámbito personalizado y carecer de página propia.
 
 #### Scenario: Encontrar la ocasión en el conjunto de propuestas
 
-- **WHEN** se recorre el conjunto con los cuatro registros disponibles para ese entorno
-- **THEN** se distinguen empresas, cumpleaños de adultos, cumpleaños infantiles y encuentros de primaria organizados por padres
+- **WHEN** se recorre el conjunto con los tres registros disponibles para ese entorno
+- **THEN** se distinguen empresas, cumpleaños de adultos y encuentros de primaria organizados por padres
 - **AND** cada bloque enlaza a su propia ficha y «Armá tu propuesta» cierra el conjunto con una consulta personalizada cuando esté habilitada
 
 #### Scenario: El destino o la foto todavía no está disponible
@@ -39,7 +39,7 @@ Cada ficha SHALL ser comprensible al abrir su URL directamente, con un título i
 
 ### Requirement: Separación de revisión local y salida estática
 
-La revisión local SHALL permitir recorrer las cuatro fichas antes de validar sus nombres y slugs, identificar los datos provisionales y los faltantes, y navegar sin usar URLs públicas de ejemplo. La salida estática SHALL generar fichas con slugs validados, válidos y únicos y títulos confirmados. El contenido público SHALL mostrar datos habilitados por estado editorial y omitirá los precios mientras su publicación no esté aprobada.
+La revisión local SHALL permitir recorrer las tres fichas antes de validar sus nombres y slugs, identificar los datos provisionales y los faltantes, y navegar sin usar URLs públicas de ejemplo. La salida estática SHALL generar fichas con slugs validados, válidos y únicos y títulos confirmados. El contenido público SHALL mostrar datos habilitados por estado editorial y omitirá los precios mientras su publicación no esté aprobada.
 
 #### Scenario: Revisar una propuesta cuya aprobación sigue pendiente
 

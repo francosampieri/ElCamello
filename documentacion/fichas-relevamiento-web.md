@@ -85,7 +85,6 @@ Esta lista reúne ideas conversadas; **todavía no representa una oferta confirm
 | Propuesta candidata | ¿La mostramos en la primera versión? | ¿Ya se puede contratar o está en preparación? | ¿Necesita una variante propia? |
 |---|---|---|---|
 | Eventos de empresas | | | |
-| Cumpleaños infantiles | | | |
 | Cumpleaños de adultos | | | |
 | Salidas de grupos de chicos organizadas por familias | | | |
 | Egresados | | | |

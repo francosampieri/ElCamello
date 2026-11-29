@@ -16,10 +16,7 @@ test('resuelve las fotos elegidas al derivado real con alternativo y fuente', ()
   }
 });
 
-test('un ID inexistente o una selección pendiente no genera una URL ficticia', () => {
+test('un ID de medio inexistente no genera una URL ficticia', () => {
   assert.equal(resolverFoto('foto-que-no-existe'), undefined);
-  const propuesta = catalogo.propuestas.find(item => item.id === 'empresas');
-  assert.equal(propuesta?.unidades.medios.estado, 'pendiente');
-  assert.equal('valor' in propuesta.unidades.medios, false);
   assert.deepEqual(validarCatalogo(), []);
 });

@@ -21,7 +21,7 @@ Este registro separa lo que falta decidir de lo ya aprobado. Un pendiente de con
 ### IN-03 — Alcance visual y públicos de fuentes antiguas
 
 **Documento A dice:** las investigaciones históricas contienen otras audiencias, opciones visuales y dudas anteriores.
-**Documento B dice:** el Discovery confirmado fija cuatro propuestas y las decisiones posteriores fijan parte de la arquitectura.
+**Documento B dice:** el Discovery confirmado fija tres propuestas y las decisiones posteriores fijan parte de la arquitectura.
 **Impacto:** incorporar propuestas o componentes no acordados.
 **Resolución:** usar los antecedentes como inspiración, respetando las decisiones consolidadas. La contracción de portada, 3D real y componentes de referencias siguen abiertos, no obligatorios.
 
@@ -32,7 +32,7 @@ Este registro separa lo que falta decidir de lo ya aprobado. Un pendiente de con
 | PA-01 | Alta | Definir escenas y producir todas las tomas nuevas H/V de portada y respaldos. | Portada final; pedir material temprano, no bloquea primeras composiciones. | Franco define pedido; dueña coordina material. |
 | PA-02 | Alta | Elegir distribución de videos tras medir exportaciones, calidad, cuotas y carga móvil. | Integración audiovisual definitiva. | Franco, con condiciones del servicio verificadas. |
 | PA-03 | Alta | Afinar transiciones, animaciones, ritmo del scroll y continuidad visual entre las secciones ya diseñadas en C-15. | Revisión final de diseño en C-17, con el contenido predefinitivo de C-16. | Franco. |
-| PA-04 | Alta | Confirmar nombres comerciales y slugs públicos de las cuatro propuestas. | Rutas, navegación y metadatos definitivos. | Franco propone; dueña confirma. |
+| PA-04 | Alta | Validar los nombres comerciales y las rutas públicas de Empresas y Primaria. Cumpleaños usa `/cumpleanos`. | Rutas, navegación y metadatos definitivos. | Franco propone; dueña confirma. |
 | PA-05 | Alta | Precisar incluidos, extras, horarios, capacidades y condiciones por propuesta. | Publicación de información comercial; puede llegar durante desarrollo. | Dueña valida, con apoyo comercial. |
 | PA-06 | Alta | Decidir si se publican precios y bajo qué condiciones. | Presentación comercial final de propuestas. | Dueña y responsables comerciales; Franco lo implementa. |
 | PA-07 | Alta | Identificar personas y eventos de las fotos de propuestas. Elegir, identificar y autorizar el retrato de la dueña y la imagen familiar para Nosotros. | Selección audiovisual y afirmaciones de contexto. | Dueña identifica y aprueba, Franco selecciona y prepara los archivos. |

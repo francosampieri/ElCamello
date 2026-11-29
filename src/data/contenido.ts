@@ -1,7 +1,7 @@
 import { propuestas } from './propuestas.ts';
 import type { Propuesta } from './propuestas.ts';
 import { inventarioEditorial, paraLectura, revisarReferencias } from './editorial.ts';
-import type { CatalogoReferenciable, Unidad } from './editorial.ts';
+import type { CatalogoReferenciable } from './editorial.ts';
 import { contacto, consultaGeneral, identidad } from './parador.ts';
 import { instalaciones, actividades } from './experiencias.ts';
 import { faqs } from './preguntas.ts';
@@ -22,14 +22,17 @@ export function buscarPropuesta(id: string, fuente: readonly Propuesta[] = catal
   return fuente.find((propuesta) => propuesta.id === id);
 }
 
-function destinoPropuesta(id: string, slug: string) {
-  return { id, slug, href: `/propuestas/${slug}/` };
+function destinoPropuesta({ id, rutaRaiz }: Propuesta, slug: string) {
+  return { id, slug, href: rutaRaiz ? `/${slug}` : `/propuestas/${slug}/` };
 }
 
 export function rutasDeDesarrollo(fuente = propuestas) {
-  return fuente.flatMap(({ id, unidades }) =>
-    paraLectura(unidades.titulo, true)?.valor.trim() ? [destinoPropuesta(id, id)] : []
-  );
+  return fuente.flatMap(propuesta => {
+    const { id, unidades, rutaRaiz } = propuesta;
+    if (!paraLectura(unidades.titulo, true)?.valor.trim()) return [];
+    const slug = rutaRaiz ? paraLectura(unidades.slug, true)?.valor ?? id : id;
+    return [destinoPropuesta(propuesta, slug)];
+  });
 }
 
 type ProblemaRuta = { tipo: 'slug-invalido' | 'slug-duplicado'; slug: string; ids: string[] };
@@ -61,7 +64,7 @@ export function resolverRutasPublicas(fuente = propuestas) {
     const [propuesta] = registros;
     const { titulo } = propuesta.unidades;
     if (titulo.estado === 'confirmado' && titulo.valor.trim()) {
-      destinos.push(destinoPropuesta(propuesta.id, slug));
+      destinos.push(destinoPropuesta(propuesta, slug));
     }
   }
   return { destinos, problemas };
@@ -73,19 +76,12 @@ type OpcionesDeLectura = {
   existeFoto?: (referencia: string) => boolean;
 };
 
-function leerFotos(mediosDePropuesta: Unidad<string[]>, fuente: typeof medios,
+function leerFoto(id: string, fuente: typeof medios,
   revision: boolean, existeFoto: (referencia: string) => boolean) {
-  const seleccion = paraLectura(mediosDePropuesta, revision);
-  return [...new Set(seleccion?.valor)].flatMap(idMedio => {
-    const foto = resolverFoto(idMedio, fuente);
-    const contexto = paraLectura(foto?.contexto, revision);
-    if (!foto || !contexto?.valor.trim() || !existeFoto(foto.referencia)) return [];
-    return [{
-      id: idMedio,
-      referencia: foto.referencia,
-      textoAlternativo: foto.textoAlternativo,
-    }];
-  });
+  const foto = resolverFoto(id, fuente);
+  const contexto = paraLectura(foto?.contexto, revision);
+  if (!foto || !contexto?.valor.trim() || !existeFoto(foto.referencia)) return;
+  return { id, referencia: foto.referencia, textoAlternativo: foto.textoAlternativo };
 }
 
 export function rutasPropuestas(borradores: boolean) {
@@ -99,8 +95,11 @@ export function leerPropuesta(
   const propuesta = buscarPropuesta(id, fuente.propuestas);
   if (!propuesta) return;
 
-  const { titulo, resumen, descripcion, incluidos, opcionales, duracion, capacidad, medios } = propuesta.unidades;
+  const { titulo, resumen, descripcion, incluidos, opcionales, duracion, capacidad, duracionYCapacidad, portada, medios } = propuesta.unidades;
   const preguntas = fuente.faqs.filter(pregunta => pregunta.referencias?.propuestas?.includes(id));
+  const idPortada = paraLectura(portada, revision)?.valor;
+  const idsFotos = paraLectura(medios, revision)?.valor;
+  const resolverFotoDeFicha = (idFoto: string) => leerFoto(idFoto, fuente.medios, revision, existeFoto);
 
   return {
     id,
@@ -111,8 +110,10 @@ export function leerPropuesta(
     opcionales: paraLectura(opcionales, revision),
     duracion: paraLectura(duracion, revision),
     capacidad: paraLectura(capacidad, revision),
+    duracionYCapacidad: paraLectura(duracionYCapacidad, revision),
     faqs: preguntas.flatMap(({ unidades }) => paraLectura(unidades.contenido, revision) ?? []),
-    fotos: leerFotos(medios, fuente.medios, revision, existeFoto),
+    portada: idPortada ? resolverFotoDeFicha(idPortada) : undefined,
+    fotos: [...new Set(idsFotos)].map(resolverFotoDeFicha).filter(foto => foto !== undefined),
   };
 }
 

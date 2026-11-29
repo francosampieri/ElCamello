@@ -21,8 +21,11 @@ test('la lectura de empresas conserva público confirmado y título provisional'
 });
 
 test('una selección pendiente se conserva aunque carezca de un valor utilizable', async () => {
-  const { buscarPropuesta } = await import('../src/data/contenido.ts');
-  const { medios } = buscarPropuesta('empresas').unidades;
+  const { catalogo, buscarPropuesta } = await import('../src/data/contenido.ts');
+  const { pendiente } = await import('../src/data/editorial.ts');
+  const [propuesta] = catalogo.propuestas;
+  const borrador = { ...propuesta, unidades: { ...propuesta.unidades, medios: pendiente('Seleccionar foto') } };
+  const { medios } = buscarPropuesta(propuesta.id, [borrador]).unidades;
   assert.equal(medios.estado, 'pendiente');
   assert.equal('valor' in medios, false);
 });
@@ -46,20 +49,21 @@ test('confirmar una unidad la retira del inventario y conserva otro pendiente', 
   ]);
 });
 
-test('el catálogo de detalle ofrece los cuatro públicos y separa incluidos de opcionales', async () => {
+test('el catálogo de detalle ofrece tres propuestas y separa incluidos de opcionales', async () => {
   const { catalogo, buscarPropuesta } = await import('../src/data/contenido.ts');
   assert.deepEqual(catalogo.propuestas.map(({ id }) => id), [
-    'empresas', 'cumpleanos-adultos', 'cumpleanos-infantiles', 'primaria-padres',
+    'empresas', 'cumpleanos-adultos', 'primaria-padres',
   ]);
   assert.ok(catalogo.consultaGeneral.unidades.titulo.valor);
   const { incluidos, opcionales } = buscarPropuesta('empresas').unidades;
   assert.ok(incluidos.valor.some((actividad) => /premios/i.test(actividad)));
   assert.ok(opcionales.valor.includes('Gastronomía'));
   assert.equal(incluidos.valor.includes('Gastronomía'), false);
-  for (const id of ['cumpleanos-adultos', 'cumpleanos-infantiles']) {
-    assert.equal('capacidad' in buscarPropuesta(id).unidades, true);
-    assert.equal(buscarPropuesta(id).unidades.capacidad.estado, 'provisional');
-  }
+  const adultos = buscarPropuesta('cumpleanos-adultos').unidades;
+  assert.equal(adultos.duracionYCapacidad?.valor, 'Consultar según propuesta');
+  assert.equal(adultos.duracion, undefined);
+  assert.equal(adultos.capacidad, undefined);
+  assert.equal(buscarPropuesta('primaria-padres').unidades.capacidad.estado, 'provisional');
 });
 
 test('cambiar un nombre de ejemplo conserva la identidad y ambos consumidores leen la edición', async () => {
@@ -81,7 +85,11 @@ test('el catálogo admite que toda la selección audiovisual siga pendiente', as
   const { catalogo, validarCatalogo, listarPendientes } = await import('../src/data/contenido.ts');
   const { pendiente } = await import('../src/data/editorial.ts');
   const sinMedios = coleccion => coleccion.map(registro => registro.unidades.medios ? {
-    ...registro, unidades: { ...registro.unidades, medios: pendiente('Selección aún sin confirmar') },
+    ...registro, unidades: {
+      ...registro.unidades,
+      medios: pendiente('Selección aún sin confirmar'),
+      ...(registro.unidades.portada && { portada: pendiente('Portada aún sin confirmar') }),
+    },
   } : registro);
   assert.deepEqual(validarCatalogo({
     ...catalogo, medios: [], propuestas: sinMedios(catalogo.propuestas),

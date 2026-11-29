@@ -105,16 +105,6 @@ Personal calificado
 **Duracion:**  
 **Minimos y maximos:** Ver con el cliente. Mejor no encasillar esta propuesta
 
-**Cumpleaños infantiles**  
-**Nombre Comercial: Cumpleaños Infantiles**  
-**Publico objetivo (quien organiza):**   
-**Descripcion:**  
-**Incluidos (mas alla de lo base):**  
-**Opcionales:** pelotero, gastronomia, traslado, cotillon, decoracion, mago/payaso, animacion y entretenimiento  
-**Duracion: Por el dia**  
-**Minimos:**  
-**Maximos:** Ver con el cliente. Mejor no encasillar esta propuesta
-
 **Estudiantes**  
 **Nombre Comercial:** Dia de campo para Estudiantes?  
 **Publico objetivo (quien organiza):** Padres de estudiantes de primaria  

@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Abrí la raíz `/` en la dirección que indique Astro. Encontrás Presentación, El Parador, Propuestas, Nosotros, Ubicación, Preguntas frecuentes, Contacto y Galería. Las cuatro fichas se abren desde Propuestas y vuelven a ese bloque. «Ver todas las fotos» abre la galería a pantalla completa en `/galeria/`.
+Abrí la raíz `/` en la dirección que indique Astro. Encontrás Presentación, El Parador, Propuestas, Nosotros, Ubicación, Preguntas frecuentes, Contacto y Galería. Las tres fichas se abren desde Propuestas y vuelven a ese bloque. «Ver todas las fotos» abre la galería a pantalla completa en `/galeria/`.
 
 La principal, las fichas y la galería tienen la base visual implementada en C-15. La portada audiovisual espera las tomas horizontales y verticales.
 

@@ -2,7 +2,7 @@
 
 ## Why
 
-La principal actual solo muestra el nombre y la ubicación. Antes de sumar las secciones y las cuatro páginas de propuestas, hace falta una estructura visual, de navegación y de contacto que todas puedan reutilizar.
+La principal actual solo muestra el nombre y la ubicación. Antes de sumar las secciones y las tres páginas de propuestas, hace falta una estructura visual, de navegación y de contacto que todas puedan reutilizar.
 
 ## What Changes
 

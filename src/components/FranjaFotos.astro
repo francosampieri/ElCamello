@@ -6,13 +6,14 @@ interface Props {
   fotos: readonly { foto: ImageMetadata; alt: string; foco: string }[];
   etiqueta: string;
   hrefTodas?: string;
+  proporcionesFijas?: boolean;
 }
 
-const { fotos, etiqueta, hrefTodas } = Astro.props;
+const { fotos, etiqueta, hrefTodas, proporcionesFijas } = Astro.props;
 const copias = fotos.length > 1 ? [false, true] : [false];
 ---
 
-<div class="franja" data-franja-galeria>
+<div class="franja" data-franja-galeria data-proporciones-fijas={proporcionesFijas || undefined}>
   <div class="encuadre" tabindex="0" role="region" aria-label={etiqueta}>
     <div class="cinta" style={`--duracion-base: ${fotos.length * 11}s`}>
       {copias.map(copia => (
@@ -46,6 +47,31 @@ const copias = fotos.length > 1 ? [false, true] : [false];
     const control = franja.querySelector<HTMLButtonElement>('[data-pausa-franja]');
     const encuadre = franja.querySelector<HTMLElement>('.encuadre');
     if (!control || !encuadre) continue;
+
+    if (franja.hasAttribute('data-proporciones-fijas')) {
+      const cinta = encuadre.querySelector<HTMLElement>('.cinta');
+      const original = cinta?.querySelector<HTMLElement>('.serie:not([data-copia])');
+      const copia = cinta?.querySelector<HTMLElement>('.serie[data-copia]');
+      if (cinta && original && copia) {
+        const copiasExtra: HTMLElement[] = [];
+        const observer = new ResizeObserver(() => {
+          const ancho = original.getBoundingClientRect().width;
+          if (!ancho) return;
+
+          // La animación avanza una serie. Las copias llenan el ancho restante.
+          cinta.style.setProperty('--desplazamiento-franja', `${-ancho}px`);
+          const faltan = Math.max(0, Math.ceil(encuadre.clientWidth / ancho) - 1);
+          while (copiasExtra.length > faltan) copiasExtra.pop()?.remove();
+          while (copiasExtra.length < faltan) {
+            const nueva = copia.cloneNode(true) as HTMLElement;
+            cinta.append(nueva);
+            copiasExtra.push(nueva);
+          }
+        });
+        observer.observe(encuadre);
+        observer.observe(original);
+      }
+    }
 
     let enVista = false;
     let pausa = false;
@@ -113,12 +139,15 @@ const copias = fotos.length > 1 ? [false, true] : [false];
     background: color-mix(in srgb, var(--tinta) 12%, var(--superficie));
   }
   .retrato.apaisada { inline-size: calc(var(--alto-franja) * 1.39); }
+  [data-proporciones-fijas] .serie { min-inline-size: 0; }
+  [data-proporciones-fijas] .retrato { flex: none; }
+  [data-proporciones-fijas] .retrato:not(.apaisada) { inline-size: var(--alto-franja); }
   .retrato img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: inherit; }
   [data-movimiento] .encuadre { overflow: clip; }
   [data-movimiento] .serie[data-copia] { display: flex; }
   [data-movimiento] .cinta { animation: pasar calc(var(--duracion-base) / 1.2) linear infinite paused; }
   [data-en-marcha] .cinta { animation-play-state: running; }
-  @keyframes pasar { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @keyframes pasar { from { transform: translateX(var(--desplazamiento-franja, -50%)); } to { transform: translateX(0); } }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .retrato { position: relative; perspective: 60rem; background: transparent; }

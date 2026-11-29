@@ -6,13 +6,13 @@ Proporcionar una fuente única de contenido para las futuras secciones y página
 
 ## ADDED Requirements
 
-### Requirement: Catálogo coherente de las cuatro propuestas y contenido común
+### Requirement: Catálogo coherente de las tres propuestas y contenido común
 
-El catálogo SHALL representar identidad, contacto, cuatro propuestas, instalaciones, actividades, preguntas frecuentes y referencias a medios. Las propuestas SHALL tener identificadores internos únicos y estables para empresas, cumpleaños adultos, cumpleaños infantiles y encuentros de primaria organizados por padres. Los nombres y slugs provisionales SHALL permanecer independientes de esos identificadores y no confirmar rutas definitivas. «Armá tu propuesta» SHALL mantenerse como contenido de consulta general separado, sin constituir una quinta propuesta con página propia. Incluidos y opcionales SHALL conservar su clasificación por propuesta.
+El catálogo SHALL representar identidad, contacto, tres propuestas, instalaciones, actividades, preguntas frecuentes y referencias a medios. Las propuestas SHALL tener identificadores internos únicos y estables para empresas, cumpleaños adultos y encuentros de primaria organizados por padres. Los nombres y slugs provisionales SHALL permanecer independientes de esos identificadores y no confirmar rutas definitivas. «Armá tu propuesta» SHALL mantenerse como contenido de consulta general separado, sin una página propia. Incluidos y opcionales SHALL conservar su clasificación por propuesta.
 
 #### Scenario: Consultar el catálogo de propuestas
 - **WHEN** un consumidor solicita las propuestas iniciales
-- **THEN** obtiene los cuatro registros de los públicos acordados, con identificadores únicos y sin una quinta propuesta de detalle
+- **THEN** obtiene los tres registros de los públicos acordados, con identificadores únicos y con la consulta general separada
 - **AND** puede distinguir los incluidos de los opcionales sin heredar automáticamente condiciones generales a todos los cumpleaños
 
 #### Scenario: Cambiar el nombre representativo de una propuesta

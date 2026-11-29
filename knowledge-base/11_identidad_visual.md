@@ -32,13 +32,13 @@ La presentación usa solo texto sobre crema. En escritorio, el titular naranja t
 
 ## El Parador
 
-El recorrido de Actividades mantiene el marco fijo y combina el fundido de foto completa con el encendido gradual del título. En escritorio el texto queda al lado de la foto. En celular queda debajo. Instalaciones usa una tira horizontal que se mueve con el scroll vertical, empezando por el título. Al terminar la tira se vuelve al flujo de la principal. Los elementos, nombres y fotos de la muestra se definirán en una etapa posterior.
+El recorrido de Actividades mantiene el marco 16:9 fijo y combina el fundido de foto completa con el encendido gradual del título. En escritorio los títulos quedan al lado de la foto. En celular quedan debajo. La lista se desplaza con el recorrido para mostrar la actividad activa dentro de las diez escenas de revisión. Con movimiento reducido o sin JavaScript aparecen las figuras y sus títulos en una grilla. Instalaciones usa una tira horizontal que se mueve con el scroll vertical, empezando por el título. En escritorio, las fotos conservan sus proporciones originales. En celular, se ajusta el recorte con un punto focal para cada foto. Al terminar la tira se vuelve al flujo de la principal.
 
 ## Propuestas
 
 El acordeón aprobado muestra tres paneles fotográficos. En escritorio se ensanchan con mouse o teclado. En celular se apilan y se abren con un toque. El panel activo muestra título, descripción breve y «Ver más» a la derecha. «Armá tu propuesta» queda al final del bloque. La selección definitiva, los nombres y las fotos se definirán aparte.
 
-Las cuatro fichas comparten una apertura panorámica con título crema y consulta por WhatsApp. El degradado parte de la izquierda en escritorio y de abajo en celular. «Qué incluye» reúne los servicios incluidos, la duración y la capacidad. Después de «Qué incluye» y «Qué podés sumar» aparece la franja de fotos, con el mismo desplazamiento y elevación al pasar el mouse que la Galería de inicio. Las preguntas de la propuesta van inmediatamente debajo. Las fotos y preguntas provisionales se ven en desarrollo.
+Las tres fichas comparten una apertura panorámica con título crema y consulta por WhatsApp. El degradado parte de la izquierda en escritorio y de abajo en celular. «Qué incluye» reúne los servicios incluidos, la duración y la capacidad. Después de «Qué incluye» y «Qué podés sumar» aparece la franja de fotos, con el mismo desplazamiento y elevación al pasar el mouse que la Galería de inicio. Las preguntas de la propuesta van inmediatamente debajo. Las fotos y preguntas provisionales se ven en desarrollo.
 
 ## Nosotros
 
@@ -63,6 +63,8 @@ La sección aprobada se ubica después de Contacto y antes del pie. Sobre fondo 
 ## Galería a pantalla completa
 
 La variante Cinemática ocupa la pantalla de borde a borde. El muro inclinado avanza automáticamente y las fotos se elevan con mouse o toque. El título crema se superpone abajo a la izquierda y «Volver al parador» aparece arriba, también sobre las fotos. Es el único control visible. Con movimiento reducido o sin JavaScript, las fotos se muestran como una cuadrícula estática.
+
+El muro usa marcos horizontales del mismo tamaño. Las columnas se desplazan en vertical y recorren un catálogo común. Hay cinco columnas en escritorio, cuatro en anchos intermedios y tres en celular.
 
 ## Cabecera y navegación
 

@@ -3,7 +3,7 @@ import type { Unidad, Vínculos } from './editorial.ts';
 
 const categorias = [
   { id: 'reservas', nombre: 'Reservas' },
-  { id: 'el-parador', nombre: 'El parador' },
+  { id: 'el-parador', nombre: 'El Parador' },
   { id: 'nosotros', nombre: 'Nosotros' },
 ] as const;
 
@@ -27,20 +27,76 @@ function pregunta(id: string, texto: string, respuesta: string, opciones: Pick<P
 }
 
 export const faqs = [
-  pregunta('como-reservar', '¿Cómo consulto por una fecha?', 'Escribinos por WhatsApp con la fecha que tenés en mente, el tipo de encuentro y cuántas personas serían.'),
-  pregunta('exclusividad', '¿El parador queda para nuestro grupo?', 'Sí. Durante la reserva, el predio queda en exclusiva para tu grupo.'),
-  pregunta('a-medida', '¿Podemos armar una propuesta a medida?', 'Sí. Contanos qué quieren festejar o compartir y vemos cómo adaptar la jornada a lo que tienen en mente.'),
-  pregunta('tamano-grupo', '¿Cuántas personas pueden asistir?', 'Las condiciones se coordinan según la cantidad de personas y el tipo de encuentro.'),
-  pregunta('actividades', '¿Qué actividades podemos hacer?', 'Hay palestra, vóley, ping-pong y metegol, entre otras opciones. Las actividades de la jornada se coordinan al armar la propuesta.', { categoria: 'el-parador' }),
-  pregunta('pernocte', '¿Podemos quedarnos a dormir?', 'El parador tiene habitaciones. Consultá por disponibilidad y condiciones para tu grupo.', { categoria: 'el-parador' }),
-  pregunta('verano', '¿Cuándo se puede usar la pileta?', 'La pileta funciona en temporada de verano. Si quieren incluirla en la jornada, consultanos por la fecha que tienen en mente.', { categoria: 'el-parador' }),
-  pregunta('origen-del-nombre', '¿De dónde viene el nombre El Camello?', 'El nombre del parador viene del cerro El Camello, cerca de nuestro predio en Cacheuta.', { categoria: 'nosotros' }),
-  pregunta('anfitriones', '¿Quién recibe a los grupos?', 'Somos una familia que lleva adelante el parador. Coordinamos con vos los detalles del encuentro y te recibimos cuando llega tu grupo.', { categoria: 'nosotros' }),
-  pregunta('tipos-de-encuentro', '¿Qué tipo de encuentros reciben?', 'Recibimos grupos para cumpleaños, jornadas escolares y encuentros de empresa. También podemos conversar otras ideas para compartir un día en la montaña.', { categoria: 'nosotros' }),
-  pregunta('dinamica-empresas', '¿Podemos conversar la dinámica del encuentro?', 'Contanos cómo es tu equipo y qué tipo de jornada está buscando.', { referencias: { propuestas: ['empresas'] } }),
-  pregunta('horario-cumpleanos-adultos', '¿Puedo festejar de día o al atardecer?', 'Contanos qué horario tenés en mente y consultamos la disponibilidad para tu festejo.', { referencias: { propuestas: ['cumpleanos-adultos'] } }),
-  pregunta('entretenimiento-cumpleanos-infantiles', '¿Qué opciones de entretenimiento podemos sumar?', 'Podés consultar por pelotero, mago o payaso y animación. Contanos las edades para conversar qué opciones se adaptan al grupo.', { referencias: { propuestas: ['cumpleanos-infantiles'] } }),
-  pregunta('organizacion-primaria', '¿Las familias pueden organizar el encuentro?', 'Sí. Las familias pueden coordinar la fecha y la cantidad de chicos para armar el encuentro de compañeros.', { referencias: { propuestas: ['primaria-padres'] } }),
+  pregunta(
+    'como-reservar',
+    '¿Cómo hago una reserva?',
+    'Escribinos por WhatsApp y contanos qué encuentro querés organizar, cuántas personas serían y qué fechas tenés en mente. Con esos datos te asesoramos y coordinamos la reserva.',
+  ),
+  pregunta(
+    'tamano-grupo',
+    '¿Hay un mínimo o un máximo de personas para reservar?',
+    'Sí. El mínimo es de 10 personas por grupo. La capacidad máxima depende del tipo de encuentro. Contanos tu idea y te asesoramos.',
+  ),
+  pregunta(
+    'a-medida',
+    '¿Puedo organizar un evento distinto a los que aparecen en la web?',
+    'Sí. En El Camello armamos encuentros a medida. ¡Contanos qué tenés en mente y nosotros lo hacemos posible!',
+  ),
+  pregunta(
+    'exclusividad',
+    '¿Tenemos que compartir las instalaciones?',
+    'Durante la reserva, todo el parador queda en exclusiva para tu grupo.',
+    { categoria: 'el-parador' },
+  ),
+  pregunta(
+    'pernocte',
+    '¿Podemos quedarnos a dormir en el parador?',
+    'Sí. El parador cuenta con camas para 16 personas. Si querés organizar un campamento, consultanos y vemos la posibilidad.',
+    { categoria: 'el-parador' },
+  ),
+  pregunta(
+    'equipamiento-cocina',
+    '¿Con qué equipamiento cuenta la cocina?',
+    'La cocina está equipada con heladera, horno, horno pizzero, utensilios de cocina y vajilla. Además, el predio cuenta con dos parrillas.',
+    { categoria: 'el-parador' },
+  ),
+  pregunta(
+    'caminata',
+    '¿Cómo es la caminata?',
+    'Es una caminata optativa hasta una cueva detrás del parador. El recorrido es llano, está pensado para todo público y dura aproximadamente una hora y media.',
+    { categoria: 'el-parador' },
+  ),
+  pregunta(
+    'origen-del-nombre',
+    '¿De dónde viene el nombre El Camello?',
+    'El nombre surge del Cerro El Camello, ubicado detrás del predio, un cerro característico de la zona y uno de los recorridos que se pueden realizar mediante trekking.',
+    { categoria: 'nosotros' },
+  ),
+  pregunta(
+    'formacion-del-equipo',
+    '¿Qué formación tiene el equipo del parador?',
+    'En cada reserva contamos con personal capacitado para coordinar las actividades de forma segura. Entre nuestros coordinadores hay guardavidas y profesores de Educación Física.',
+    { categoria: 'nosotros' },
+  ),
+  pregunta(
+    'dinamica-empresas',
+    '¿Podemos organizar nuestras propias actividades?',
+    'Sí. Pueden armar su propia jornada, combinar sus actividades con los torneos que organizamos o simplemente disfrutar del predio en exclusiva. Ustedes eligen cómo quieren pasar el día.',
+    { referencias: { propuestas: ['empresas'] } },
+  ),
+  pregunta(
+    'visita-previa-empresas',
+    '¿Podemos conocer el parador antes de reservar?',
+    'Sí. Podemos coordinar una visita para que recorran el predio y para planear en conjunto la jornada y las actividades que mejor se adapten a su equipo.',
+    { referencias: { propuestas: ['empresas'] } },
+  ),
+  pregunta(
+    'comida-propia-cumpleanos',
+    '¿Podemos llevar nuestra propia comida?',
+    'Sí. Pueden traer su comida y usar la cocina equipada y las parrillas del parador. Si prefieren que nos encarguemos nosotros, ofrecemos gastronomía a medida para tu cumpleaños.',
+    { referencias: { propuestas: ['cumpleanos-adultos'] } },
+  ),
+  pregunta('faq-faltante-primaria', 'Faltante', 'Faltante', { referencias: { propuestas: ['primaria-padres'] } }),
 ];
 
 export function esPreguntaGeneral(pregunta: Pregunta) {

@@ -157,7 +157,7 @@ Ejemplos a convertir en criterios concretos cuando exista implementación:
 - Mostrar contenido y contacto utilizables con movimiento reducido.
 - Comprobar pausa del hero fuera de vista y respaldo visible cuando el video no se reproduce.
 - Contrastar viewport móvil y desktop, sin desbordamiento que impida leer o contactar.
-- Comprobar títulos, enlaces y recursos de la salida construida sobre las cinco páginas previstas.
+- Comprobar títulos, enlaces y recursos de la salida construida sobre las cuatro páginas previstas.
 
 Las assertions deben comprobar comportamiento y contenido relevante; una captura o una tautología no sustituye ese contrato.
 La revisión estética y la sensación de fluidez se documentan como revisión visual, con sus condiciones y límites.

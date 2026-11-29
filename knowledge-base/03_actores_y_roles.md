@@ -6,7 +6,6 @@
 |---|---|---|
 | Organizador empresarial | RR. HH. u otra persona que organiza el encuentro de una empresa. | Explora la propuesta empresarial y consulta por WhatsApp. |
 | Organizador de cumpleaños adulto | Adulto que busca un festejo personalizado. | Compara posibilidades e inicia una consulta contextual. |
-| Responsable de cumpleaños infantil | Padre, madre o responsable del festejo. | Consulta experiencia, instalaciones y opciones infantiles. |
 | Padre organizador de primaria | Familia que organiza un encuentro de compañeros de primaria. | Comprende una propuesta recreativa organizada por padres. |
 | Visitante general | Persona que descubre el lugar o tiene otra idea grupal. | Recorre El Parador o utiliza «Armá tu propuesta». |
 | Franco | Desarrollador y responsable de generación y cambios de contenido. | Trabaja en archivos del repositorio y prepara publicaciones. |
@@ -30,14 +29,13 @@ Las cuentas y accesos de GitHub, dominio y alojamiento se definirán para operac
 
 ## Rutas públicas
 
-La estructura aprobada contiene cinco páginas de contenido: principal y cuatro propuestas. Los nombres comerciales y slugs finales requieren confirmación.
+La estructura aprobada contiene cuatro páginas de contenido: principal y tres propuestas. La ruta de Cumpleaños es `/cumpleanos`. Los nombres comerciales requieren confirmación editorial.
 
 | Destino | Ruta técnica propuesta, no definitiva |
 |---|---|
 | Principal | `/` |
 | Empresas | `/propuestas/empresas/` |
-| Cumpleaños de adultos | `/propuestas/cumpleanos-adultos/` |
-| Cumpleaños infantiles | `/propuestas/cumpleanos-infantiles/` |
+| Cumpleaños de adultos | `/cumpleanos` |
 | Encuentros de primaria | `/propuestas/encuentros-primaria/` |
 
 «Armá tu propuesta» abre WhatsApp y no agrega otra página. El Parador, Nosotros, ubicación y FAQs se encuentran como secciones de la principal; sus anclas se definirán junto a la navegación. Una respuesta técnica para rutas inexistentes se diseñará durante implementación sin agregar una propuesta comercial.

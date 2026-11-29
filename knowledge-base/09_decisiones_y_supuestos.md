@@ -12,9 +12,9 @@ Las decisiones siguientes fueron confirmadas por Franco durante la fundación y 
 **Justificación:** todos aportan valor, pero Franco confirmó el mayor peso de comprensión e impacto.
 **Trade-offs aceptados:** se dedicará trabajo a diseño y medios; los efectos concretos requieren pruebas y no prometen resultados comerciales.
 
-### DD-02 — Cuatro propuestas y consulta personalizada
+### DD-02 — Tres propuestas y consulta personalizada
 
-**Decisión:** empresas, cumpleaños adultos, infantiles y primaria organizada por padres, con páginas propias y previews en la principal. «Armá tu propuesta» es el último bloque y abre WhatsApp sin quinta página.
+**Decisión:** empresas, cumpleaños adultos y primaria organizada por padres, con páginas propias y previews en la principal. «Armá tu propuesta» es el último bloque y abre WhatsApp sin página propia.
 **Contexto:** es necesario presentar experiencias reconocibles conservando personalización.
 **Alternativas consideradas:** concentrar el detalle en la principal o separar propuestas.
 **Justificación:** las páginas permiten información y fotografías específicas y se pueden compartir directamente.

@@ -41,7 +41,7 @@ export type Vínculos = {
 export type CatalogoReferenciable = Record<ColeccionReferenciable, readonly RegistroReferenciable[]>;
 
 type RegistroReferenciable = RegistroEditorial & Vínculos & {
-  unidades: RegistroEditorial['unidades'] & { medios?: Unidad<readonly string[]> };
+  unidades: RegistroEditorial['unidades'] & { medios?: Unidad<readonly string[]>; portada?: Unidad<string> };
 };
 
 type ProblemaCatalogo =
@@ -74,6 +74,9 @@ export function revisarReferencias(catalogo: CatalogoReferenciable): ProblemaCat
       const ubicacion = `${coleccion}.${id}`;
       if (unidades.medios && 'valor' in unidades.medios) {
         revisar(`${ubicacion}.medios`, 'medios', unidades.medios.valor);
+      }
+      if (unidades.portada && 'valor' in unidades.portada) {
+        revisar(`${ubicacion}.portada`, 'medios', [unidades.portada.valor]);
       }
       for (const destino of coleccionesReferenciables) {
         if (destino === 'medios') continue;

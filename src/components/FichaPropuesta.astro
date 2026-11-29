@@ -12,39 +12,46 @@ interface Props {
 
 const { id } = Astro.props;
 const revision = import.meta.env.DEV;
+const muestras = import.meta.env.DEV ? await import('../data/fichas-propuestas-muestra.ts') : undefined;
+const buscarFoto = (referencia: string) => archivoFoto(referencia) ?? muestras?.fotosEnRevision.get(referencia);
 const ficha = leerPropuesta(id, {
   revision,
-  existeFoto: referencia => Boolean(archivoFoto(referencia)),
+  existeFoto: referencia => Boolean(buscarFoto(referencia)),
 });
 if (!ficha?.titulo) throw new Error('No se encontró una propuesta con título para ' + id);
 
 const titulo = ficha.titulo.valor;
-const descripcion = ficha.descripcion ?? ficha.resumen;
+const parrafos = (ficha.descripcion ?? ficha.resumen)?.valor.split(/\r?\n(?:[ \t]*\r?\n)+/)
+  .map(parrafo => parrafo.trim()).filter(Boolean) ?? [];
 const ambito = { tipo: 'propuesta', id } as const;
-const fotosDelCatalogo = ficha.fotos.flatMap(({ referencia, textoAlternativo }) => {
-  const foto = archivoFoto(referencia);
-  return foto ? [{ foto, alt: textoAlternativo, foco: 'center', focoMovil: 'center' }] : [];
-});
-const fotos = fotosDelCatalogo.length > 0 || !revision
-  ? fotosDelCatalogo
-  : (await import('../data/fichas-propuestas-muestra.ts')).fotosDeFicha[id] ?? [];
-const portada = fotos[0];
+function cargarFoto({ referencia, textoAlternativo }: { referencia: string; textoAlternativo: string }) {
+  const foto = buscarFoto(referencia);
+  if (foto) return { foto, alt: textoAlternativo, foco: 'center', focoMovil: 'center' };
+}
+const fotosDelCatalogo = ficha.fotos.map(cargarFoto).filter(foto => foto !== undefined);
+const fotos = fotosDelCatalogo.length > 0 ? fotosDelCatalogo : muestras?.fotosDeFicha[id] ?? [];
+const portadaDelCatalogo = ficha.portada && cargarFoto(ficha.portada);
+const portada = portadaDelCatalogo ?? muestras?.portadasDeFicha[id] ?? fotos[0];
+const tamanosPortada = portadaDelCatalogo ? '(max-width: 45rem) 960px, 100vw' : '100vw';
 const anchosPortada = portada && [480, 768, 1024, 1280, 1600]
   .filter(ancho => ancho < portada.foto.width).concat(portada.foto.width);
 const incluidos = ficha.incluidos?.valor ?? [];
 const opcionales = ficha.opcionales?.valor ?? [];
-const datos = [
-  { etiqueta: 'Duración y horario', unidad: ficha.duracion },
-  { etiqueta: 'Capacidad', unidad: ficha.capacidad },
-].flatMap(({ etiqueta, unidad }) => unidad ? [{ etiqueta, valor: unidad.valor }] : []);
+const datosPracticos = ficha.duracionYCapacidad
+  ? [{ etiqueta: 'Duración y Capacidad', unidad: ficha.duracionYCapacidad }]
+  : [
+      { etiqueta: id === 'empresas' ? 'Duración' : 'Duración y horario', unidad: ficha.duracion },
+      { etiqueta: 'Capacidad', unidad: ficha.capacidad },
+    ];
+const datos = datosPracticos.flatMap(({ etiqueta, unidad }) => unidad ? [{ etiqueta, valor: unidad.valor }] : []);
 ---
 
-<BaseLayout title={titulo + ' · El Camello'} anchoCompleto>
+<BaseLayout title={titulo + ' · El Camello'} anchoCompleto fichaPropuesta>
   <article class="ficha">
     <div class:list={['portada', { 'con-foto': portada }]} data-portada-propuesta>
       {portada && (
         <Image class="portada-foto" src={portada.foto} alt={portada.alt}
-          width={Math.min(portada.foto.width, 1280)} widths={anchosPortada} sizes="100vw"
+          width={Math.min(portada.foto.width, 1280)} widths={anchosPortada} sizes={tamanosPortada}
           format="webp" quality={83} loading="eager" fetchpriority="high"
           style={`--foco-portada: ${portada.foco}; --foco-portada-movil: ${portada.focoMovil ?? portada.foco};`} />
       )}
@@ -52,7 +59,7 @@ const datos = [
         <div class="portada-texto">
           <a class="regreso" href="/#propuestas">Volver a las propuestas <span aria-hidden="true">←</span></a>
           <h1>{titulo}</h1>
-          {descripcion && <p>{descripcion.valor}</p>}
+          {parrafos.map(parrafo => <p>{parrafo}</p>)}
           <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra />
         </div>
       </div>
@@ -84,7 +91,7 @@ const datos = [
       {fotos.length > 0 && (
         <section class="fotos" aria-labelledby="fotos-propuesta">
           <h2 id="fotos-propuesta">Fotos</h2>
-          <FranjaFotos fotos={fotos} etiqueta={`Fotos de ${titulo}`} />
+          <FranjaFotos fotos={fotos} etiqueta={`Fotos de ${titulo}`} proporcionesFijas={fotosDelCatalogo.length > 0} />
         </section>
       )}
 

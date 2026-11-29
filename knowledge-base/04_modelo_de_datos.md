@@ -11,7 +11,7 @@ C-02 mantiene el estado por unidad editorial que se confirma de forma independie
 `leerPropuesta(id)` proyecta la misma fuente en bloques y fichas. En público lee unidades confirmadas y limita las preguntas frecuentes a las vinculadas por ID. Para mostrar una foto exige una asociación y contexto habilitados en el entorno, texto alternativo confirmado y un derivado local importado. En desarrollo la principal y las fichas admiten contenido provisional. El catálogo conserva el público objetivo separado del título comercial y los precios pendientes de PA-06. Ver [dónde editar](../README.md#dónde-editar).
 
 - **Identidad del parador:** presentación, fortalezas, historia y selección de retratos identificados por referencias a medios. El contacto público se registra en sus propias unidades.
-- **Propuestas:** cuatro experiencias con información propia y referencias a servicios y medios.
+- **Propuestas:** tres experiencias con información propia y referencias a servicios y medios.
 - **Instalaciones y actividades:** espacios, equipamiento, recreación y su disponibilidad informativa.
 - **Medios:** fotografías y videos con contexto, encuadre y estado de aprobación.
 - **Preguntas frecuentes:** respuestas generales o específicas de una propuesta.
@@ -34,7 +34,7 @@ Son referencias entre objetos o módulos del proyecto. No requieren SQL, migraci
 | Entidad | Atributos principales y tipos orientativos | Relaciones y condiciones |
 |---|---|---|
 | Parador | `nombre: string`, `tituloPresentacion: string`, `presentacion: string`, `fortalezas: string[]`, `historia: string`, `contacto: Contacto`, `ubicacion: Ubicacion` | Contenido común reutilizado en páginas y metadatos. Los saltos de línea de `presentacion` separan las frases del relato. |
-| Propuesta | `id: string`, `slug: string`, `titulo: string`, `resumen: string`, `descripcion: string`, `incluidos: string[]`, `opcionales: string[]`, `condiciones: Condicion[]`, `medios: string[]`, `faqs: FAQ[]`, `mensajeWhatsApp: string` | Cuatro registros; `id` estable y único. Slugs y nombres públicos pendientes. |
+| Propuesta | `id: string`, `slug: string`, `titulo: string`, `resumen: string`, `descripcion: string`, `incluidos: string[]`, `opcionales: string[]`, `condiciones: Condicion[]`, `medios: string[]`, `faqs: FAQ[]`, `mensajeWhatsApp: string` | Tres registros; `id` estable y único. Slugs y nombres públicos pendientes. |
 | Instalación | `id: string`, `titulo: string`, `descripcion: string`, `medios: string[]`, `estado: string` | Puede referenciar varias fotos; una capacidad debe describir qué uso mide. |
 | Actividad | `id: string`, `titulo: string`, `descripcion: string`, `temporada?: string`, `condiciones: Condicion[]`, `medios: string[]` | La estacionalidad y las condiciones se validan; no se deducen de imágenes. |
 | Medio | `id: string`, `tipo: 'imagen' o 'video'`, `referencia: string`, `textoAlternativo?: string`, `contexto?: string`, `aprobado: boolean` | Para imágenes locales, la referencia podrá ser una importación compatible con Astro. El tipo exacto se decidirá al implementar. |
@@ -56,7 +56,7 @@ Los videos podrán necesitar referencias separadas para horizontal, vertical e i
 
 ## Datos iniciales y base operativa
 
-Los cuatro registros de propuestas son empresas, cumpleaños adultos, cumpleaños infantiles y encuentros de primaria por padres. El relevamiento contiene una base a revisar con la dueña:
+Los tres registros de propuestas son empresas, cumpleaños adultos y encuentros de primaria por padres. El relevamiento contiene una base a revisar con la dueña:
 
 | Ámbito | Información de partida | Precisión necesaria antes de publicar |
 |---|---|---|
@@ -65,7 +65,6 @@ Los cuatro registros de propuestas son empresas, cumpleaños adultos, cumpleaño
 | Comidas | Dos parrillas para hasta 30; mesas/sillas para unas 30–40 personas. | Expresar capacidades por uso y confirmar cifras finales. |
 | Empresas | Recreación deportiva organizada y premios; extras gastronomía, traslado y DJ; referencia 10–20 h. | Precisar alcance y nombre comercial sin prometer facilitación especializada. |
 | Cumpleaños adultos | Día recreativo, sunset o fiesta a medida; extras de gastronomía, ambientación y entretenimiento. | Confirmar incluidos, duración y condiciones de cada modalidad. |
-| Cumpleaños infantiles | Jornada con opcionales de animación, gastronomía, traslado y ambientación. | Confirmar base incluida y condiciones. |
 | Primaria por padres | Recreación con coordinadores; extras gastronomía y traslado; referencia 10–19 h. | Confirmar condiciones, capacidades y redacción definitiva. |
 
 No se copian todos los archivos audiovisuales al repositorio como datos iniciales. La selección disponible y sus límites están en [selección y faltantes](../documentacion/revision-medios/seleccion-y-faltantes.md). Las condiciones de publicación se codifican en [05](05_reglas_de_negocio.md).

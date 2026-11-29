@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-parador.ts';
+import { actividadesDelRecorrido } from '../data/actividades-recorrido.ts';
+import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
 ---
 
 <div class="recorrido-parador" data-recorrido-parador>
-  <section class="actividades" data-recorrido-actividades aria-labelledby="titulo-actividades">
+  <section class="actividades" data-recorrido-actividades aria-labelledby="titulo-actividades"
+    style={`--tramos-actividades: ${actividadesDelRecorrido.length - 1}`}>
     <div class="escena" data-escena-actividades>
       <header class="encabezado">
         <div>
@@ -15,18 +17,28 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
       </header>
       <div class="composicion">
         <div class="marco">
-          {actividadesDeMuestra.map(({ foto, alt, foco }, indice) => (
-            <Image class="foto-actividad" src={foto} alt={alt} data-foto-actividad data-activa={indice === 0 || undefined}
-              style={`--foco-foto: ${foco}`} widths={[360, 720]} sizes="(min-width: 40rem) 46vw, 90vw" />
+          {actividadesDelRecorrido.map(({ id, titulo, imagen }, indice) => (
+            <figure class="foto-actividad" data-foto-actividad={id} data-activa={indice === 0 || undefined}>
+              {imagen ? (
+                <Image class="imagen-actividad" src={imagen.foto} alt={imagen.alt} width={720}
+                  widths={[360, 720, 1080]} sizes="(min-width: 72rem) 600px, (min-width: 40rem) 54vw, 86vw"
+                  format="webp" loading="lazy" decoding="async" />
+              ) : (
+                <div class="imagen-actividad foto-pendiente" data-foto-pendiente>Foto pendiente</div>
+              )}
+              <figcaption>{titulo}</figcaption>
+            </figure>
           ))}
         </div>
-        <ul class="lista">
-          {actividadesDeMuestra.map(({ titulo }) => (
-            <li class="actividad" data-titulo-actividad>
-              <h4>{titulo}<span aria-hidden="true">{titulo}</span></h4>
-            </li>
-          ))}
-        </ul>
+        <div class="ventana-titulos" data-ventana-titulos aria-hidden="true">
+          <ul class="lista" data-lista-actividades>
+            {actividadesDelRecorrido.map(({ titulo }) => (
+              <li class="actividad" data-titulo-actividad>
+                <p>{titulo}<span>{titulo}</span></p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -38,10 +50,10 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
           <h3 id="titulo-instalaciones">Nuestras <span>instalaciones</span></h3>
           <p class="indicacion">Bajá para recorrer <span aria-hidden="true">→</span></p>
         </header>
-        {instalacionesDeMuestra.map(({ foto, alt, foco, titulo }) => (
-          <figure class="estampa">
-            <Image src={foto} alt={alt} style={`--foco-foto: ${foco}`} widths={[360, 720]}
-              sizes="(min-width: 40rem) 52vw, 86vw" />
+        {instalacionesDelRecorrido.map(({ id, foto, alt, foco, titulo }) => (
+          <figure class="estampa" data-foto-instalacion={id} style={`--proporcion-foto: ${foto.width / foto.height}`}>
+            <Image src={foto} alt={alt} style={`--foco-foto: ${foco}`} width={720} widths={[360, 720, 1080]}
+              sizes="(min-width: 72rem) 605px, (min-width: 40rem) 52vw, 86vw" format="webp" loading="lazy" decoding="async" />
             <figcaption>{titulo}</figcaption>
           </figure>
         ))}
@@ -54,7 +66,6 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
   .recorrido-parador {
     --alto: min(100svh - var(--alto-cabecera), 43rem);
     --tope: calc((100svh - var(--alto)) / 2 + var(--alto-cabecera) / 2);
-    --distancia-actividades: clamp(30rem, 74svh, 38rem);
     --tinta-apagada: #8f806a;
     --regla: #baa88a;
     container-type: inline-size;
@@ -68,7 +79,7 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
     background: var(--superficie);
   }
 
-  .actividades[data-animado] { height: calc(var(--alto) + var(--distancia-actividades)); }
+  .actividades[data-animado] { height: calc(var(--alto) + clamp(7rem, 20svh, 11rem) * var(--tramos-actividades)); }
   [data-animado] > .escena, [data-animado] > .ventana { position: sticky; top: var(--tope); height: var(--alto); }
   .encabezado { display: flex; align-items: end; justify-content: space-between; gap: .875rem; }
   .encabezado h2 {
@@ -85,16 +96,38 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
   .indicacion { display: none; margin: 0; font: 700 .8125rem/1.25 var(--fuente-lectura); }
   [data-animado] .indicacion { display: block; }
   .encabezado .indicacion { color: var(--accion); }
-  .composicion { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(1.25rem, 5cqi, 3.35rem); }
+  [data-animado] .composicion {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+    align-items: center;
+    gap: clamp(1.25rem, 5cqi, 3.35rem);
+  }
   .marco {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     align-self: start;
-    gap: .5rem;
+    gap: 1rem;
   }
-  .foto-actividad, .estampa img { width: 100%; height: auto; object-fit: cover; object-position: var(--foco-foto); border-radius: 3px; }
-  .foto-actividad { aspect-ratio: 1; }
-  [data-animado] .marco { display: block; position: relative; align-self: stretch; isolation: isolate; }
+  .imagen-actividad, .estampa img { width: 100%; height: auto; object-fit: cover; border-radius: 3px; }
+  .estampa img { object-position: var(--foco-foto); }
+  .imagen-actividad { aspect-ratio: 16 / 9; }
+  .foto-actividad figcaption { margin-block-start: .5rem; font-weight: 700; }
+  .foto-pendiente {
+    display: grid;
+    place-items: center;
+    padding: .65rem;
+    background: #ecdbb9;
+    color: var(--tinta);
+    font-weight: 700;
+    font-size: .9rem;
+  }
+  [data-animado] .marco {
+    display: block;
+    position: relative;
+    align-self: center;
+    aspect-ratio: 16 / 9;
+    isolation: isolate;
+  }
   [data-animado] .foto-actividad {
     position: absolute;
     inset: 0;
@@ -110,21 +143,42 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
     );
   }
   [data-animado] .foto-actividad[data-activa] { opacity: 1; }
+  [data-animado] .imagen-actividad { block-size: 100%; }
+  [data-animado] .foto-actividad figcaption {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 
-  .lista { align-self: center; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--regla); }
-  .actividad { --foco-titulo: 0; padding-block: clamp(.65rem, min(2.3cqi, 3svh), 1.45rem); border-top: 1px solid var(--regla); }
+  .ventana-titulos { display: none; }
+  [data-animado] .ventana-titulos {
+    --alto-renglon: clamp(3.5rem, 10svh, 5.5rem);
+    --titulos-visibles: 4;
+    display: block;
+    max-block-size: calc(var(--alto-renglon) * var(--titulos-visibles) + 1px);
+    overflow: clip;
+    border-block-end: 1px solid var(--regla);
+  }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .actividad {
+    --foco-titulo: 0;
+    display: flex;
+    align-items: center;
+    block-size: var(--alto-renglon);
+    border-block-start: 1px solid var(--regla);
+  }
   .actividad:first-child { --foco-titulo: 1; }
-  .actividad h4 {
+  .actividad p {
     position: relative;
     width: fit-content;
     margin: 0;
     color: var(--tinta-apagada);
-    font-size: clamp(2rem, min(5.5cqi, 7.3svh), 3.375rem);
-    line-height: 1;
+    font: 800 min(clamp(1.8rem, min(4.6cqi, 6.6svh), 3.15rem), calc(var(--alto-renglon) * .46))/1 var(--fuente-titular);
     letter-spacing: -.052em;
   }
-  .actividad span { display: none; position: absolute; inset: 0; color: var(--energia); opacity: var(--foco-titulo); pointer-events: none; }
-  [data-animado] .actividad span { display: block; }
+  .actividad span { position: absolute; inset: 0; color: var(--energia); opacity: var(--foco-titulo); pointer-events: none; }
 
   .instalaciones {
     --margen-galeria: 6.3cqi;
@@ -160,7 +214,7 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
   .titulo-instalaciones h3 span { display: block; color: #f5ce91; }
   .titulo-instalaciones .indicacion { margin-top: 1.125rem; }
 
-  .estampa { align-self: start; }
+  .estampa { --ancho-foto: 45cqi; --posicion-foto: .17; --alto-foto: .6; align-self: start; }
   .estampa img { aspect-ratio: 4 / 3; }
   .estampa figcaption { margin-block-start: .55rem; font: 700 .9375rem/1.2 var(--fuente-lectura); }
   [data-animado] .estampa {
@@ -172,22 +226,30 @@ import { actividadesDeMuestra, instalacionesDeMuestra } from '../data/recorrido-
   .estampa:nth-of-type(2) { --ancho-foto: 40cqi; --posicion-foto: .222; --alto-foto: .545; }
   .estampa:nth-of-type(3) { --ancho-foto: 49cqi; --posicion-foto: .07; --alto-foto: .712; }
 
+  @container (width > 36.875rem) {
+    .estampa img { aspect-ratio: auto; }
+    [data-animado] .estampa {
+      --alto-disponible: calc(var(--alto) * (1 - var(--posicion-foto)) - 2.5rem);
+      width: min(var(--ancho-foto), calc(var(--alto-disponible) * var(--proporcion-foto)));
+    }
+    [data-animado] .estampa img { height: auto; }
+  }
+
   @container (max-width: 36.875rem) {
     .escena { padding-inline: clamp(.95rem, 5cqi, 1.5rem); gap: 1rem; }
     .encabezado { display: grid; gap: .55rem; }
     .encabezado h2 { font-size: clamp(2.45rem, 12.6cqi, 3.5rem); }
-    .composicion { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .8rem; }
-    .actividad { padding-block: clamp(.28rem, 1.35svh, .55rem); }
-    .actividad h4 { font-size: clamp(1.5rem, 7.4cqi, 2.05rem); }
+    .marco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-animado] .composicion { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .9rem; }
+    [data-animado] .ventana-titulos { --alto-renglon: clamp(2.1rem, 7svh, 2.8rem); --titulos-visibles: 3; }
+    .actividad p { font-size: clamp(1.4rem, 7.4cqi, 2.05rem); }
     .instalaciones { --margen-galeria: 5.7cqi; --separacion-galeria: 5.3cqi; }
     .titulo-instalaciones h3 { font-size: clamp(1.9rem, 9.3cqi, 2.9rem); }
     [data-animado] .titulo-instalaciones { width: 62cqi; }
+    .estampa { --ancho-foto: 76cqi; --posicion-foto: .2; --alto-foto: .56; }
     .estampa:nth-of-type(1) { --ancho-foto: 82cqi; --posicion-foto: .175; --alto-foto: .615; }
     .estampa:nth-of-type(2) { --ancho-foto: 69cqi; --posicion-foto: .273; --alto-foto: .483; }
     .estampa:nth-of-type(3) { --ancho-foto: 85cqi; --posicion-foto: .128; --alto-foto: .65; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-animado] .foto-actividad { transition: opacity 120ms linear; }
   }
 </style>
 

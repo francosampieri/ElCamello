@@ -10,17 +10,16 @@ const { historia, fotos } = leerNosotros({
 const retratoProvisional = import.meta.env.DEV && fotos.length === 0
   ? (await import('../assets/medios/c15-nosotros-retrato.webp')).default
   : undefined;
-const relato = historia?.estado === 'confirmado' || !retratoProvisional
-  ? historia?.valor
-  : 'El cerro El Camello le da nombre al parador. Acá, en Cacheuta, nuestra familia recibe a cada grupo para compartir un día en la montaña.';
+const parrafos = historia?.valor.split(/\r?\n(?:[ \t]*\r?\n)+/)
+  .map(parrafo => parrafo.trim()).filter(Boolean) ?? [];
 ---
 
-{(relato || retratoProvisional || fotos.length > 0) && (
+{(parrafos.length > 0 || retratoProvisional || fotos.length > 0) && (
   <section id="nosotros" aria-labelledby="titulo-nosotros" tabindex="-1">
     <div class:list={['banda-nosotros', { 'con-retrato': Boolean(retratoProvisional) }]}>
       <div class="relato">
         <h2 id="titulo-nosotros">Nosotros</h2>
-        {relato && <p>{relato}</p>}
+        {parrafos.map(parrafo => <p>{parrafo}</p>)}
       </div>
       {retratoProvisional && (
         <div class="retrato">
@@ -71,6 +70,7 @@ const relato = historia?.estado === 'confirmado' || !retratoProvisional
     font-weight: 500;
     line-height: 1.43;
   }
+  .relato p + p { margin-block-start: .65em; }
   .retrato {
     position: relative;
     margin-top: clamp(14px, 2.6cqi, 28px);
@@ -95,6 +95,13 @@ const relato = historia?.estado === 'confirmado' || !retratoProvisional
     .relato h2 { font-size: clamp(43px, 13.8cqi, 62px); }
     .relato p { max-width: 36ch; font-size: 16px; line-height: 1.4; }
     .retrato { margin-top: 0; }
+
+    @media (max-height: 40rem) {
+      .banda-nosotros { padding-inline: 16px; }
+      .con-retrato { grid-template-rows: auto minmax(135px, 1fr); }
+      .con-retrato .relato { padding-block: 18px 6px; }
+      .relato p { font-size: 15px; line-height: 1.3; }
+    }
   }
 
   figure {

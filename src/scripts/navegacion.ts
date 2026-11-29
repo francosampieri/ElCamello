@@ -172,7 +172,7 @@ export function conectarNavegacion(cabecera: HTMLElement) {
   const cerrar = conectarMenuMovil(menu, control, panel, reducido);
   const enlaces = Array.from(cabecera.querySelectorAll<HTMLAnchorElement>('a[data-destino]'));
   const destinos = new Set(enlaces.map(enlace => enlace.dataset.destino));
-  const esFicha = location.pathname.startsWith('/propuestas/');
+  const esFicha = cabecera.hasAttribute('data-ficha-propuesta');
   const secciones = location.pathname === '/'
     ? Array.from(document.querySelectorAll<HTMLElement>('#contenido > section[id]')).flatMap(elemento => {
       const destino = `#${elemento.id}`;

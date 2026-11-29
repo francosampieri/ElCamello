@@ -45,7 +45,6 @@ Rutas relativas a `../fotos/Fotos`. Son candidatos para comenzar a componer; la 
 | Caminata | `Actividades/Caminata/DSC_0602.jpg` | Horizontal de 3872 x 2592, grupo y paisaje. No deducir dificultad o recorrido solo por la foto. |
 | Vóley | `Actividades/Voley/_DSC0059.jpg` | Acción y entorno en un encuadre casi cuadrado, adaptable a tarjetas. |
 | Cumpleaños | `Propuestas/Cumpleaños/IMG_5634.HEIC` | Torta y ambientación con el exterior al fondo. Elegir una variante principal, sin repetir toda la serie. |
-| Cumpleaños infantiles | `Propuestas/Cumpleaños/IMG_5614.HEIC` | Decoración temática infantil con paisaje. Sirve como ejemplo de ambientación de un evento, no como prueba de un extra incluido. |
 
 ## Videos y fotogramas para revisar primero
 
@@ -70,7 +69,6 @@ Los tiempos son puntos inspeccionados, no cortes definitivos. Antes de elegir un
 | Instalaciones | Bien representadas pileta, quinchos e interiores. | Generales de habitaciones/living si el diseño las necesita; cocina completa, acceso y baños. |
 | Actividades | Buena serie de juegos, palestra, vóley y caminata. Los videos amplían tobogán y cama elástica. | Elegir fotogramas nítidos a tamaño final; confirmar contexto de actividad y disponibilidad. |
 | Cumpleaños de adultos | Hay celebración, decoración y apoyo de espacios/actividades. | Identificar eventos y obtener variedad de experiencia, no solo torta/decoración. |
-| Cumpleaños infantiles | Hay decoración específica y actividades que pueden acompañar. | Escenas del cumpleaños y su dinámica, identificadas por el cliente. |
 | Empresas | No se identificó material específicamente acreditado como jornada empresarial. | Primero pedir contexto de lo existente; si no alcanza, solicitar escenas propias de la experiencia. |
 | Compañeros de primaria | La carpeta Escolares y las escenas de grupos requieren contexto. | Confirmar correspondencia con primaria y con la propuesta organizada por familias. |
 | Nosotros | Hay personas y fotos de grupos, sin identificación del equipo confirmada. | Retrato elegido por la dueña y una imagen familiar identificada por el cliente. |

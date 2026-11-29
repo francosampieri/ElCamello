@@ -4,7 +4,7 @@ Cada regla tiene un identificador para vincular contenido, funcionalidades y rev
 
 ## Oferta y público — RN-OF
 
-- **RN-OF-01:** El lanzamiento presenta cuatro propuestas con páginas propias y bloques en la principal. «Armá tu propuesta» es siempre el último bloque de propuestas, abre contacto y no agrega una quinta página.
+- **RN-OF-01:** El lanzamiento presenta tres propuestas con páginas propias y bloques en la principal. «Armá tu propuesta» es siempre el último bloque de propuestas, abre contacto y no agrega una página propia.
 - **RN-OF-02:** La comunicación se dirige inicialmente a organizadores de grupos y eventos de Mendoza. Se destaca el uso exclusivo del predio para el grupo, conforme a las condiciones confirmadas por la dueña.
 - **RN-OF-03:** Cada propuesta diferencia incluidos de opcionales. Mostrar un servicio en una foto no lo convierte en incluido.
 - **RN-OF-04:** Capacidades, horarios y condiciones se validan por propuesta y uso. El rango general de 10–35 no se impone a cumpleaños ni equivale a capacidad de todos los espacios.

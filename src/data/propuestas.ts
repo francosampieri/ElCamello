@@ -1,8 +1,9 @@
-import { confirmado, estructura, origenComercial, pendiente, provisional, relevamiento } from './editorial.ts';
+import { confirmado, estructura, origenComercial, provisional, relevamiento } from './editorial.ts';
 import type { Unidad, Vínculos } from './editorial.ts';
 
 export type Propuesta = Vínculos & {
   id: string;
+  rutaRaiz?: true;
   unidades: {
     titulo: Unidad<string>;
     slug: Unidad<string>;
@@ -11,10 +12,12 @@ export type Propuesta = Vínculos & {
     descripcion: Unidad<string>;
     incluidos: Unidad<string[]>;
     opcionales: Unidad<string[]>;
-    duracion: Unidad<string>;
-    capacidad: Unidad<string>;
+    duracion?: Unidad<string>;
+    capacidad?: Unidad<string>;
+    duracionYCapacidad?: Unidad<string>;
     precio?: Unidad<{ importe: number; moneda: 'ARS'; por: 'persona' }>;
     mensajeWhatsApp: Unidad<string>;
+    portada?: Unidad<string>;
     medios: Unidad<string[]>;
   };
 };
@@ -30,72 +33,80 @@ function borradorWhatsApp(valor: string) {
   });
 }
 
-const medios = () => pendiente('Seleccionar medios en C-04.', { responsable: 'Franco' });
-
 export const propuestas: readonly Propuesta[] = [
   {
     id: 'empresas',
     unidades: {
-      titulo: ejemplo('Team building en la montaña', 'Confirmar el nombre comercial.'),
+      titulo: ejemplo('Team Building en la montaña', 'Nombre elegido por Franco en C-16. Confirmar con la dueña.'),
       slug: ejemplo('eventos-para-empresas', 'Confirmar el slug público.'),
       publico: confirmado('Recursos Humanos de empresas', relevamiento),
-      resumen: ejemplo('Una jornada al aire libre para compartir y jugar en equipo.', 'Revisar el texto de la tarjeta.'),
-      descripcion: ejemplo('El grupo tiene el parador para sí y participa en actividades deportivas organizadas. La jornada puede cerrar con una entrega de premios y una comida compartida.', 'Revisar la presentación y el alcance comercial.'),
-      incluidos: confirmado(['Actividades deportivas organizadas', 'Cierre con entrega de premios'], relevamiento),
-      opcionales: confirmado(['Gastronomía', 'Traslado', 'DJ'], relevamiento),
-      duracion: ejemplo('De 10 a 20 h', 'Validar el horario de la jornada.'),
+      resumen: ejemplo('Jornadas al aire libre con actividades para competir sanamente y trabajar en equipo', 'Texto de la tarjeta elegido por Franco en C-16. Confirmar con la dueña.'),
+      descripcion: ejemplo([
+        'Sacá a tu equipo de la rutina con un día lleno de actividades en la montaña.',
+        'Actividades y torneos deportivos que invitan a dejar los cargos a un lado, colaborar y competir por la victoria.',
+        'Cerramos la jornada con una entrega de premios.',
+      ].join('\n\n'), 'Texto de la ficha elegido por Franco en C-16. Confirmar con la dueña.'),
+      incluidos: ejemplo([
+        'Uso exclusivo de todo el predio',
+        'Organización de torneos de fútbol y vóley',
+        'Cierre con entrega de premios',
+      ], 'Incluidos elegidos por Franco en C-16. Confirmar los torneos con la dueña.'),
+      opcionales: confirmado(['Traslado', 'Gastronomía', 'DJ'], relevamiento),
+      duracion: ejemplo('De 10:00 a 20:00 horas', 'Validar el horario de la jornada.'),
       capacidad: ejemplo('De 10 a 35 personas', 'Validar límites para eventos empresariales.'),
       precio: provisional({ importe: 25000, moneda: 'ARS', por: 'persona' }, 'Sustituir el precio de ejemplo y decidir si se muestran precios.', { responsable: 'La dueña y el responsable comercial' }),
       mensajeWhatsApp: borradorWhatsApp('¡Hola! Estoy organizando una jornada para mi equipo. ¿Me cuentan qué actividades ofrecen para empresas y cómo consultar fechas?'),
-      medios: medios(),
+      portada: ejemplo('c16-empresas-voley-portada', 'Confirmar la foto panorámica de Empresas con la dueña.'),
+      medios: ejemplo(['c16-empresas-palestra', 'c16-empresas-voley', 'c16-empresas-comida'], 'Confirmar la selección de la franja de Empresas con la dueña.'),
     },
   },
   {
     id: 'cumpleanos-adultos',
+    rutaRaiz: true,
     unidades: {
-      titulo: ejemplo('Cumpleaños entre montañas', 'Confirmar el nombre comercial.'),
-      slug: ejemplo('cumpleanos-adultos', 'Confirmar el slug público.'),
+      titulo: ejemplo('Tu cumpleaños, a tu manera', 'Nombre elegido por Franco en C-16. Confirmar con la dueña.'),
+      slug: confirmado('cumpleanos', 'Ruta elegida por Franco en C-16'),
       publico: confirmado('Adultos que organizan su cumpleaños', estructura),
-      resumen: ejemplo('Festejá con tu gente en un lugar exclusivo, de día o al atardecer.', 'Revisar el texto de la tarjeta.'),
-      descripcion: ejemplo('Armá un día recreativo, un encuentro al atardecer o una fiesta a medida. La propuesta se ajusta al plan de tu grupo.', 'Validar las modalidades y el texto de detalle.'),
-      incluidos: ejemplo(['Uso exclusivo del parador', 'Espacios para reunirse y comer'], 'Confirmar la base incluida según modalidad.'),
-      opcionales: confirmado(['Traslados', 'Torta', 'DJ', 'Iluminación', 'Barra', 'Show', 'Gastronomía', 'Juegos de living', 'Cotillón', 'Decoración'], relevamiento),
-      duracion: ejemplo('Jornada de 6 horas como ejemplo', 'Acordar la duración según la modalidad.'),
-      capacidad: ejemplo('Capacidad a conversar con cada grupo', 'Validar condiciones por evento sin trasladar el rango general.'),
+      resumen: ejemplo('Festejá con tu gente, desde un día recreativo hasta un sunset en la montaña', 'Texto de la tarjeta elegido por Franco en C-16. Confirmar con la dueña.'),
+      descripcion: ejemplo([
+        'Festejá tu cumpleaños de una forma distinta. Vos elegís el plan y nosotros lo hacemos realidad.',
+        'Disfrutá con tu gente con el camping en exclusiva o con un sunset con vistas a la montaña',
+      ].join('\n\n'), 'Texto de la ficha elegido por Franco en C-16. Confirmar con la dueña.'),
+      incluidos: ejemplo(['Uso exclusivo de todo el predio', 'Cocina equipada y vajilla'], 'Incluidos elegidos por Franco en C-16. Confirmar con la dueña.'),
+      opcionales: confirmado([
+        'Traslados', 'Torta de cumpleaños', 'Gastronomía', 'DJ', 'Iluminación', 'Barra de bebidas', 'Show',
+        'Juegos de living', 'Cotillón', 'Decoración', 'Peloteros', 'Animación',
+      ], 'Relevamiento y opcionales agregados por Franco en C-16'),
+      duracionYCapacidad: ejemplo('Consultar según propuesta', 'Confirmar el texto de duración y capacidad con la dueña.'),
       mensajeWhatsApp: borradorWhatsApp('¡Hola! Estoy buscando un lugar para festejar un cumpleaños de adultos. ¿Me cuentan qué opciones hay para un grupo de amigos?'),
-      medios: medios(),
-    },
-  },
-  {
-    id: 'cumpleanos-infantiles',
-    unidades: {
-      titulo: ejemplo('Cumpleaños infantiles al aire libre', 'Confirmar el nombre comercial.'),
-      slug: ejemplo('cumpleanos-infantiles', 'Confirmar el slug público.'),
-      publico: confirmado('Familias que organizan cumpleaños infantiles', estructura),
-      resumen: ejemplo('Un festejo de día con espacio para jugar y disfrutar en familia.', 'Revisar el texto de la tarjeta.'),
-      descripcion: ejemplo('Una jornada con lugar para juegos, una mesa para la torta y opciones de entretenimiento según la edad del grupo.', 'Validar las actividades adecuadas y el texto de detalle.'),
-      incluidos: ejemplo(['Uso exclusivo del parador', 'Espacio para la mesa del festejo'], 'Confirmar los incluidos de la jornada.'),
-      opcionales: confirmado(['Pelotero', 'Gastronomía', 'Traslado', 'Cotillón', 'Decoración', 'Mago o payaso', 'Animación y entretenimiento'], relevamiento),
-      duracion: ejemplo('Festejo de día, con horario a coordinar', 'Confirmar horarios disponibles.'),
-      capacidad: ejemplo('Capacidad a conversar con cada familia', 'Validar límites y condiciones por grupo.'),
-      mensajeWhatsApp: borradorWhatsApp('¡Hola! Quisiera organizar un cumpleaños infantil en El Camello. ¿Qué actividades recomiendan según la edad del grupo?'),
-      medios: medios(),
+      medios: ejemplo([
+        'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas',
+        'c16-cumpleanos-palestra',
+      ], 'Confirmar la selección de la franja de Cumpleaños de adultos con la dueña.'),
     },
   },
   {
     id: 'primaria-padres',
     unidades: {
-      titulo: ejemplo('Día de campo para compañeros de primaria', 'Confirmar el nombre comercial.'),
+      titulo: ejemplo('Día de campo entre compañeros', 'Nombre elegido por Franco en C-16. Confirmar con la dueña.'),
       slug: ejemplo('dia-de-campo-primaria', 'Confirmar el slug público.'),
       publico: confirmado('Familias que organizan encuentros de compañeros de primaria', estructura),
-      resumen: ejemplo('Un día de juegos y recreación en la montaña para compartir con compañeros.', 'Revisar el texto de la tarjeta.'),
-      descripcion: ejemplo('Las familias organizan el encuentro y el grupo comparte una jornada recreativa con coordinadores.', 'Validar la dinámica, las condiciones y el texto de detalle.'),
-      incluidos: confirmado(['Recreación con coordinadores'], relevamiento),
-      opcionales: confirmado(['Gastronomía', 'Traslados'], relevamiento),
+      resumen: ejemplo('Un día para que los chicos jueguen y compartan actividades al aire libre', 'Texto de la tarjeta elegido por Franco en C-16. Confirmar con la dueña.'),
+      descripcion: ejemplo([
+        'Día en la naturaleza para que los chicos compartan fuera del aula.',
+        'Recreación a cargo de nuestros coordinadores, juegos y deportes para que pasen un día inolvidable.',
+      ].join('\n\n'), 'Texto de la ficha elegido por Franco en C-16. Confirmar con la dueña.'),
+      incluidos: ejemplo([
+        'Recreación con coordinadores', 'Uso exclusivo de todo el predio', 'Cocina equipada y vajilla',
+      ], 'Incluidos elegidos por Franco en C-16. Confirmar con la dueña.'),
+      opcionales: confirmado(['Traslados', 'Gastronomía'], relevamiento),
       duracion: ejemplo('De 10 a 19 h', 'Validar el horario de la jornada.'),
-      capacidad: ejemplo('Grupo de 20 personas como ejemplo de composición', 'Validar límites y condiciones para encuentros de primaria.'),
+      capacidad: ejemplo('Consultar', 'Validar límites y condiciones para encuentros de primaria.'),
       mensajeWhatsApp: borradorWhatsApp('¡Hola! Somos un grupo de familias de primaria y queremos organizar un encuentro para los chicos. ¿Cómo podemos consultar actividades y fechas?'),
-      medios: medios(),
+      portada: ejemplo('c16-primaria-img-4719', 'Confirmar la foto de portada de Día de campo entre compañeros con la dueña.'),
+      medios: ejemplo([
+        'c15-parador-juegos', 'c15-propuesta-primaria', 'c16-primaria-tobogan', 'c16-primaria-caminata', 'c16-primaria-cueva',
+      ], 'Confirmar la selección de la franja de Día de campo entre compañeros con la dueña.'),
     },
   },
 ];

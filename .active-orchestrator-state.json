@@ -38,7 +38,6 @@
     "usuarios": [
       "Público inicial de Mendoza: organizadores de eventos empresariales, especialmente Recursos Humanos.",
       "Adultos que organizan su cumpleaños.",
-      "Padres que organizan cumpleaños infantiles.",
       "Padres que organizan encuentros de compañeros de primaria.",
       "Franco genera y modifica contenidos; la dueña confirma su exactitud antes de publicar.",
       "El padre de Franco atiende consultas y realiza el cierre comercial fuera de la web."
@@ -52,8 +51,8 @@
     ],
     "funcionalidades_necesarias": [
       "Página principal: portada audiovisual, presentación textual, El Parador con instalaciones y actividades, propuestas, Nosotros, ubicación y acceso, preguntas frecuentes y cierre/contacto.",
-      "Cuatro páginas propias: empresas, cumpleaños adultos, cumpleaños infantiles y encuentros de compañeros de primaria organizados por padres; sus bloques iniciales se mantienen en la principal.",
-      "Último bloque de propuestas Armá tu propuesta o equivalente, con WhatsApp y sin quinta página.",
+      "Tres páginas propias: empresas, cumpleaños de adultos y encuentros de compañeros de primaria organizados por padres; sus bloques iniciales se mantienen en la principal.",
+      "Último bloque de propuestas Armá tu propuesta o equivalente, con WhatsApp y sin página propia.",
       "Portada con video nuevo en horizontal y vertical, tomas consecutivas para conservar luz y momento, sin música, planos tranquilos y texto protagonista; pausa fuera de vista y respaldo estático.",
       "Experiencia visual impactante con transiciones, animaciones y recursos de scroll; componentes, efectos concretos y 3D real no fijados como obligatorios.",
       "Prioridad de diseño y pruebas en celular, presentación cuidada en desktop e interacción táctil.",
@@ -67,7 +66,7 @@
     ],
     "reglas_de_negocio": [
       "Orientar la comunicación a grupos y eventos; destacar exclusividad, personalización, paisaje y actividades.",
-      "Cuatro propuestas listas conceptualmente; los extras pueden evolucionar y algunas fotografías faltan.",
+      "Tres propuestas listas conceptualmente; los extras pueden evolucionar y algunas fotografías faltan.",
       "Distinguir incluidos y opcionales; una foto de un servicio no acredita que esté incluido.",
       "Validar límites por propuesta: no aplicar automáticamente el rango general diez a treinta y cinco a cumpleaños; existen excepciones a consultar.",
       "Presentar pernocte como posibilidad adicional y no como incluido en todas las reservas.",
