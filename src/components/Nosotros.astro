@@ -12,9 +12,14 @@ const retratoProvisional = import.meta.env.DEV && fotos.length === 0
   : undefined;
 const parrafos = historia?.valor.split(/\r?\n(?:[ \t]*\r?\n)+/)
   .map(parrafo => parrafo.trim()).filter(Boolean) ?? [];
+const Escena = retratoProvisional ? (await import('./EscenaNosotros.astro')).default : undefined;
+const portico = retratoProvisional ? (await import('../assets/medios/c17-nosotros-portico-horizontal-ia-v3.webp')).default : undefined;
+const porticoMovil = retratoProvisional ? (await import('../assets/medios/c17-nosotros-portico-vertical.webp')).default : undefined;
 ---
 
-{(parrafos.length > 0 || retratoProvisional || fotos.length > 0) && (
+{Escena && retratoProvisional && portico ? (
+  <Escena id="nosotros" parrafos={parrafos} retrato={retratoProvisional} tipo="imagenes" foto="portico" fondo={portico} fondoMovil={porticoMovil} posicion="center bottom" papeles />
+) : (parrafos.length > 0 || fotos.length > 0) && (
   <section id="nosotros" aria-labelledby="titulo-nosotros" tabindex="-1">
     <div class:list={['banda-nosotros', { 'con-retrato': Boolean(retratoProvisional) }]}>
       <div class="relato">

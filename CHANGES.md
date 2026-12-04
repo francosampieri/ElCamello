@@ -8,7 +8,7 @@ El diseño de **Parador El Camello** se trabaja directamente en la principal y l
 | --- | --- | --- |
 | [C-15 · Diseño frontend por secciones](openspec/changes/archive/2026-11-24-diseno-frontend-por-secciones/registro.md) | Cerrado y archivado | Base visual de la principal, tres fichas y galería. |
 | [C-16 · Revisión de contenido](openspec/changes/archive/2026-11-29-revision-de-contenido/registro.md) | Cerrado y archivado | Textos y fotos preparados para revisión editorial. El registro detalla las confirmaciones y el material faltante antes de publicar. |
-| C-17 · Revisión final de diseño | Pendiente de iniciar | Ajustar animaciones, transiciones, cohesión, fondos, encuadres y detalles de las secciones. Retomar la portada cuando estén las tomas H/V. |
+| [C-17 · Revisión final de diseño](openspec/changes/revision-final-de-diseno/registro.md) | En curso | Ajustar animaciones, transiciones, cohesión, fondos, encuadres y detalles de las secciones. Retomar la portada cuando estén las tomas H/V. |
 
 C-16 concentra la revisión editorial prevista en C-10. C-17 continúa el trabajo visual de C-12 y mantiene la dependencia de material para la portada de C-09. Las fichas de abajo conservan el contexto del plan anterior.
 

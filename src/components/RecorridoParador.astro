@@ -9,13 +9,10 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     style={`--tramos-actividades: ${actividadesDelRecorrido.length - 1}`}>
     <div class="escena" data-escena-actividades>
       <header class="encabezado">
-        <div>
-          <h2 id="titulo-el-parador">El Parador</h2>
-          <h3 id="titulo-actividades">Actividades</h3>
-        </div>
-        <p class="indicacion">Deslizá para recorrer <span aria-hidden="true">↓</span></p>
+        <h2 id="titulo-el-parador">El Parador</h2>
       </header>
       <div class="composicion">
+        <h3 id="titulo-actividades" class="titulo-actividades">Actividades</h3>
         <div class="marco">
           {actividadesDelRecorrido.map(({ id, titulo, imagen }, indice) => (
             <figure class="foto-actividad" data-foto-actividad={id} data-activa={indice === 0 || undefined}>
@@ -48,12 +45,15 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
       <div class="pista" data-pista-instalaciones>
         <header class="titulo-instalaciones">
           <h3 id="titulo-instalaciones">Nuestras <span>instalaciones</span></h3>
-          <p class="indicacion">Bajá para recorrer <span aria-hidden="true">→</span></p>
         </header>
         {instalacionesDelRecorrido.map(({ id, foto, alt, foco, titulo }) => (
           <figure class="estampa" data-foto-instalacion={id} style={`--proporcion-foto: ${foto.width / foto.height}`}>
-            <Image src={foto} alt={alt} style={`--foco-foto: ${foco}`} width={720} widths={[360, 720, 1080]}
-              sizes="(min-width: 72rem) 605px, (min-width: 40rem) 52vw, 86vw" format="webp" loading="lazy" decoding="async" />
+            <div class="base-instalacion" data-base-instalacion>
+              <div class="marco-instalacion" data-marco-parallax>
+                <Image src={foto} alt={alt} data-imagen-parallax style={`--foco-foto: ${foco}`} width={720} widths={[360, 720, 1080]}
+                  sizes="(min-width: 72rem) 605px, (min-width: 40rem) 52vw, 86vw" format="webp" loading="lazy" decoding="async" />
+              </div>
+            </div>
             <figcaption>{titulo}</figcaption>
           </figure>
         ))}
@@ -72,36 +72,49 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   }
 
   .escena {
+    --relleno-vertical: clamp(1rem, 3svh, 1.85rem);
+    --tamano-parador: clamp(2.45rem, 7cqi, 4.45rem);
+    --tamano-actividades: clamp(2.25rem, 5.5cqi, 4rem);
+    --separacion-encabezado: clamp(.875rem, 3cqi, 1.9rem);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: clamp(.875rem, 3cqi, 1.9rem);
-    padding: clamp(1rem, 3svh, 1.85rem) clamp(1.125rem, 5cqi, 3.5rem);
+    gap: var(--separacion-encabezado);
+    padding: var(--relleno-vertical) clamp(1.125rem, 5cqi, 3.5rem);
     background: var(--superficie);
   }
 
-  .actividades[data-animado] { height: calc(var(--alto) + clamp(7rem, 20svh, 11rem) * var(--tramos-actividades)); }
+  .actividades {
+    --tope: min(6rem, 100svh - var(--alto-escena, var(--alto)) - 1.5rem);
+  }
+  .actividades[data-animado] { height: calc(var(--alto-escena, var(--alto)) + clamp(7rem, 20svh, 11rem) * var(--tramos-actividades)); }
   [data-animado] > .escena, [data-animado] > .ventana { position: sticky; top: var(--tope); height: var(--alto); }
-  .encabezado { display: flex; align-items: end; justify-content: space-between; gap: .875rem; }
+  .encabezado { display: flex; align-items: end; justify-content: space-between; gap: .875rem; margin-bottom: 1rem; }
   .encabezado h2 {
     margin: 0;
-    font-size: clamp(2.45rem, 7cqi, 4.45rem);
+    font-size: var(--tamano-parador);
     line-height: .94;
     letter-spacing: -.062em;
   }
-  .encabezado h3 {
-    margin: .35rem 0 0;
-    color: var(--energia);
-    font: 700 .9375rem/1.2 var(--fuente-lectura);
+  .titulo-actividades {
+    min-width: 0;
+    margin: 0 0 1.25rem;
+    color: var(--tinta);
+    font: 800 var(--tamano-actividades)/1.04 var(--fuente-titular);
+    letter-spacing: -.05em;
+    text-align: center;
   }
-  .indicacion { display: none; margin: 0; font: 700 .8125rem/1.25 var(--fuente-lectura); }
-  [data-animado] .indicacion { display: block; }
-  .encabezado .indicacion { color: var(--accion); }
   [data-animado] .composicion {
     display: grid;
     grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'foto titulo' 'foto lista';
     align-items: center;
-    gap: clamp(1.25rem, 5cqi, 3.35rem);
+    align-content: center;
+    gap: .625rem clamp(1.25rem, 5cqi, 3.35rem);
   }
+  [data-animado] .titulo-actividades { grid-area: titulo; margin: 0; align-self: end; }
+  [data-animado] .marco { grid-area: foto; }
+  [data-animado] .ventana-titulos { grid-area: lista; align-self: start; }
   .marco {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -125,6 +138,7 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     display: block;
     position: relative;
     align-self: center;
+    width: 100%;
     aspect-ratio: 16 / 9;
     isolation: isolate;
   }
@@ -156,6 +170,7 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   [data-animado] .ventana-titulos {
     --alto-renglon: clamp(3.5rem, 10svh, 5.5rem);
     --titulos-visibles: 4;
+    --renglon-foco: 1;
     display: block;
     max-block-size: calc(var(--alto-renglon) * var(--titulos-visibles) + 1px);
     overflow: clip;
@@ -183,11 +198,25 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   .instalaciones {
     --margen-galeria: 6.3cqi;
     --separacion-galeria: 5.2cqi;
-    background: var(--accion);
+    background: var(--energia);
     color: var(--superficie);
+    clip-path: inset(0);
   }
   .instalaciones[data-animado] { height: calc(var(--alto) + var(--distancia-instalaciones, 0px)); }
-  [data-animado] > .ventana { overflow: clip; }
+  .ventana { position: relative; isolation: isolate; }
+  .instalaciones[data-animado] > .ventana { overflow: clip visible; }
+  .ventana::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--energia) url('/fondos/papel-naranja.webp') center / cover;
+  }
+  [data-animado] > .ventana::before {
+    top: calc(-1 * var(--tope) - 20px);
+    bottom: calc(var(--tope) + var(--alto) - 100svh - 20px);
+  }
   .pista {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -211,37 +240,92 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     line-height: .91;
     letter-spacing: -.063em;
   }
-  .titulo-instalaciones h3 span { display: block; color: #f5ce91; }
-  .titulo-instalaciones .indicacion { margin-top: 1.125rem; }
+  .titulo-instalaciones h3 span { display: block; color: color-mix(in srgb, var(--accion) 24%, #fff); }
 
-  .estampa { --ancho-foto: 45cqi; --posicion-foto: .17; --alto-foto: .6; align-self: start; }
-  .estampa img { aspect-ratio: 4 / 3; }
-  .estampa figcaption { margin-block-start: .55rem; font: 700 .9375rem/1.2 var(--fuente-lectura); }
+  .estampa { --ancho-foto: 45cqi; --posicion-foto: .17; --alto-foto: .6; position: relative; align-self: start; margin-block-end: 2.25rem; }
+  .base-instalacion { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+  .marco-instalacion { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; transform-origin: center; }
+  .marco-instalacion img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
+  .estampa figcaption {
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: calc(1rem - var(--expansion-marco-x, 0px));
+    top: calc(100% + var(--bajada-rotulo-parallax, 0px));
+    margin: 0;
+    color: var(--superficie);
+    font: 400 clamp(1.75rem, 3.1vw, 2.75rem)/.98 var(--fuente-rotulo);
+    letter-spacing: -.025em;
+    white-space: nowrap;
+    text-shadow: 0 .055em .08em #48220cb3, 0 .14em .28em #54200866;
+    translate: 0 -50%;
+  }
   [data-animado] .estampa {
     width: var(--ancho-foto);
     margin-block-start: calc(var(--alto) * var(--posicion-foto));
+    margin-block-end: 0;
   }
-  [data-animado] .estampa img { height: calc(var(--alto) * var(--alto-foto)); aspect-ratio: auto; }
+  [data-animado] .base-instalacion { height: calc(var(--alto) * var(--alto-foto)); aspect-ratio: auto; }
   .estampa:nth-of-type(1) { --ancho-foto: 54cqi; --posicion-foto: .115; --alto-foto: .678; }
   .estampa:nth-of-type(2) { --ancho-foto: 40cqi; --posicion-foto: .222; --alto-foto: .545; }
   .estampa:nth-of-type(3) { --ancho-foto: 49cqi; --posicion-foto: .07; --alto-foto: .712; }
 
   @container (width > 36.875rem) {
-    .estampa img { aspect-ratio: auto; }
+    /* El bloque entra completo antes de fijarse, sin reducir las fotos. */
+    .escena { --separacion-encabezado: .5rem; }
+    .actividades[data-animado] > .escena { height: auto; }
+    [data-animado] .composicion { align-content: start; }
+    .instalaciones {
+      --centrado-reactivo: 1;
+      --amplitud-subida: 1.35;
+      --tope: calc((100svh - var(--alto)) / 2);
+    }
+    .instalaciones[data-animado] :is(.titulo-instalaciones, .estampa) {
+      align-self: center;
+      translate: 0 calc(var(--desfase-entrada) * var(--amplitud-subida) * (1 - var(--avance-centrado, 0)));
+    }
+    [data-animado] .titulo-instalaciones { --desfase-entrada: calc(var(--alto-cabecera) / 2); }
+    [data-animado] .pista { column-gap: 0; }
+    [data-animado] .titulo-instalaciones { width: max-content; flex-shrink: 0; }
+    .base-instalacion { aspect-ratio: var(--proporcion-foto); }
     [data-animado] .estampa {
       --alto-disponible: calc(var(--alto) * (1 - var(--posicion-foto)) - 2.5rem);
+      --desfase-entrada: calc(var(--alto-cabecera) / 2 + var(--alto) * var(--posicion-foto) + var(--alto-imagen, 0px) / 2 - var(--alto) / 2);
       width: min(var(--ancho-foto), calc(var(--alto-disponible) * var(--proporcion-foto)));
+      margin-block-start: 0;
+      margin-inline-start: var(--separacion-galeria);
     }
-    [data-animado] .estampa img { height: auto; }
+    [data-animado] .titulo-instalaciones + .estampa { margin-inline-start: clamp(2.5rem, 4.4cqi, 4rem); }
+    [data-animado] .base-instalacion { height: auto; aspect-ratio: var(--proporcion-foto); }
+
   }
 
   @container (max-width: 36.875rem) {
-    .escena { padding-inline: clamp(.95rem, 5cqi, 1.5rem); gap: 1rem; }
-    .encabezado { display: grid; gap: .55rem; }
-    .encabezado h2 { font-size: clamp(2.45rem, 12.6cqi, 3.5rem); }
+    .actividades {
+      --alto: min(100svh, 43rem);
+      --tope: min((100svh - var(--alto)) / 2, 100svh - var(--alto-escena, var(--alto)) - 1rem);
+    }
+    .actividades[data-animado] { height: calc(var(--alto-escena, var(--alto)) + clamp(7rem, 20svh, 11rem) * var(--tramos-actividades)); }
+    [data-animado] > .escena { height: auto; min-height: var(--alto); }
+    .escena {
+      --tamano-parador: clamp(2.45rem, 12.6cqi, 3.5rem);
+      --tamano-actividades: clamp(1.88rem, 9.44cqi, 2.3rem);
+      --alto-renglon-movil: clamp(1.8rem, 5.3svh, 2.8rem);
+      --separacion-encabezado: .75rem;
+      padding-inline: clamp(.95rem, 5cqi, 1.5rem);
+      grid-template-rows: auto auto;
+      align-content: start;
+    }
+    .encabezado { display: grid; gap: .55rem; margin-bottom: 0; }
     .marco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    [data-animado] .composicion { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .9rem; }
-    [data-animado] .ventana-titulos { --alto-renglon: clamp(2.1rem, 7svh, 2.8rem); --titulos-visibles: 3; }
+    .imagen-actividad, [data-animado] .marco { aspect-ratio: 1; }
+    .titulo-actividades { color: var(--energia); }
+    [data-animado] .composicion {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      grid-template-areas: 'titulo' 'foto' 'lista';
+      gap: .9rem;
+    }
+    [data-animado] .ventana-titulos { --alto-renglon: var(--alto-renglon-movil); --titulos-visibles: 5; --renglon-foco: 2; }
     .actividad p { font-size: clamp(1.4rem, 7.4cqi, 2.05rem); }
     .instalaciones { --margen-galeria: 5.7cqi; --separacion-galeria: 5.3cqi; }
     .titulo-instalaciones h3 { font-size: clamp(1.9rem, 9.3cqi, 2.9rem); }
@@ -250,6 +334,7 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     .estampa:nth-of-type(1) { --ancho-foto: 82cqi; --posicion-foto: .175; --alto-foto: .615; }
     .estampa:nth-of-type(2) { --ancho-foto: 69cqi; --posicion-foto: .273; --alto-foto: .483; }
     .estampa:nth-of-type(3) { --ancho-foto: 85cqi; --posicion-foto: .128; --alto-foto: .65; }
+    .estampa figcaption { font-size: clamp(1.5rem, 7.7vw, 2rem); }
   }
 </style>
 

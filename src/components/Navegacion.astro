@@ -20,7 +20,7 @@ const mostrarWhatsApp = Boolean(hrefWhatsApp) || import.meta.env.DEV;
 const Accion = hrefWhatsApp ? 'a' : 'button';
 ---
 
-<header class="cabecera" data-cabecera data-ficha-propuesta={fichaPropuesta || undefined}>
+<header class="cabecera" data-cabecera data-navegacion-flotante={Astro.url.pathname === '/' || undefined} data-ficha-propuesta={fichaPropuesta || undefined}>
   <div class="barra">
     <a class="marca" href="/" aria-label={`${marca}, inicio`}>
       <img src={logo.src} width="48" height="48" alt="" />
@@ -73,6 +73,14 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     top: 0;
     z-index: 20;
     background: var(--superficie);
+    border-bottom: 1px solid color-mix(in srgb, var(--tinta) 32%, transparent);
+    box-shadow: 0 7px 18px rgb(37 39 22 / 18%);
+  }
+  .cabecera, .navegacion-escritorio {
+    background-image: var(--papel-textura, none);
+    background-attachment: fixed;
+    background-size: 100vw 100dvh;
+    background-position: 0 0;
   }
   .barra {
     display: grid;
@@ -82,7 +90,7 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     width: min(100% - var(--margen) * 2, var(--ancho));
     margin-inline: auto;
     min-height: var(--alto-cabecera);
-    padding-block: 42px 15px;
+    padding-block: 30px 10px;
   }
   .marca {
     position: relative;
@@ -100,7 +108,7 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     padding: 4px 5px;
     border: 1px solid color-mix(in srgb, var(--tinta) 20%, transparent);
     border-radius: 999px;
-    background: var(--superficie);
+    background-color: var(--superficie);
     box-shadow: 0 4px 14px rgb(37 39 22 / 13%);
     white-space: nowrap;
   }
@@ -144,7 +152,7 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     position: absolute;
     bottom: calc(100% - 4px);
     left: 0;
-    width: clamp(44px, 5.4vw, 57px);
+    width: clamp(33.88px, 4.158vw, 43.89px);
     visibility: hidden;
     pointer-events: none;
   }
@@ -186,22 +194,75 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     .navegacion-escritorio .enlace { padding-inline: 4px; }
     .whatsapp-escritorio { padding-inline: 10px; }
   }
+  @media (min-width: 45.001rem) {
+    .cabecera[data-navegacion-flotante] {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    .cabecera[data-navegacion-flotante] .barra {
+      display: block;
+      width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .cabecera[data-navegacion-flotante] .marca,
+    .cabecera[data-navegacion-flotante] .whatsapp-escritorio { display: none; }
+    .cabecera[data-navegacion-flotante] .navegacion-escritorio {
+      position: fixed;
+      top: 34px;
+      left: 50%;
+      background-image: none;
+      transform: translate3d(-50%, 0, 0);
+      pointer-events: auto;
+      transition: transform 650ms cubic-bezier(.22,.68,.3,1), opacity 500ms ease;
+    }
+    .cabecera[data-navegacion-flotante][data-escondida] .navegacion-escritorio {
+      transform: translate3d(-50%, calc(-100% - 5rem), 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cabecera[data-navegacion-flotante]:has(:focus-visible) .navegacion-escritorio {
+      transform: translate3d(-50%, 0, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
   @media (max-width: 45rem) {
-    .cabecera { border-bottom: 1px dashed #986d45; }
-    .cabecera:has(.menu-movil[open]:not([data-mejorado])) { position: relative; }
+    .cabecera {
+      --alto-menu-movil: 4.375rem;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 0;
+      background: transparent;
+      border-bottom: 0;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    .marca { display: none; }
     .barra, .barra:not(:has(.whatsapp-escritorio)) {
-      grid-template-columns: 1fr auto;
-      padding-block: 0;
-      min-height: calc(var(--alto-cabecera) - 1px);
+      display: block;
+      width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
     }
     .navegacion-escritorio, .whatsapp-escritorio { display: none; }
     .menu-movil { display: block; }
     summary {
-      position: relative;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(var(--margen), env(safe-area-inset-right));
       z-index: 2;
       width: 44px;
       list-style: none;
       cursor: pointer;
+      pointer-events: auto;
     }
     summary::-webkit-details-marker { display: none; }
     .signo { position: relative; width: 21px; height: 16px; }
@@ -217,8 +278,8 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     .signo::after { transform: translateY(3px); }
     .menu-movil:is([data-abierto], [open]:not([data-mejorado])) .signo::before { transform: rotate(45deg); }
     .menu-movil:is([data-abierto], [open]:not([data-mejorado])) .signo::after { transform: rotate(-45deg); }
-    .panel { position: absolute; inset: 100% 0 auto; z-index: 1; background: var(--superficie); }
-    .panel-interior { display: grid; align-content: start; gap: 12px; padding: 14px 18px 20px; }
+    .panel { position: fixed; inset: 0; z-index: 1; overflow-y: auto; background: var(--superficie); pointer-events: auto; }
+    .panel-interior { display: grid; align-content: start; gap: 12px; padding: calc(var(--alto-menu-movil) + 16px) 18px 20px; }
     .panel nav { display: grid; gap: 3px; }
     .panel .enlace {
       justify-content: flex-start;
@@ -239,14 +300,14 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     [data-mejorado] .panel-interior {
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding-block-start: calc(var(--alto-cabecera) + 16px);
+      padding-block-start: calc(var(--alto-menu-movil) + 16px);
       padding-block-end: max(20px, env(safe-area-inset-bottom));
       background: var(--superficie);
     }
     [data-mejorado] .panel-interior::before {
       content: '';
       position: absolute;
-      inset: calc(var(--alto-cabecera) - 1px) 0 auto;
+      inset: calc(var(--alto-menu-movil) - 1px) 0 auto;
       border-top: 1px dashed #986d45;
     }
     [data-abierto] .panel::before { transform: none; transition-delay: 0s; }
@@ -269,7 +330,11 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
 
 <script>
   import { conectarNavegacion } from '../scripts/navegacion.ts';
+  import { conectarCabeceraOculta } from '../scripts/cabecera-oculta.ts';
 
   const cabecera = document.querySelector<HTMLElement>('[data-cabecera]');
-  if (cabecera) conectarNavegacion(cabecera);
+  if (cabecera) {
+    conectarNavegacion(cabecera);
+    if (cabecera.hasAttribute('data-navegacion-flotante')) conectarCabeceraOculta(cabecera);
+  }
 </script>

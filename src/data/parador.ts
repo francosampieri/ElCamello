@@ -17,10 +17,9 @@ export const identidad = {
     ].join('\n'), 'Confirmar las frases y el mínimo general de 10 personas con la dueña.', textoElegidoC16),
     fortalezas: confirmado(['Exclusividad', 'Paisaje de montaña', 'Variedad de actividades', 'Personalización'], relevamiento),
     historia: provisional([
-      'Parador El Camello es un complejo recreativo y turístico ubicado en Cacheuta, Mendoza, rodeado de montañas y naturaleza.',
-      'Somos una familia con más de 15 años de trayectoria en el rubro. Hoy seguimos trabajando con la misma pasión y dedicación.',
-      'Nos encanta recibir grupos, crear experiencias y hacer que cada visitante disfrute de un día especial y diferente.',
-    ].join('\n\n'), 'Confirmar el texto de Nosotros con la dueña.', textoElegidoC16),
+      'Parador El Camello es un complejo recreativo y turístico en Cacheuta, Mendoza, rodeado de montañas y naturaleza.',
+      'Somos una familia con 15 años en el rubro. Hoy seguimos trabajando con la misma pasión y dedicación para que cada visitante disfrute de un día especial y diferente.',
+    ].join('\n\n'), 'Confirmar el texto de Nosotros con la dueña.', { ...origenComercial, fuente: 'Texto elegido por Franco durante C-17' }),
     retratos: pendiente('Identificar y aprobar los retratos de la dueña y la familia para Nosotros.', {
       fuente: 'documentacion/revision-medios/faltantes-c04.md', responsable: 'La dueña',
     }) as Unidad<readonly string[]>,
@@ -60,6 +59,6 @@ export const consultaGeneral = {
   id: 'arma-tu-propuesta',
   unidades: {
     titulo: confirmado('Armá tu propuesta', estructura),
-    descripcion: provisional('Contanos qué querés festejar y cómo te imaginás el encuentro.', 'Revisar el texto del bloque de consulta.', origenComercial),
+    descripcion: provisional('Actividades, gastronomía y todo lo que necesites para un encuentro a tu manera.', 'Confirmar con la dueña el texto elegido por Franco durante C-17.', origenComercial),
   },
 };

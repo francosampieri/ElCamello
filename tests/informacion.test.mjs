@@ -8,8 +8,8 @@ import { agruparPreguntasGenerales, leerPreguntasGenerales } from '../src/data/p
 test('Nosotros lee el borrador de la familia en revisión y registra el faltante de C-04', () => {
   const vista = leerNosotros({ revision: true, existeFoto: () => true });
   assert.equal(vista.historia.estado, 'provisional');
-  assert.match(vista.historia.valor, /complejo recreativo y turístico ubicado en Cacheuta, Mendoza/);
-  assert.match(vista.historia.valor, /familia con más de 15 años de trayectoria/);
+  assert.match(vista.historia.valor, /complejo recreativo y turístico en Cacheuta, Mendoza/);
+  assert.match(vista.historia.valor, /familia con 15 años en el rubro/);
   assert.deepEqual(vista.fotos, []);
   assert.equal(leerNosotros().historia, undefined);
   const faltante = listarPendientes().find(item => item.ubicacion === 'identidad.el-camello.retratos');

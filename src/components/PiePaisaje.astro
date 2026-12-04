@@ -43,7 +43,7 @@ const canales = canalesDeContacto(revision);
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background: var(--superficie);
+    background: transparent;
     container-type: inline-size;
   }
   .valle {
@@ -54,6 +54,10 @@ const canales = canalesDeContacto(revision);
     block-size: 100%;
     object-fit: cover;
     object-position: center;
+    mask-image: url('/fondos/valle-mascara.svg');
+    mask-size: cover;
+    mask-position: center;
+    mask-repeat: no-repeat;
   }
   .pie-paisaje::before {
     position: absolute;
@@ -120,7 +124,7 @@ const canales = canalesDeContacto(revision);
     fill: currentColor;
   }
   @container (max-width: 540px) {
-    .valle { object-position: 59% center; }
+    .valle { object-position: 59% center; mask-position: 59% center; }
     .composicion {
       --tamano-lema: clamp(23px, 7.5cqi, 31px);
       min-block-size: 344px;

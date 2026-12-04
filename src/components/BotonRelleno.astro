@@ -1,0 +1,106 @@
+---
+import WhatsApp from '../assets/marcas/whatsapp.svg';
+interface Props { href?: string; titulo: string; etiqueta?: string; whatsapp?: boolean }
+const { href, titulo, etiqueta = 'Ver más', whatsapp = false } = Astro.props;
+const Accion = href ? 'a' : 'button';
+---
+
+<!-- Adaptación visual de Arrow Fill Button, Hyperiux / 21st.dev. -->
+<Accion class:list={['enlace enlace-relleno', { whatsapp }]} href={href || undefined} aria-label={`${etiqueta} sobre ${titulo}`} type={!href ? 'button' : undefined} disabled={!href || undefined}>
+  {whatsapp && <WhatsApp class="icono-whatsapp" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false" data-icono-whatsapp />}
+  <span class="etiqueta">{etiqueta}</span>
+  {whatsapp && <span class="estado-whatsapp" aria-hidden="true">
+    <WhatsApp width="20" height="20" fill="currentColor" focusable="false" />
+    <span>{etiqueta}</span>
+  </span>}
+  {!whatsapp && <>
+  <span class="relleno" aria-hidden="true"></span>
+  <span class="etiqueta-revelada" aria-hidden="true">{etiqueta}</span>
+  <span class="circulo-flecha" aria-hidden="true">
+    <svg class="flecha entrada" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+    <svg class="flecha salida" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+  </span>
+  </>}
+</Accion>
+
+<style>
+  .enlace.enlace-relleno {
+    --circulo: 26px;
+    --desfase: 5px;
+    --recorte: calc((100% - var(--circulo)) / 2) var(--desfase) calc((100% - var(--circulo)) / 2) calc(100% - var(--desfase) - var(--circulo));
+    --ritmo: 450ms cubic-bezier(.785, .135, .15, .86);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    min-width: max-content;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 calc(var(--circulo) + var(--desfase) + .75rem) 0 1rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--superficie);
+    font: 500 .8125rem/1 var(--fuente-lectura);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: none;
+  }
+  /* Píldora visible de 36 px dentro de un área táctil de 44 px. */
+  .enlace-relleno::before { content: ''; position: absolute; z-index: 0; inset: 4px 0; border-radius: inherit; background: var(--accion); }
+  .enlace.enlace-relleno:is(:hover, :focus-visible, :active) { background: transparent; color: var(--superficie); }
+  .enlace.enlace-relleno:focus-visible { outline: 3px solid var(--superficie); outline-offset: 5px; }
+  .etiqueta { position: relative; z-index: 1; }
+  .relleno {
+    position: absolute;
+    z-index: 2;
+    inset: var(--recorte);
+    border-radius: 999px;
+    background: var(--superficie);
+    transition: inset var(--ritmo);
+    pointer-events: none;
+  }
+  .etiqueta-revelada {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: inherit;
+    clip-path: inset(var(--recorte));
+    color: var(--accion);
+    transition: clip-path var(--ritmo);
+    pointer-events: none;
+  }
+  .circulo-flecha {
+    position: absolute;
+    z-index: 4;
+    right: var(--desfase);
+    top: 50%;
+    width: var(--circulo);
+    height: var(--circulo);
+    translate: 0 -50%;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--superficie);
+    color: var(--accion);
+    pointer-events: none;
+  }
+  .flecha { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; transition: transform var(--ritmo); }
+  .entrada { transform: translate(-170%, -50%) scale(0); }
+  .salida { transform: translate(-50%, -50%) scale(1); }
+  .enlace-relleno:is(:hover, :focus-visible, :active) .relleno { inset: 4px 0; }
+  .enlace-relleno:is(:hover, :focus-visible, :active) .etiqueta-revelada { clip-path: inset(4px 0 round 999px); }
+  .enlace-relleno:is(:hover, :focus-visible, :active) .entrada { transform: translate(-50%, -50%) scale(1); }
+  .enlace-relleno:is(:hover, :focus-visible, :active) .salida { transform: translate(70%, -50%) scale(0); }
+  .enlace.enlace-relleno.whatsapp { gap: 8px; padding: 0 16px; color: #fff; }
+  .whatsapp::before { background: #0c7a3e; }
+  .whatsapp :global(.icono-whatsapp) { position: relative; z-index: 1; flex: none; }
+  .estado-whatsapp { position: absolute; z-index: 5; inset: 4px 0; display: flex; justify-content: center; align-items: center; gap: inherit; padding: inherit; border-radius: inherit; background: #fff; color: #0c7a3e; clip-path: circle(0% at 26px 50%); transition: clip-path 450ms cubic-bezier(.785,.135,.15,.86); pointer-events: none; }
+  .estado-whatsapp :global(svg) { flex: none; }
+  .whatsapp:is(:hover, :focus-visible, :active) .estado-whatsapp { clip-path: circle(140% at 26px 50%); }
+  @media (prefers-reduced-motion: reduce) { .relleno, .etiqueta-revelada, .flecha, .estado-whatsapp { transition: none; } }
+</style>

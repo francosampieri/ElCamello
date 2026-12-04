@@ -1,6 +1,14 @@
 import equipo from '../assets/medios/c15-parador-voley.webp';
 import cumpleanos from '../assets/medios/c16-cumpleanos-adultos-tarjeta.webp';
 import primaria from '../assets/medios/c16-primaria-portada-escolar.webp';
+import predio from '../assets/medios/predio-atardecer.webp';
+
+export const fotoPersonalizada = {
+  id: 'arma-tu-propuesta',
+  foto: predio,
+  alt: 'Mesas y luces del parador al atardecer, con la palestra y las montañas al fondo',
+  foco: '65% center',
+};
 
 // Fotos y textos provisionales de las tarjetas durante la revisión editorial.
 export const propuestasDeMuestra = [
@@ -28,4 +36,6 @@ export type PanelDePropuesta = (typeof propuestasDeMuestra)[number] & {
   titulo: string;
   resumen: string;
   href: string;
+  etiquetaAccion?: string;
+  whatsapp?: boolean;
 };

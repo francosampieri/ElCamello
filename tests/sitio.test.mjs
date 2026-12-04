@@ -132,33 +132,54 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   for (const foto of fotos) assert.equal((await cargar(base, foto)).status, 200, foto);
 
   const propuestas = html.slice(html.indexOf('id="propuestas"'), html.indexOf('id="nosotros"'));
-  assert.equal((propuestas.match(/\sdata-panel-propuesta(?:\s|>)/g) ?? []).length, 3);
-  assert.match(propuestas, /aria-label="Ver más sobre Team Building en la montaña"/);
+  assert.match(propuestas, /data-propuestas-pila/);
+  assert.match(propuestas, /data-composicion="centro"/);
+  assert.match(propuestas, /data-resumen-una-linea/);
+  assert.match(propuestas, /data-boton-esquina="crema"/);
+  assert.match(propuestas, /data-boton-exterior-movil/);
+  assert.equal((propuestas.match(/data-boton-propuesta="crema"/g) ?? []).length, 3);
+  assert.equal((propuestas.match(/data-boton-propuesta="whatsapp"/g) ?? []).length, 1);
+  assert.doesNotMatch(propuestas, /data-acordeon-propuestas|data-boton-arriba/);
+  assert.equal((propuestas.match(/\sdata-tarjeta-pila(?:\s|>)/g) ?? []).length, 4);
+  const personalizada = propuestas.match(/<article\b[^>]*aria-labelledby="titulo-pila-arma-tu-propuesta"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(personalizada, /predio-atardecer/);
+  assert.match(personalizada, /Actividades, gastronomía y todo lo que necesites para un encuentro a tu manera\./);
+  assert.match(personalizada, /<button\b[^>]*aria-label="Contanos tu idea: Armá tu propuesta"[^>]*disabled/);
+  assert.match(personalizada, /data-icono-whatsapp/);
+  assert.equal((propuestas.match(/id="titulo-pila-arma-tu-propuesta"/g) ?? []).length, 1);
+  assert.ok(propuestas.indexOf('id="titulo-pila-arma-tu-propuesta"') > propuestas.indexOf('id="titulo-pila-primaria-padres"'));
+  assert.match(propuestas, /aria-label="Ver propuesta: Team Building en la montaña"/);
   assert.match(propuestas, /<p\b[^>]*>Jornadas al aire libre con actividades para competir sanamente y trabajar en equipo<\/p>/);
-  assert.match(propuestas, /aria-label="Ver más sobre Tu cumpleaños, a tu manera"/);
-  assert.match(propuestas, /aria-label="Ver más sobre Día de campo entre compañeros"/);
-  const bajadaPrimaria = propuestas.match(/id="resumen-propuesta-primaria-padres"[^>]*>\s*<p\b[^>]*>([^<]*)<\/p>/)?.[1];
+  assert.match(propuestas, /aria-label="Ver propuesta: Tu cumpleaños, a tu manera"/);
+  assert.match(propuestas, /aria-label="Ver propuesta: Día de campo entre compañeros"/);
+  const bajadaPrimaria = propuestas.match(/id="resumen-propuesta-primaria-padres"[^>]*>([^<]*)<\/p>/)?.[1];
   assert.equal(bajadaPrimaria, 'Un día para que los chicos jueguen y compartan actividades al aire libre');
   const fotoPrimaria = propuestas.match(/<img\b[^>]*\bsrc="([^"]*c16-primaria-portada-escolar[^"]*)"/)?.[1];
   assert.ok(fotoPrimaria);
   assert.equal((await cargar(base, fotoPrimaria.replaceAll('&amp;', '&'))).status, 200);
-  const bajadaCumple = propuestas.match(/id="resumen-propuesta-cumpleanos-adultos"[^>]*>\s*<p\b[^>]*>([^<]*)<\/p>/)?.[1];
+  const bajadaCumple = propuestas.match(/id="resumen-propuesta-cumpleanos-adultos"[^>]*>([^<]*)<\/p>/)?.[1];
   assert.equal(bajadaCumple, 'Festejá con tu gente, desde un día recreativo hasta un sunset en la montaña');
   const fotoCumple = propuestas.match(/<img\b[^>]*\bsrc="([^"]*c16-cumpleanos-adultos-tarjeta[^"]*)"/)?.[1];
   assert.ok(fotoCumple);
   assert.equal((await cargar(base, fotoCumple.replaceAll('&amp;', '&'))).status, 200);
   assert.ok(propuestas.indexOf('Armá tu propuesta') > propuestas.lastIndexOf('Ver más'));
   for (const [, ruta] of rutas) {
-    assert.match(propuestas, new RegExp(`href="${ruta}"[^>]*>\\s*Ver más`));
+    assert.match(propuestas, new RegExp(`href="${ruta}"[^>]*aria-label="Ver propuesta: `));
   }
 
   const nosotros = html.slice(html.indexOf('id="nosotros"'), html.indexOf('id="ubicacion"'));
-  assert.match(nosotros, /class="[^"]*banda-nosotros/);
-  assert.deepEqual([...nosotros.matchAll(/<p\b[^>]*>([^<]*)<\/p>/g)].map(([, parrafo]) => parrafo), [
-    'Parador El Camello es un complejo recreativo y turístico ubicado en Cacheuta, Mendoza, rodeado de montañas y naturaleza.',
-    'Somos una familia con más de 15 años de trayectoria en el rubro. Hoy seguimos trabajando con la misma pasión y dedicación.',
-    'Nos encanta recibir grupos, crear experiencias y hacer que cada visitante disfrute de un día especial y diferente.',
+  assert.match(nosotros, /data-nosotros-escena/);
+  assert.match(nosotros, /c17-nosotros-portico-horizontal-ia-v3/);
+  assert.match(nosotros, /data-diseno-movil="b"/);
+  assert.match(nosotros, /c17-nosotros-portico-vertical/);
+  assert.deepEqual([...nosotros.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, parrafo]) => parrafo.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()), [
+    'Parador El Camello es un complejo recreativo y turístico en Cacheuta, Mendoza, rodeado de montañas y naturaleza.',
+    'Somos una familia con 15 años en el rubro. Hoy seguimos trabajando con la misma pasión y dedicación para que cada visitante disfrute de un día especial y diferente.',
   ]);
+  assert.match(nosotros, /class="[^"]*lugar[^"]*"[^>]*>Cacheuta, Mendoza<\/strong>/);
+  assert.match(nosotros, /class="[^"]*dato[^"]*"[^>]*>15 años<\/strong>/);
+  assert.match(nosotros, /class="[^"]*papel-trayectoria/);
+  assert.match(nosotros, /class="[^"]*papel-mision/);
   const retrato = nosotros.match(/<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="Retrato provisional generado con IA"/)?.[1];
   assert.ok(retrato);
   assert.equal((await cargar(base, retrato.replaceAll('&amp;', '&'))).status, 200);
@@ -237,7 +258,7 @@ test('la franja de la principal abre la galería y permite volver a la sección'
 
 test('las vistas retiradas y las fichas inexistentes ya no tienen ruta', async () => {
   const base = await desarrollo.url;
-  for (const ruta of ['/prototipo-visual/', '/revision-parador/', '/revision-propuestas/', '/revision-informacion/', '/propuestas/inexistente/', '/propuestas/cumpleanos-adultos/']) {
+  for (const ruta of ['/prototipo-visual/', '/revision-parador/', '/revision-propuestas/', '/revision-informacion/', '/propuestas/inexistente/', '/propuestas/cumpleanos-adultos/', '/pruebas/propuestas-stack2/', '/pruebas/nosotros/', '/pruebas/nosotros/imagenes/portico/']) {
     assert.equal((await cargar(base, ruta)).status, 404, ruta);
   }
 });
@@ -271,6 +292,7 @@ test('el build público reúne los bloques disponibles y protege los borradores'
   assert.equal(existsSync(join(dist, 'cumpleanos')), false);
   assert.equal(existsSync(join(dist, '404.html')), true);
   assert.ok(readdirSync(dist, { recursive: true }).every(archivo => !/c15-(parador|propuesta|nosotros|ubicacion)-|c16-(actividad|instalacion|empresas|cumpleanos|primaria|galeria)-/.test(archivo)));
+  assert.ok(readdirSync(dist, { recursive: true }).every(archivo => !/c17-nosotros-portico-vertical/.test(archivo)));
   assert.ok(readdirSync(dist).every(archivo => !/^(revision-|prototipo-)/.test(archivo)));
 });
 

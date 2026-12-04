@@ -1,9 +1,12 @@
 ---
 import FotoPropuesta from './FotoPropuesta.astro';
 import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
+import PilaPropuestas from './PilaPropuestas.astro';
 import { catalogo, leerPropuesta, rutasPropuestas } from '../data/contenido.ts';
 import { paraLectura } from '../data/editorial.ts';
 import { archivoFoto } from '../data/fotos.ts';
+import { resolverWhatsApp } from '../data/whatsapp.ts';
+import type { PanelDePropuesta } from '../data/propuestas-diseno.ts';
 
 const borradores = import.meta.env.DEV;
 const rutas = rutasPropuestas(borradores);
@@ -12,9 +15,8 @@ const bloques = catalogo.propuestas.flatMap(({ id }) => {
   if (!ficha?.titulo) return [];
   return [{ ficha, titulo: ficha.titulo.valor, href: rutas.find(ruta => ruta.id === id)?.href }];
 });
-const AcordeonPropuestas = borradores ? (await import('./AcordeonPropuestas.astro')).default : undefined;
-const muestra = borradores ? (await import('../data/propuestas-diseno.ts')).propuestasDeMuestra : [];
-const paneles = muestra.flatMap(propuesta => {
+const diseno = borradores ? await import('../data/propuestas-diseno.ts') : undefined;
+const paneles: PanelDePropuesta[] = (diseno?.propuestasDeMuestra ?? []).flatMap(propuesta => {
   const bloque = bloques.find(({ ficha }) => ficha.id === propuesta.id);
   return bloque?.href ? [{
     ...propuesta,
@@ -27,11 +29,19 @@ const restantes = bloques.filter(({ ficha }) => !paneles.some(panel => panel.id 
 const personalizada = catalogo.consultaGeneral.unidades;
 const tituloPersonalizada = paraLectura(personalizada.titulo, borradores)?.valor;
 const descripcionPersonalizada = paraLectura(personalizada.descripcion, borradores);
+const whatsappPersonalizado = resolverWhatsApp({ tipo: 'personalizado' });
+const mostrarTarjetaPersonalizada = Boolean(diseno && tituloPersonalizada && descripcionPersonalizada);
+if (diseno && tituloPersonalizada && descripcionPersonalizada) paneles.push({
+  ...diseno.fotoPersonalizada,
+  titulo: tituloPersonalizada,
+  resumen: descripcionPersonalizada.valor,
+  href: whatsappPersonalizado.estado === 'disponible' ? whatsappPersonalizado.href : '',
+  etiquetaAccion: 'Contanos tu idea',
+  whatsapp: true,
+});
 ---
 
-<section id="propuestas" aria-labelledby="titulo-propuestas" tabindex="-1">
-  <h2 id="titulo-propuestas" class:list={{ titular: paneles.length > 0 }}>Propuestas</h2>
-  {AcordeonPropuestas && paneles.length > 0 && <AcordeonPropuestas paneles={paneles} />}
+<PilaPropuestas paneles={paneles} panoramica botonRelleno composicion="centro" resumenUnaLinea botonExteriorMovil botonEsquina="crema" entradaInicial>
   {restantes.length > 0 && <ul class="propuestas">
     {restantes.map(({ ficha, titulo, href }) => (
       <li>
@@ -42,18 +52,14 @@ const descripcionPersonalizada = paraLectura(personalizada.descripcion, borrador
       </li>
     ))}
   </ul>}
-  {tituloPersonalizada && <h3>{tituloPersonalizada}</h3>}
-  {descripcionPersonalizada && <p>{descripcionPersonalizada.valor}</p>}
-  <ConsultaWhatsApp ambito={{ tipo: 'personalizado' }} etiqueta="Consultar por WhatsApp" />
-</section>
+  {!mostrarTarjetaPersonalizada && <>
+    {tituloPersonalizada && <h3>{tituloPersonalizada}</h3>}
+    {descripcionPersonalizada && <p>{descripcionPersonalizada.valor}</p>}
+    <ConsultaWhatsApp ambito={{ tipo: 'personalizado' }} etiqueta="Consultar por WhatsApp" />
+  </>}
+</PilaPropuestas>
 
 <style>
-  .titular {
-    font-size: clamp(2.65rem, 8vw, 5.06rem);
-    line-height: .9;
-    letter-spacing: -.062em;
-    margin-block-end: clamp(1rem, 2.8vw, 1.7rem);
-  }
   .propuestas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));

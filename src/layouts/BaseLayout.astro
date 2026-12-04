@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import FondoPagina from '../components/FondoPagina.astro';
 import Navegacion from '../components/Navegacion.astro';
 import PiePaisaje from '../components/PiePaisaje.astro';
 import { archivoFoto } from '../data/fotos.ts';
@@ -32,11 +33,12 @@ const enlaces = enlacesPrincipales({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {!inmersivo && <FondoPagina />}
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
     {!inmersivo && <Navegacion enlaces={enlaces} marca={marca} fichaPropuesta={fichaPropuesta} />}
-    <main id="contenido" tabindex="-1" class:list={{ 'contenido-inmersivo': inmersivo, 'contenido-completo': anchoCompleto }}>
+    <main id="contenido" tabindex="-1" class:list={{ 'contenido-inmersivo': inmersivo, 'contenido-completo': anchoCompleto, 'contenido-principal': Astro.url.pathname === '/' }}>
       <slot />
     </main>
     {!inmersivo && <PiePaisaje marca={marca} />}
@@ -44,6 +46,14 @@ const enlaces = enlacesPrincipales({
 </html>
 
 <style>
+  .contenido-principal { width: 100%; margin-inline: 0; }
+  .contenido-principal > :global(:is(#propuestas, #galeria)) {
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+  }
+  .contenido-principal > :global(#propuestas[data-propuestas-pila]) {
+    width: min(100% - clamp(1rem, 2.2vw, 2.5rem) * 2, 90rem);
+  }
   .contenido-inmersivo, .contenido-completo { width: 100%; margin: 0; padding: 0; }
   .contenido-completo { container-type: inline-size; }
 </style>

@@ -1,0 +1,86 @@
+---
+import WhatsApp from '../assets/marcas/whatsapp.svg';
+interface Props { href?: string; titulo: string; variante: 'naranja' | 'petroleo' | 'crema' | 'whatsapp'; etiqueta?: string }
+const { href, titulo, variante, etiqueta = 'Ver propuesta' } = Astro.props;
+const Accion = href ? 'a' : 'button';
+---
+
+<Accion class:list={['boton-propuesta', variante]} href={href || undefined} aria-label={`${etiqueta}: ${titulo}`} type={!href ? 'button' : undefined} disabled={!href || undefined} data-boton-propuesta={variante}>
+  <span class="texto">{etiqueta}</span>
+  {variante === 'crema' && <>
+    <span class="relleno-crema" aria-hidden="true"></span>
+    <span class="texto-revelado" aria-hidden="true">{etiqueta}</span>
+  </>}
+  <span class="icono" aria-hidden="true">
+    {variante === 'whatsapp' ? <WhatsApp width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false" data-icono-whatsapp /> : <>
+    {variante === 'crema' && <svg class="entrada" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}
+    <svg class="salida" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d={variante === 'naranja' ? 'M7 17 17 7M7 7h10v10' : 'M5 12h14m-7-7 7 7-7 7'} />
+    </svg>
+    </>}
+  </span>
+  {variante === 'whatsapp' && <span class="estado-whatsapp" aria-hidden="true">
+    <WhatsApp width="24" height="24" fill="currentColor" focusable="false" />
+    <span>{etiqueta}</span>
+  </span>}
+</Accion>
+
+<style>
+  .boton-propuesta {
+    scale: .8;
+    transform-origin: top right;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    width: 218px;
+    height: 56px;
+    padding: 7px 7px 7px 21px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--accion);
+    color: var(--superficie);
+    font: 600 17px/1 var(--fuente-lectura);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px #10221933;
+    transition: box-shadow 200ms;
+  }
+  .icono { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--superficie); color: var(--accion); }
+  svg { transition: transform 200ms; }
+  .crema {
+    --circulo: 40px;
+    --desfase: 7px;
+    --recorte: calc((100% - var(--circulo)) / 2) var(--desfase) calc((100% - var(--circulo)) / 2) calc(100% - var(--desfase) - var(--circulo));
+    --ritmo: 450ms cubic-bezier(.785, .135, .15, .86);
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    background: var(--superficie);
+    color: var(--accion);
+  }
+  .crema .texto { position: relative; z-index: 1; }
+  .relleno-crema { position: absolute; z-index: 2; inset: var(--recorte); border-radius: inherit; background: var(--accion); transition: inset var(--ritmo); pointer-events: none; }
+  .texto-revelado { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; padding: inherit; clip-path: inset(var(--recorte)); color: var(--superficie); transition: clip-path var(--ritmo); pointer-events: none; }
+  .crema .icono { position: absolute; z-index: 4; right: var(--desfase); top: 50%; translate: 0 -50%; overflow: hidden; background: var(--accion); color: var(--superficie); pointer-events: none; }
+  .crema .icono svg { position: absolute; left: 50%; top: 50%; transition: transform var(--ritmo); }
+  .crema .icono .entrada { transform: translate(-170%, -50%) scale(0); }
+  .crema .icono .salida { transform: translate(-50%, -50%) scale(1); }
+  .crema:is(:hover, :focus-visible, :active) .relleno-crema { inset: 0; }
+  .crema:is(:hover, :focus-visible, :active) .texto-revelado { clip-path: inset(0); }
+  .crema:is(:hover, :focus-visible, :active) .icono .entrada { transform: translate(-50%, -50%) scale(1); }
+  .crema:is(:hover, :focus-visible, :active) .icono .salida { transform: translate(70%, -50%) scale(0); }
+  .naranja { scale: .75; width: 264px; height: 64px; padding: 0 23px; border-color: #faeacb66; border-radius: 12px; background: var(--energia); font-size: 18px; }
+  .naranja .icono { width: 24px; height: 24px; border-radius: 0; background: transparent; color: inherit; }
+  .boton-propuesta:is(:hover, :focus-visible) { box-shadow: 0 6px 18px #10221955; }
+  .boton-propuesta:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+  .naranja:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  .boton-propuesta:focus-visible { outline: 3px solid var(--superficie); outline-offset: 5px; }
+  .whatsapp { position: relative; isolation: isolate; justify-content: center; gap: 10px; padding: 0 18px; background: #0c7a3e; color: #fff; }
+  .whatsapp .icono { order: -1; width: 24px; height: 24px; background: transparent; color: inherit; }
+  .estado-whatsapp { position: absolute; z-index: 5; inset: 0; display: flex; justify-content: center; align-items: center; gap: inherit; padding: inherit; border-radius: inherit; background: #fff; color: #0c7a3e; clip-path: circle(0% at 30px 50%); transition: clip-path 450ms cubic-bezier(.785,.135,.15,.86); pointer-events: none; }
+  .estado-whatsapp :global(svg) { flex: none; }
+  .whatsapp:is(:hover, :focus-visible, :active) .estado-whatsapp { clip-path: circle(140% at 30px 50%); }
+  .whatsapp:is(:hover, :focus-visible, :active) :global(svg) { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .boton-propuesta, svg, .relleno-crema, .texto-revelado, .crema .icono svg, .estado-whatsapp { transition: none; } }
+</style>

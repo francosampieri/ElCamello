@@ -1,0 +1,23 @@
+<!-- Fondo aprobado; los recursos de topografía quedan disponibles para un uso futuro. -->
+<script is:inline>
+  {
+    document.documentElement.dataset.fondoPrueba = 'papel';
+    const moduloDeFondo = document.createElement('script');
+    moduloDeFondo.type = 'module';
+    moduloDeFondo.src = '/fondos/fondos.js';
+    document.head.append(moduloDeFondo);
+  }
+</script>
+
+<style is:global>
+  html[data-fondo-prueba] body { isolation: isolate; }
+  #prueba-fondo-original {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--superficie);
+  }
+  #prueba-fondo-original canvas { display: block; width: 100%; height: 100%; }
+  html[data-fondo-prueba] [data-escena-actividades] { background: transparent; }
+</style>
