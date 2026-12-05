@@ -2,6 +2,14 @@
 
 Verificado el 18 de noviembre de 2026. Se eligió Playwright CLI con su skill para la automatización del navegador. No se agregó un servidor Playwright MCP al proyecto.
 
+## Uso vigente — comprobación del 04/12/2026
+
+**Lo no seleccionado fue el servidor Playwright MCP, no Playwright.** Se han usado dos vías locales sin MCP: la CLI con su wrapper y scripts Node que importan directamente `../tmp/herramientas-Playwright/node_modules/playwright`. No hace falta incorporar un servidor MCP para conservar esos scripts.
+
+Por ejemplo, `../tmp/carteles-b-suave-qa.cjs` usa `chromium` desde ese runtime para comprobar Nosotros en 1440×900, 1024×768, 390×844 y 320×568, comparar geometría y contenido y guardar capturas fuera del repo. Su ejecución histórica está registrada en C-17; no se volvió a ejecutar para este ajuste documental. Los scripts son temporales y no forman parte de las dependencias de la aplicación.
+
+En OpenCode se comprobó que el wrapper local responde con versión **0.1.25** y que su ayuda incluye capturas, emulación móvil y movimiento reducido. La conexión de **Chrome DevTools MCP** se agregó y verificó por separado; no sustituye ni invalida la automatización existente. Ver [configuración MCP por cliente](configuracion-mcp.md). Las comprobaciones de instalación que siguen conservan su fecha histórica.
+
 ## Componentes y alcance
 
 | Componente | Estado |

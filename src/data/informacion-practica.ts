@@ -31,12 +31,15 @@ function urlHttpsAbsoluta(valor: string) {
 }
 
 export function leerUbicacion(revision = false, fuente: FuenteUbicacion = catalogo) {
-  const { direccion, indicaciones, enlaceMapa } = fuente.contacto.unidades;
+  const { direccion, indicaciones, enlaceMapa, mapaEmbebido, traslado } = fuente.contacto.unidades;
   const hrefMapa = enlaceMapa.estado === 'confirmado' ? urlHttpsAbsoluta(enlaceMapa.valor) : undefined;
+  const embed = paraLectura(mapaEmbebido, false)?.valor;
   return {
     localidad: paraLectura(fuente.identidad.unidades.localidad, revision),
     direccion: paraLectura(direccion, revision),
     indicaciones: paraLectura(indicaciones, revision),
     hrefMapa,
+    srcMapa: hrefMapa && hrefMapa === embed?.hrefMapa ? urlHttpsAbsoluta(embed.src) : undefined,
+    traslado: paraLectura(traslado, revision),
   };
 }

@@ -11,7 +11,7 @@ npm run dev
 
 Abrí la raíz `/` en la dirección que indique Astro. Encontrás Presentación, El Parador, Propuestas, Nosotros, Ubicación, Preguntas frecuentes, Contacto y Galería. Las tres fichas se abren desde Propuestas y vuelven a ese bloque. «Ver todas las fotos» abre la galería a pantalla completa en `/galeria/`.
 
-La principal, las fichas y la galería tienen la base visual de C-15 y la revisión de contenido de C-16. **C-17 sigue en curso**, con los ajustes de diseño aprobados hasta Nosotros. La portada audiovisual espera las tomas horizontales y verticales.
+La principal, las fichas y la galería tienen la base visual de C-15 y la revisión de contenido de C-16. **C-17 sigue en curso**. Franco dio por cerrada la revisión visual de **Nosotros en móvil y escritorio el 04/12/2026**. **Ubicación ya tiene aplicado el rediseño aprobado:** papel naranja, dirección sobre cinta petróleo, mapa navegable con marco crema y filo petróleo y ómnibus petróleo sobre círculo crema. Los textos y medios provisionales conservan sus pendientes editoriales; el párrafo de traslado se ve en desarrollo y espera confirmación comercial para publicarse. La portada audiovisual espera las tomas horizontales y verticales.
 
 ## Continuar el desarrollo
 
@@ -22,6 +22,8 @@ Antes de trabajar, leer [AGENTS.md](AGENTS.md), la [identidad visual](knowledge-
 El flujo vigente es diseño interactivo por secciones, con opciones y sus tradeoffs, previews en móvil y escritorio y aprobación de Franco antes de aplicar una dirección visual. Usar la skill [frontend-design](.agents/skills/frontend-design/SKILL.md). El historial de OpenSpec se conserva como referencia, sin reiniciar su metodología para cada ajuste visual.
 
 El último ajuste aprobado de Nosotros incluye fondo de pórtico con iluminación, retrato y tres papeles blancos con bordes ligeramente irregulares. Las rutas anteriores de prueba ya fueron retiradas. Los originales están en `../fotos/Fotos`, las capturas en `../outputs` y las herramientas temporales en `../tmp`; estas carpetas no viajan con el repositorio. Al cambiar de agente, comprobar sus conexiones MCP y herramientas de navegador; la configuración de otra aplicación no se presume disponible.
+
+OpenCode tiene Chrome DevTools MCP configurado en `opencode.json`; para iniciar desde `ElCamello/` existe además `../opencode.json`, local fuera de Git y con la ruta de comando adaptada. Conservar el runtime y el navegador externos. La [guía de MCP](documentacion/herramientas/configuracion-mcp.md) detalla conexión, capturas y activación tras reiniciar OpenCode. Playwright sigue disponible mediante la CLI y scripts Node; el servidor Playwright MCP no fue incorporado.
 
 ## Dónde editar
 

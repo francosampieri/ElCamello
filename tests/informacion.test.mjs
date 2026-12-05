@@ -58,22 +58,24 @@ function ubicacionCon(unidades = {}, revision = false) {
   });
 }
 
-test('la ubicación real muestra el enlace confirmado mientras dirección e indicaciones siguen pendientes', () => {
+test('la ubicación real muestra dirección y enlace confirmados mientras las indicaciones siguen pendientes', () => {
   const vista = leerUbicacion();
   assert.equal(vista.localidad.valor, 'Cacheuta, Mendoza');
-  assert.equal(vista.direccion, undefined);
+  assert.equal(vista.direccion, catalogo.contacto.unidades.direccion);
+  assert.equal(vista.direccion.estado, 'confirmado');
   assert.equal(vista.indicaciones, undefined);
   assert.equal(vista.hrefMapa, 'https://maps.app.goo.gl/UcHsSwvudnN9VFFT9');
   assert.match(catalogo.contacto.unidades.enlaceMapa.fuente, /Franco/);
   const inventario = listarPendientes().map(item => item.ubicacion);
-  assert.ok(inventario.includes('contacto.canales.direccion'));
+  assert.ok(!inventario.includes('contacto.canales.direccion'));
   assert.ok(inventario.includes('contacto.canales.indicaciones'));
   assert.ok(!inventario.includes('contacto.canales.enlaceMapa'));
 });
 
 test('dirección e indicaciones se leen de forma independiente aunque falte el enlace', () => {
   const enlaceMapa = pendiente('Falta el mapa');
-  const vacia = ubicacionCon({ enlaceMapa }, true);
+  const direccionPendiente = pendiente('Falta la dirección');
+  const vacia = ubicacionCon({ direccion: direccionPendiente, enlaceMapa }, true);
   assert.equal(vacia.localidad.valor, 'Cacheuta, Mendoza');
   assert.equal(vacia.direccion, undefined);
   assert.equal(vacia.indicaciones, undefined);
@@ -85,7 +87,7 @@ test('dirección e indicaciones se leen de forma independiente aunque falte el e
   assert.equal(ubicacionCon({ direccion, indicaciones, enlaceMapa }).indicaciones, undefined);
   assert.equal(ubicacionCon({ direccion, indicaciones, enlaceMapa }, true).indicaciones, indicaciones);
   assert.equal(ubicacionCon({ direccion, indicaciones, enlaceMapa }, true).hrefMapa, undefined);
-  const soloIndicaciones = ubicacionCon({ indicaciones: confirmado('Indicaciones confirmadas', 'Fixture'), enlaceMapa });
+  const soloIndicaciones = ubicacionCon({ direccion: direccionPendiente, indicaciones: confirmado('Indicaciones confirmadas', 'Fixture'), enlaceMapa });
   assert.equal(soloIndicaciones.direccion, undefined);
   assert.equal(soloIndicaciones.indicaciones.valor, 'Indicaciones confirmadas');
 });
@@ -99,6 +101,27 @@ test('el enlace de mapa exige confirmación y un destino HTTPS absoluto utilizab
     assert.equal(ubicacionCon({ enlaceMapa }).hrefMapa, undefined, valor);
     assert.equal(ubicacionCon({ enlaceMapa }, true).hrefMapa, undefined, valor);
   }
+});
+
+test('el embed publicado corresponde al punto confirmado y no sigue a un enlace cambiado', () => {
+  const { srcMapa, hrefMapa } = leerUbicacion();
+  const url = new URL(srcMapa);
+  assert.equal(url.origin + url.pathname, 'https://www.google.com/maps/embed');
+  assert.match(url.searchParams.get('pb'), /!1s0x967de74f541e956b:0x367b961742849bcd!2sParador el camello!/);
+  assert.equal(ubicacionCon({ enlaceMapa: provisional(hrefMapa, 'Revisar') }, true).srcMapa, undefined);
+  assert.equal(ubicacionCon({ enlaceMapa: confirmado('https://maps.app.goo.gl/otroPunto', 'Fixture') }).srcMapa, undefined);
+  assert.equal(ubicacionCon({ mapaEmbebido: pendiente('Revisar mapa') }).srcMapa, undefined);
+});
+
+test('el traslado es rastreable en revisión y solo se publica tras confirmarse', () => {
+  const { traslado } = leerUbicacion(true);
+  assert.equal(traslado.estado, 'provisional');
+  assert.equal(leerUbicacion().traslado, undefined);
+  const pendiente = listarPendientes().find(item => item.ubicacion === 'contacto.canales.traslado');
+  assert.match(pendiente.fuente, /Franco.*C-17/);
+  assert.equal(pendiente.responsable, 'La dueña');
+  const aprobado = confirmado(traslado.valor, 'Fixture');
+  assert.equal(ubicacionCon({ traslado: aprobado }).traslado, aprobado);
 });
 
 test('la lectura de preguntas distingue estados, textos utilizables y vínculos a una o más fichas', () => {

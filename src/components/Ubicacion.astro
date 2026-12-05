@@ -1,117 +1,156 @@
 ---
-import { Image } from 'astro:assets';
 import { leerUbicacion } from '../data/informacion-practica.ts';
 
-const { localidad, direccion, indicaciones, hrefMapa } = leerUbicacion(import.meta.env.DEV);
-const fotoProvisional = import.meta.env.DEV
-  ? (await import('../assets/medios/c15-ubicacion-paisaje.webp')).default
-  : undefined;
+const { localidad, direccion, indicaciones, hrefMapa, srcMapa, traslado } = leerUbicacion(import.meta.env.DEV);
 ---
 
 <section id="ubicacion" aria-labelledby="titulo-ubicacion" tabindex="-1">
-  <div class:list={['panoramica', { 'con-paisaje': Boolean(fotoProvisional) }]}>
-    {fotoProvisional && (
-      <div class="paisaje">
-        <Image src={fotoProvisional} alt="" widths={[768, fotoProvisional.width]}
-          sizes="(max-width: 50rem) 752px, (min-width: 74rem) 70rem, 94vw" format="webp" quality={82} />
+  <div class="interior">
+    <div class="lectura">
+      <h2 id="titulo-ubicacion">Cómo llegar</h2>
+      {(direccion || localidad) && (
+        <p class="direccion"><span class="cinta">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <span>{direccion?.valor ?? localidad?.valor}</span>
+        </span></p>
+      )}
+      {indicaciones && <p class="indicaciones">{indicaciones.valor}</p>}
+    </div>
+    {(srcMapa || hrefMapa) && (
+      <div class="cartografia">
+        {srcMapa ? (
+          <>
+            <div class="marco">
+              <iframe src={srcMapa} width="600" height="450" allowfullscreen loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin" title="Ubicación de Parador El Camello en Google Maps"></iframe>
+            </div>
+            {hrefMapa && <noscript><a href={hrefMapa}>Abrir en Google Maps</a></noscript>}
+          </>
+        ) : <a href={hrefMapa}>Abrir en Google Maps</a>}
       </div>
     )}
-    <div class="ubicacion-texto">
-      <h2 id="titulo-ubicacion">Cómo llegar</h2>
-      {localidad && <p>{localidad.valor}</p>}
-      {(direccion || indicaciones) && (
-        <dl>
-          {direccion && (
-            <div>
-              <dt>Dirección</dt>
-              <dd>{direccion.valor}</dd>
-            </div>
-          )}
-          {indicaciones && (
-            <div>
-              <dt>Indicaciones</dt>
-              <dd>{indicaciones.valor}</dd>
-            </div>
-          )}
-        </dl>
-      )}
-      {hrefMapa && (
-        <a class="accion-principal" href={hrefMapa}>Abrir en Google Maps <span aria-hidden="true">↗</span></a>
-      )}
-    </div>
+    {traslado && (
+      <p class="traslado">
+        <!-- Lucide Icons (bus), licencia ISC: /iconos/lucide/LICENSE.txt.
+        Copyright (c) 2026 Lucide Icons and Contributors.
+        Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
+        <svg class="omnibus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/>
+          <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/>
+          <circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>
+        </svg>
+        <span>{traslado.valor.introduccion} <strong>{traslado.valor.enfasis}</strong> <span class="traslado-final">{traslado.valor.cierre}</span></span>
+      </p>
+    )}
   </div>
 </section>
 
 <style>
-  section { container-type: inline-size; }
-  .panoramica {
+  section {
     display: grid;
-    background: var(--tinta);
+    align-items: center;
+    min-block-size: 100svh;
+    padding: clamp(48px, 7vw, 104px) clamp(24px, 7.5vw, 108px);
     color: var(--superficie);
+    background: var(--energia) url('/fondos/papel-naranja.webp') center / cover;
   }
-  .con-paisaje { min-height: 415px; }
-  .paisaje, .ubicacion-texto { grid-area: 1 / 1; }
-  .paisaje { position: relative; }
-  .paisaje img, .paisaje::after {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .paisaje img {
-    object-fit: cover;
-    object-position: 56% 55%;
-  }
-  .paisaje::after {
-    content: '';
-    background: linear-gradient(90deg, rgb(19 27 22 / 89%), rgb(19 27 22 / 62%) 38%, transparent 76%);
-  }
-  .ubicacion-texto {
-    position: relative;
-    z-index: 1;
+  .interior {
     display: grid;
-    align-self: center;
-    justify-items: start;
-    padding: 46px clamp(24px, 5.6cqi, 58px);
+    grid-template-columns: minmax(288px, .88fr) minmax(0, 1.27fr);
+    /* Las dos filas flexibles centran la lectura y el traslado juntos frente al mapa. */
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(30px, 6vw, 110px);
+    inline-size: 100%;
+    max-inline-size: 1320px;
+    margin-inline: auto;
   }
+  .lectura { grid-area: 2 / 1; container-type: inline-size; }
   h2 {
     margin: 0;
-    max-width: 8.5ch;
-    font-size: clamp(46px, 8.2cqi, 88px);
-    line-height: .92;
-    letter-spacing: -.059em;
-    text-wrap: balance;
+    font-size: 18cqi;
+    line-height: .94;
+    letter-spacing: -.06em;
+    white-space: nowrap;
   }
-  p {
-    margin: 16px 0 0;
-    font-size: clamp(17px, 2.25cqi, 24px);
-    line-height: 1.25;
-    font-weight: 500;
+  .direccion {
+    max-inline-size: none;
+    margin: clamp(25px, 3.1vw, 46px) 0 0;
+    font-size: clamp(12px, 4.2cqi, 21px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    white-space: nowrap;
   }
-  dl { display: grid; gap: .5rem; max-width: 30ch; margin: 1rem 0 0; }
-  dt { font-weight: 700; }
-  dd { margin: 0; }
-  .accion-principal {
-    gap: 13px;
-    margin-top: 26px;
-    min-height: 48px;
-    padding: 10px 17px;
-    border: 1px solid rgb(250 234 203 / 72%);
-    font-size: 15px;
-    font-weight: 700;
-    text-decoration: none;
+  .cinta { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 6px; }
+  .cinta::before {
+    content: '';
+    position: absolute;
+    inset: -6px -8px;
+    z-index: -1;
+    background: var(--accion);
+    clip-path: polygon(.5% 5%, 30% 1%, 67% 4%, 99% 0, 100% 94%, 71% 100%, 35% 96%, 0 100%);
   }
-  .accion-principal:hover { text-decoration: underline; text-underline-offset: .18em; }
-  .accion-principal:focus-visible { outline-color: var(--superficie); }
+  .cinta svg { flex: none; inline-size: 16px; block-size: 16px; }
+  .indicaciones { margin: 1rem 0 0; }
+  .cartografia { grid-area: 1 / 2 / -1; align-self: center; }
+  .cartografia a { display: inline-block; margin-block-start: .75rem; color: inherit; }
+  .marco {
+    position: relative;
+    isolation: isolate;
+    padding: 20px;
+    filter: drop-shadow(2px 4px 3px rgb(56 28 12 / 20%));
+  }
+  .marco::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--superficie);
+    clip-path: polygon(.4% 1%, 24% .3%, 52% .7%, 78% .1%, 99.5% .8%, 99.8% 25%, 99.4% 51%, 99.9% 76%, 99.5% 99.3%, 75% 99.8%, 49% 99.4%, 23% 99.9%, .3% 99.2%, .6% 75%, .1% 48%);
+  }
+  iframe {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(385px, 32.5vw, 535px);
+    border: 0;
+    background: var(--superficie);
+    box-shadow: 0 0 0 2px var(--accion);
+  }
+  iframe:focus-visible { outline: 2px solid var(--tinta); outline-offset: 5px; }
+  .traslado {
+    grid-area: 3 / 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-inline-size: 32ch;
+    margin: clamp(22px, 2.5vw, 38px) 0 0;
+    padding-block-start: 17px;
+    border-block-start: 1px solid rgb(250 234 203 / 55%);
+    font-size: clamp(1rem, 1.42vw, 1.25rem);
+    line-height: 1.48;
+  }
+  .omnibus {
+    flex: none;
+    inline-size: 48px;
+    block-size: 48px;
+    padding: 10px;
+    border-radius: 50%;
+    color: var(--accion);
+    background: var(--superficie);
+  }
+  .traslado strong { font-size: 1.16em; font-weight: 700; }
+  .traslado-final { opacity: .82; }
 
-  @container (max-width: 620px) {
-    .con-paisaje { min-height: 423px; }
-    .ubicacion-texto { align-self: end; padding: 30px clamp(18px, 6.4cqi, 32px); }
-    h2 { max-width: none; font-size: clamp(44px, 13.8cqi, 58px); }
-    p { margin-top: 12px; }
-    .accion-principal { margin-top: 19px; }
-    .paisaje::after {
-      background: linear-gradient(0deg, rgb(19 27 22 / 97%), rgb(19 27 22 / 73%) 44%, transparent 82%);
-    }
+  @media (max-width: 800px) {
+    section { padding: clamp(36px, 9vw, 60px) clamp(20px, 5.65vw, 46px); text-align: center; }
+    .interior { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .lectura, .cartografia, .traslado { grid-area: auto; }
+    .indicaciones { margin-inline: auto; }
+    .cartografia { margin-block-start: 27px; }
+    .marco { padding: 15px; }
+    iframe { block-size: clamp(318px, 85vw, 470px); }
+    .traslado { flex-direction: column; gap: 9px; margin: 27px auto 0; }
   }
 </style>

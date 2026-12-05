@@ -1,6 +1,35 @@
 # Herramientas MCP del proyecto
 
-La configuración portable vive en `.codex/config.toml`, dentro de la raíz de este repositorio (`web`). Codex la carga para proyectos confiables. La configuración global y su Context7 existente se conservan. Para el chat abierto desde la carpeta contenedora `ElCamello/`, se agregó con autorización de Franco un archivo local `../.codex/config.toml` que contiene únicamente Stitch; ese archivo está fuera del repositorio.
+La configuración depende del cliente. **OpenCode** usa `opencode.json` en `web/` y una copia local adaptada en `../opencode.json` para abrir desde la carpeta contenedora. **Codex** conserva `.codex/config.toml` en el repositorio y el archivo local `../.codex/config.toml`, que contiene únicamente Stitch. Los archivos contenedores están fuera de Git. No se presume que las conexiones de un cliente estén disponibles en otro.
+
+## OpenCode — Chrome DevTools conectado el 04/12/2026
+
+Se reutilizan el lanzador existente `.codex/chrome-devtools.mjs`, el paquete y el Chrome portable descritos debajo, sin instalar dependencias ni modificar configuración global. Aunque el lanzador esté bajo `.codex/`, es un proceso Node compartido por ambos clientes.
+
+| Inicio de OpenCode | Configuración | Comando de Chrome DevTools |
+| --- | --- | --- |
+| `ElCamello/` | `ElCamello/opencode.json`, local fuera de Git | `node web/.codex/chrome-devtools.mjs` |
+| `ElCamello/web/` | `web/opencode.json`, versionable | `node .codex/chrome-devtools.mjs` |
+
+Ambas entradas usan `type: local`, `cwd: .`, `enabled: true` y `timeout: 60000`. El `cwd` se resuelve desde la carpeta de trabajo de cada inicio. El lanzador resuelve sus recursos desde su propia ubicación y mantiene Chrome headless, aislado y separado del perfil personal.
+
+El lanzador declara `web/` y `../outputs/` como raíces de archivos mediante `--filesystemRoot`. La primera prueba de captura falló con `Access denied` porque `outputs/` no estaba habilitado; tras agregar esas raíces, las capturas se guardan fuera del repositorio. No se habilita acceso irrestricto. Se requiere conservar `../outputs/` además del runtime externo.
+
+Verificaciones realizadas:
+
+- `opencode --version`: `1.18.35`. Se contrastó la configuración con documentación de esa versión, el esquema oficial y la validación real del CLI.
+- `opencode mcp list` desde **ambas carpetas**: una entrada `chrome-devtools` conectada, junto a Context7 y Engram heredados. Se repitió tras ajustar el lanzador.
+- Conexión MCP directa: inicialización, **33 herramientas**, `list_pages` y apertura del sitio local `Parador El Camello` correctas.
+- Capturas reales con `take_screenshot` en **1440×900** y **390×844 con emulación móvil/táctil**. Se comprobaron tres papeles centrados y ausencia de desbordamiento horizontal; las imágenes fueron inspeccionadas. Evidencias en `../outputs/devtools-opencode-1440.png` y `../outputs/devtools-opencode-390.png`. Esta es una comprobación de la integración de navegador, no una nueva ronda de diseño.
+- Pruebas del lanzador en `../tmp/herramientas-MCP/launcher.test.mjs`: base 2/2, caso nuevo de raíces en RED antes del ajuste y 3/3 en GREEN después. Verificación MCP/capturas en `../tmp/herramientas-MCP/verificar-opencode-devtools.mjs`; ambas herramientas son temporales externas al repo.
+
+**Cerrar y volver a abrir OpenCode** para cargar esta configuración en el agente. El CLI y las llamadas directas ya comprobaron conexión y navegador; eso no incorpora retroactivamente herramientas nativas a la conversación que estaba abierta. Tras reiniciar, comprobar el catálogo de herramientas del nuevo turno.
+
+**Playwright MCP no fue seleccionado ni instalado.** Se usa Playwright mediante la CLI local y scripts Node que importan su API desde el runtime externo. Esas vías no necesitan un servidor Playwright MCP. Ver [Playwright local](playwright-cli-local.md).
+
+## Configuración e historial de Codex
+
+La tabla y las comprobaciones siguientes corresponden a la preparación previa para Codex; no acreditan disponibilidad nativa en OpenCode.
 
 | Servidor | Uso acordado | Estado |
 | --- | --- | --- |
@@ -17,7 +46,7 @@ Se conecta directamente por HTTP a `https://mcp.docs.astro.build/mcp`. Es remoto
 
 Se usa `chrome-devtools-mcp@1.13.0`, Node.js LTS y Chrome for Testing `158.0.8127.36` para Windows x64. El lanzador `.codex/chrome-devtools.mjs` resuelve las rutas relativas a este repositorio y lee la entrada oficial del paquete instalado. No contiene rutas de usuario absolutas ni descarga paquetes durante el arranque.
 
-Las dependencias y el navegador portátil están fuera del repositorio, en `../tmp/herramientas-MCP/`. El lanzador requiere conservar esta disposición: carpeta padre con `web/` y `tmp/herramientas-MCP/`. Se ejecuta con `--headless`, `--isolated`, `--no-usage-statistics` y `--no-performance-crux`. También se desactivan las comprobaciones periódicas de actualizaciones del MCP. El perfil es temporal y separado de los perfiles personales. No se conecta a sesiones de Chrome existentes.
+Las dependencias y el navegador portátil están fuera del repositorio, en `../tmp/herramientas-MCP/`. El lanzador requiere conservar esta disposición: carpeta padre con `web/`, `outputs/` y `tmp/herramientas-MCP/`. Se ejecuta con `--headless`, `--isolated`, `--no-usage-statistics` y `--no-performance-crux`, y declara las raíces de archivos `web/` y `outputs/`. También se desactivan las comprobaciones periódicas de actualizaciones del MCP. El perfil es temporal y separado de los perfiles personales. No se conecta a sesiones de Chrome existentes.
 
 ### Preparar otro equipo Windows
 
@@ -108,6 +137,7 @@ Los servidores nuevos no se incorporan retroactivamente a las herramientas de un
 
 ## Fuentes oficiales
 
+- [MCP en OpenCode](https://opencode.ai/docs/mcp-servers/), [documentación de la versión 1.18.35](https://github.com/anomalyco/opencode/blob/v1.18.35/packages/web/src/content/docs/mcp-servers.mdx) y [esquema de configuración](https://opencode.ai/config.json).
 - [MCP en Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) y [referencia de configuración](https://learn.chatgpt.com/docs/config-file/config-reference).
 - [Astro: trabajar con herramientas de IA](https://docs.astro.build/en/guides/build-with-ai/).
 - [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp), [configuración de clientes](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md) y [referencia de herramientas](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md).

@@ -36,7 +36,7 @@ Este registro separa lo que falta decidir de lo ya aprobado. Un pendiente de con
 | PA-05 | Alta | Precisar incluidos, extras, horarios, capacidades y condiciones por propuesta. | Publicación de información comercial; puede llegar durante desarrollo. | Dueña valida, con apoyo comercial. |
 | PA-06 | Alta | Decidir si se publican precios y bajo qué condiciones. | Presentación comercial final de propuestas. | Dueña y responsables comerciales; Franco lo implementa. |
 | PA-07 | Alta | Identificar personas y eventos de las fotos de propuestas. Elegir, identificar y autorizar el retrato de la dueña y la imagen familiar para Nosotros. | Selección audiovisual y afirmaciones de contexto. | Dueña identifica y aprueba, Franco selecciona y prepara los archivos. |
-| PA-08 | Alta | Verificar el número informado en C-05 y aprobar los seis mensajes. Confirmar la dirección escrita, las indicaciones y el acceso físico desde el enlace de Maps entregado por Franco en C-08. | Contacto y ubicación antes de publicar. | Dueña y responsable comercial confirman datos y recorrido, Franco verifica enlaces. |
+| PA-08 | Alta | Verificar el número informado en C-05 y aprobar los seis mensajes. Confirmar las indicaciones y el acceso físico desde el enlace de Maps entregado por Franco en C-08. | Contacto y ubicación antes de publicar. | Dueña y responsable comercial confirman datos y recorrido, Franco verifica enlaces. |
 | PA-09 | Media | Revisar los textos de presentación, historia familiar y preguntas generales y de cada propuesta. Confirmar exclusividad, tamaño del grupo y consulta de fecha. | Versión predefinitiva y lista para confirmar en C-16. | Franco redacta, dueña confirma. |
 | PA-10 | Media | Precisar personal calificado, condiciones de actividades, temporada de pileta y modalidad del pernocte a consulta. | Publicación de las afirmaciones sobre servicios. | Dueña. |
 | PA-12 | Media | Definir dominio final, accesos y configuración de alojamiento y publicación. | Despliegue e indexación; verificar límites y condiciones vigentes. | Cliente gestiona dominio; Franco configura lo acordado. |
@@ -47,7 +47,7 @@ Este registro separa lo que falta decidir de lo ya aprobado. Un pendiente de con
 
 ### PA-08 — Enlace directo de Maps
 
-Franco aprobó en C-08 el enlace «Cómo llegar» y compartió la [URL oficial para el sitio](https://maps.app.goo.gl/UcHsSwvudnN9VFFT9). La comprobación técnica confirmó su redirección a la ficha «Parador el camello». La dueña o el responsable comercial verificará la entrada física y el itinerario junto con la dirección y las indicaciones.
+Franco aprobó en C-08 el enlace «Cómo llegar» y compartió la [URL oficial para el sitio](https://maps.app.goo.gl/UcHsSwvudnN9VFFT9). La comprobación técnica confirmó su redirección a la ficha «Parador el camello». En C-17 confirmó la dirección escrita «Ruta Panamericana 5507, Cacheuta, Mendoza». La dueña o el responsable comercial verificará la entrada física y el itinerario; las indicaciones siguen pendientes.
 
 ### PA-11 — Versiones y comandos de la base
 

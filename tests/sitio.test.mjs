@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { cargar, cerrar, compilar, levantar, raiz } from './soporte/astro.mjs';
 import { crearFixturePropuestas, numeroFixture, mensajeFixture, slugFixture, correoFixture } from './soporte/fixture-propuestas.mjs';
+import { leerUbicacion } from '../src/data/informacion-practica.ts';
 
 const lemaEnRevision = 'Encuentros en la montaña. A tu manera';
 const frasesEnRevision = [
@@ -14,6 +15,24 @@ const frasesEnRevision = [
 
 function canalesRenderizados(html) {
   return Array.from(html.matchAll(/<(?<elemento>a|button)\b(?<atributos>[^>]*\bdata-canal="(?<canal>[^"]+)"[^>]*)>/g), coincidencia => coincidencia.groups);
+}
+
+function comprobarMapa(html) {
+  const seccion = html.match(/<section\b[^>]*id="ubicacion"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(seccion, /aria-labelledby="titulo-ubicacion"/);
+  const titulo = seccion.match(/<h2\b[^>]*id="titulo-ubicacion"[^>]*>Cómo llegar<\/h2>/)?.[0];
+  const direccion = leerUbicacion().direccion.valor;
+  const mapas = seccion.match(/<iframe\b[^>]*>/g) ?? [];
+  assert.equal(mapas.length, 1);
+  const [mapa] = mapas;
+  assert.equal(mapa.match(/\bsrc="([^"]+)"/)?.[1], leerUbicacion().srcMapa);
+  assert.match(mapa, /title="Ubicación de Parador El Camello en Google Maps"/);
+  assert.match(mapa, /loading="lazy"/);
+  assert.match(mapa, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.ok(titulo && seccion.indexOf(titulo) < seccion.indexOf(direccion) && seccion.indexOf(direccion) < seccion.indexOf(mapa));
+  assert.doesNotMatch(seccion.replace(/<noscript>.*?<\/noscript>/s, ''), /href="https:\/\/maps\.app\.goo\.gl|c15-ubicacion-paisaje/);
+  assert.match(seccion, /<noscript>.*?href="https:\/\/maps\.app\.goo\.gl\/UcHsSwvudnN9VFFT9"/s);
+  return seccion;
 }
 
 const desarrollo = levantar('dev');
@@ -184,12 +203,10 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   assert.ok(retrato);
   assert.equal((await cargar(base, retrato.replaceAll('&amp;', '&'))).status, 200);
 
-  const ubicacion = html.slice(html.indexOf('id="ubicacion"'), html.indexOf('id="preguntas-frecuentes"'));
-  assert.match(ubicacion, /<h2\b[^>]*>Cómo llegar<\/h2>/);
-  assert.match(ubicacion, /href="https:\/\/maps\.app\.goo\.gl\/UcHsSwvudnN9VFFT9"[^>]*>\s*Abrir en Google Maps/);
-  const paisaje = ubicacion.match(/<img\b[^>]*\bsrc="([^"]*c15-ubicacion-paisaje[^"]*)"/)?.[1];
-  assert.ok(paisaje);
-  assert.equal((await cargar(base, paisaje.replaceAll('&amp;', '&'))).status, 200);
+  const ubicacion = comprobarMapa(html);
+  const traslado = ubicacion.match(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?<strong\b[^>]*>traslado de ida y vuelta<\/strong>[\s\S]*?<\/p>/g) ?? [];
+  assert.equal(traslado.length, 1);
+  assert.ok(ubicacion.indexOf(traslado[0]) > ubicacion.indexOf('</iframe>'));
 
   const preguntas = html.slice(html.indexOf('id="preguntas-frecuentes"'), html.indexOf('id="consulta"'));
   assert.match(preguntas, /<h2\b[^>]*>Preguntas Frecuentes<\/h2>/);
@@ -281,7 +298,7 @@ test('el build público reúne los bloques disponibles y protege los borradores'
   assert.match(presentacion, /<h1\b[^>]*>Un lugar para compartir la montaña<\/h1>/);
   assert.match(presentacion, /Exclusividad/);
   for (const texto of [lemaEnRevision, ...frasesEnRevision]) assert.ok(!presentacion.includes(texto), texto);
-  assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/UcHsSwvudnN9VFFT9"[^>]*>\s*Abrir en Google Maps/);
+  assert.doesNotMatch(comprobarMapa(html), /traslado de ida y vuelta/);
   assert.deepEqual(canalesRenderizados(html).map(({ canal }) => canal), ['instagram']);
   const pie = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(pie);
@@ -302,6 +319,8 @@ test('un build con datos aprobados conecta la principal, la ficha pública y su 
     compilar(fixture.raizFixture);
     const dist = join(fixture.raizFixture, 'dist');
     const inicio = readFileSync(join(dist, 'index.html'), 'utf8');
+    const ubicacion = comprobarMapa(inicio);
+    assert.match(ubicacion, /<\/iframe>[\s\S]*Texto aprobado de prueba\s*<strong\b[^>]*>traslado confirmado<\/strong>\s*<span\b[^>]*>para el grupo de prueba<\/span>/);
     const ficha = readFileSync(join(dist, 'propuestas', slugFixture, 'index.html'), 'utf8');
     const cumple = readFileSync(join(dist, 'cumpleanos', 'index.html'), 'utf8');
     assert.ok(inicio.includes(`href="/propuestas/${slugFixture}/"`));

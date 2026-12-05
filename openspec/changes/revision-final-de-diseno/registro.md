@@ -677,3 +677,67 @@ Franco autorizó guardar el avance actual y preparar la continuidad desde OpenCo
 Se conserva la rama `feature/change_17` y C-17 permanece en curso. El punto de control incluye la implementación aprobada, sus recursos, licencias, pruebas y documentación acumuladas. No se archiva el change ni se integra a main; el traspaso no supone publicar la web. La portada y la revisión editorial final mantienen sus pendientes.
 
 Verificación previa al commit: `npm run verify` pasó 68/68, con cero errores, advertencias o hints de Astro y ambos builds correctos. La primera ejecución restringida pasó tipos y builds, pero tres pruebas de desarrollo no pudieron conectarse a localhost por EACCES; se repitió con acceso al servidor local y pasó completa. La revisión de formato del contenido preparado detectó espacios finales en el bundle externo Paper Shaders y la licencia original de Bree Serif: se conservan esos recursos sin alterar. Se retiró una línea vacía final sobrante de una prueba propia. No se añadieron pruebas para esta actualización documental ni se repitió la revisión visual, ya que no cambia la interfaz. El commit guarda el punto de control; no incluye push ni merge.
+
+#### Nosotros cerrado visualmente en escritorio y móvil — 04/12/2026
+
+Franco confirmó: «Doy por cerrada la sección Nosotros en mobile y desktop». Se da por terminada la revisión visual de esta sección con la implementación existente: pórtico e iluminación cálida, retrato corto, tres papeles prácticamente blancos, textos centrados y borde rasgado suavizado; B ajustada es la composición móvil definitiva. No se modifica el código ni se extienden estas decisiones a otra sección.
+
+Se actualizan la guía visual, el README y la secuencia vigente de CHANGES. La guía aclara el carácter histórico de las exploraciones móviles y corrige las referencias que aún presentaban rutas de comparación como disponibles. Se conservan los antecedentes y las capturas. El cierre visual no aprueba los datos comerciales o medios provisionales, no publica la web y no cierra C-17, que sigue en curso en `feature/change_17`.
+
+#### Chrome DevTools MCP en OpenCode y aclaración de Playwright — 04/12/2026
+
+A pedido de Franco se agrega `web/opencode.json` y la configuración local adaptada `../opencode.json`, fuera de Git, reutilizando `.codex/chrome-devtools.mjs` y los recursos externos existentes. No se instalan dependencias ni se modifica configuración global. `opencode mcp list` confirma Chrome DevTools conectado desde ambas raíces, junto a Context7 y Engram. La conexión directa confirma inicialización, 33 herramientas y navegador operativo.
+
+La primera captura real fue bloqueada porque `outputs/` no estaba entre las raíces de archivos. El lanzador ahora declara exclusivamente `web/` y `../outputs/` como raíces adicionales, conservando el aislamiento y sin acceso irrestricto. Base del lanzador 2/2; nueva prueba de raíces en RED y luego 3/3 GREEN. Se verificaron el sitio y las capturas mediante llamadas MCP en 1440×900 y 390×844 con emulación móvil/táctil: tres papeles centrados y sin desbordes horizontales. Imágenes inspeccionadas en `../outputs/devtools-opencode-{1440,390}.png`. Esta comprobación acredita la conexión y la captura; no cambia ni reabre el diseño aprobado de Nosotros.
+
+Playwright MCP no fue seleccionado: la CLI y los scripts Node que importan Playwright desde `../tmp/herramientas-Playwright/node_modules/playwright` sí se han usado para QA y previews. Se actualizan las guías de herramientas y el README con esta distinción y las rutas de configuración de OpenCode. Las herramientas nativas nuevas requieren reiniciar OpenCode y comprobar su exposición en el nuevo turno. No se repite `npm run verify` porque la aplicación no cambia; la integración del lanzador se verifica con sus pruebas y las llamadas reales al navegador. Sin commit, push, merge ni archivo de C-17.
+
+#### Ubicación · preview A en iteración — 04/12/2026
+
+Franco confirmó la dirección escrita «Ruta Panamericana 5507, Cacheuta, Mendoza»; se actualizó el catálogo. Las indicaciones y la verificación del acceso físico permanecen pendientes. La preview A, aislada en `../outputs/ubicacion/a.html` y su CSS compartido fuera del repositorio web, presenta papel naranja y mapa enmarcado, dirección y texto a la izquierda en escritorio y textos centrados en móvil. Se quitó el botón externo duplicado y se conservó intacto el mapa interactivo con sus controles. Esta dirección visual sigue en iteración y **no se aplicó a la principal**; no implica aprobación visual ni cierre de C-17.
+
+Se ajustaron las expectativas existentes que suponían la dirección pendiente: `node --test tests/informacion.test.mjs tests/contenido.test.mjs` pasó 21/21. La preview se comprobó en 1440×900, 390×844 y 320×568: dirección exacta, sin botón externo, todos los textos centrados en móvil, mapa a la derecha en escritorio y sin desbordes horizontales. Capturas inspeccionadas en `../outputs/ubicacion/a-iteracion-{1440,390}.png`, conservando las primeras comparaciones. `git diff --check` sin errores. Sin commit, push ni merge.
+
+#### Ubicación · ajuste de preview A
+
+Franco eligió el marco de papel para la preview y pidió hacerlo más grueso, agrandar el título y reducir la dirección para mantener ambos textos en una línea. La preview usa papel por defecto, con relleno de 24 px en escritorio y 18 px en móvil; las otras consultas históricas se conservan. Se comprobó la geometría real del texto y el marco en 1440, 1920, 390, 320, 800 y 801 px. Capturas nuevas: `../outputs/ubicacion/a-papel-grueso-{1440,390}.png`. No se aplicó a la principal; Ubicación y C-17 siguen en revisión.
+
+#### Ubicación · comparación de contraste del papel
+
+Se redujo el marco de papel de la preview A a 20 px en escritorio y 15 px en móvil. Para distinguirlo del mapa claro se prepararon tres comparaciones con idéntica geometría: crema con filo interior petróleo, papel petróleo y papel naranja con filo tostado. Las láminas de escritorio y móvil están en `../outputs/ubicacion/contraste/`. El crema sin filo sigue por defecto; la elección de contraste y color está pendiente. No se aplicó a la principal.
+
+Chromium verificó las tres variantes y el default en 1440 × 900, 390 × 844, 320 × 568 y 801 × 900: mapa cargado, geometría idéntica, grosor, título y dirección en una línea sin desborde y centrado móvil. Se capturaron las tres comparaciones; queda pendiente su revisión visual. No se ejecutó `npm run verify` porque no cambió la aplicación.
+
+#### Ubicación · filo aprobado y comparación de dirección — 04/12/2026
+
+Franco aprobó el marco crema con filo petróleo como predeterminado de la preview A, manteniendo los 20 px en escritorio y 15 px en móvil. Se preservan las consultas históricas. La dirección confirmada incorpora un pin y se proponen tres tratamientos aún sin elección: sin fondo, etiqueta de papel crema y cinta petróleo. El default usa pin sin fondo como base de comparación. Láminas en `../outputs/ubicacion/direccion/`; no se aplicó a la principal ni se cambió el párrafo de traslado.
+
+Chromium verificó las tres variantes y el default en 1440 × 900, 390 × 844, 320 × 568 y 801 × 900: dirección exacta en una línea, pin, centrado móvil, ausencia de desborde, marco y geometría iguales entre variantes; la consulta histórica combinada también funciona. A 320 px, texto de 12 px y grupo de 273,52 px. El título conserva sus reglas. El mapa cargó en la comprobación; la revisión visual de las láminas y C-17 siguen pendientes. No se ejecutó `npm run verify` porque no cambió la aplicación.
+
+#### Ubicación · cinta aprobada y orden móvil — 04/12/2026
+
+Franco eligió la cinta petróleo con pin para la dirección predeterminada de la preview A. En celular el orden visual pasa a título, dirección, mapa y párrafo, centrando los textos; en escritorio el párrafo permanece bajo la dirección, a la izquierda del mapa. El borrador dice «En todas nuestras propuestas ofrecemos como opcional traslado de ida y vuelta para tu grupo». Se conserva el marco aprobado y las consultas históricas. La preview sigue en iteración, sin aplicar a la principal; Ubicación y C-17 permanecen abiertos.
+
+Chromium comprobó el mapa cargado y la composición en 1440 × 900, 390 × 844, 320 × 568 y 801 × 900: título y dirección en una línea con sus escalas, pin, marco de 20/15 px, texto exacto y sin desborde; en móvil el párrafo queda 27 px bajo el marco. La consulta histórica combinada sigue funcionando. Capturas nuevas: `../outputs/ubicacion/a-cinta-orden-{1440,390}.png`. No se ejecutó `npm run verify` porque no cambió la aplicación.
+
+#### Ubicación · selección pendiente del ícono — 04/12/2026
+
+Franco eligió el párrafo de la opción 2 con ícono y pidió combinarlo con el énfasis de la opción A: «traslado de ida y vuelta» en 1,16 em y peso 700. En escritorio el ícono debe centrarse verticalmente respecto del bloque de texto, no de la línea superior; en móvil, centrarse sobre el párrafo después del mapa. Pidió ver tres íconos encontrados antes de aplicar el tratamiento: bus-front, bus y van de Lucide Icons, gratuitos bajo licencia ISC; son alternativas gráficas, no vehículos confirmados. Comparación: `../outputs/ubicacion/iconos/iconos-comparacion.png`; fuentes y licencia en el mismo directorio. No se modificaron la preview base ni la aplicación; la elección del ícono y aplicación están pendientes.
+
+#### Ubicación · ómnibus lateral aplicado en preview — 04/12/2026
+
+Franco eligió el ómnibus lateral Lucide; se aplicó únicamente en la preview A la opción 2 combinada con el énfasis A, conservando el texto, la cinta, el marco y las comparaciones históricas. La licencia ISC acompaña el ícono. La aplicación principal no cambió; Ubicación y C-17 siguen abiertos.
+
+QA en 1440 × 900, 390 × 844, 320 × 568 y 801 × 900: SVG cotejado con el original, texto y énfasis, dirección y título en una línea, orden, marco, ausencia de desborde y consultas históricas. La diferencia de centros entre ícono y bloque de texto fue 0 px en 1440 y 0,0078 px en 801. Capturas: `../outputs/ubicacion/a-omnibus-1440.png` y `../outputs/ubicacion/a-omnibus-390.png`. No se ejecutó `npm run verify` porque no cambió la aplicación.
+
+#### Ubicación · diseño aprobado integrado en la principal — 05/12/2026
+
+Franco autorizó aplicar toda la sección en la principal y eligió la combinación final exacta: **ómnibus petróleo sobre círculo crema**. Se actualizó también el predeterminado de la preview A, conservando sus consultas y capturas históricas. `src/components/Ubicacion.astro` reemplaza el paisaje por papel naranja, conserva el título en una línea y la dirección confirmada sobre cinta petróleo con pin, y añade el mapa oficial navegable con marco crema irregular de 20/15 px y filo interior petróleo de 2 px. No hay botón externo duplicado en el estado normal; se conserva una alternativa sin JavaScript.
+
+El párrafo mantiene «En todas nuestras propuestas ofrecemos como opcional traslado de ida y vuelta para tu grupo», el énfasis de la opción A y el centrado del ícono respecto del texto en escritorio. En móvil el orden es título, dirección, mapa y párrafo, ahora también en el DOM, sin duplicaciones ni JavaScript de layout. El ícono usa el SVG lateral de Lucide con dibujo de 28 px dentro del círculo de 48 px; licencia en `public/iconos/lucide/LICENSE.txt`.
+
+Los datos siguen centralizados: el embed confirmado debe corresponder al enlace confirmado de Maps; el texto del traslado es provisional con origen de C-17 y confirmación comercial pendiente. El lector público lo omite hasta su aprobación, mientras el desarrollo y el fixture confirmado permiten comprobar el diseño completo. Las pruebas cubren la vinculación del embed, la lectura editorial independiente y la integración en desarrollo y ambos builds. No se añadieron dependencias ni se modificó el diseño de otras secciones.
+
+Verificación final ejecutada: `npm run verify`, **70/70 pruebas** y 72 archivos Astro revisados con **cero errores, advertencias o hints**, incluidos el build público y el fixture aprobado. La ejecución que terminó no permite acreditar una verificación baseline anterior a los cambios; no se declara como realizada. El script acotado `../tmp/ubicacion-cierre-rapido.cjs` comprobó la principal en 1440×900, 390×844, 320×568 y 801×900: título y dirección en una línea, colores exactos del ícono/círculo, grosor del marco, orden visual y semántico, texto íntegro y ausencia de desbordamiento horizontal. La diferencia de centrado fue 0 px en escritorio estándar y 0,0078 px a 801 px. Google Maps cargó en las dos capturas reales, inspeccionadas en `../outputs/ubicacion/principal-{1440,390}.png`.
+
+Se completó la verificación en pasos acotados después de dos delegaciones interrumpidas por demora; no se atribuyen resultados de pruebas o interacciones al trabajo interrumpido. C-17 sigue abierto. Sin commit, push, merge ni archivo del change.

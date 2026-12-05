@@ -15,7 +15,12 @@ export function buildLaunch(root = repositoryRoot) {
   if (metadata.version !== '1.13.0') throw new Error(`Se requiere chrome-devtools-mcp@1.13.0. ${bootstrapMessage}`);
   return {
     script: resolve(packageDirectory, metadata.bin['chrome-devtools-mcp']),
-    args: ['--headless', '--isolated', '--no-usage-statistics', '--no-performance-crux', `--executablePath=${browser}`],
+    args: [
+      '--headless', '--isolated', '--no-usage-statistics', '--no-performance-crux',
+      `--executablePath=${browser}`,
+      `--filesystemRoot=${root}`,
+      `--filesystemRoot=${resolve(root, '../outputs')}`,
+    ],
   };
 }
 

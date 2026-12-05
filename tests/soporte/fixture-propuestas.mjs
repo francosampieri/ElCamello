@@ -34,6 +34,7 @@ Object.assign(contacto.unidades, {
   whatsapp: confirmado(${JSON.stringify(numeroFixture)}, 'Fixture'),
   mensajeGeneral: confirmado(${JSON.stringify(mensajeFixture)}, 'Fixture'),
   correo: confirmado(${JSON.stringify(correoFixture)}, 'Fixture'),
+  traslado: confirmado({ introduccion: 'Texto aprobado de prueba', enfasis: 'traslado confirmado', cierre: 'para el grupo de prueba' }, 'Fixture'),
 });
 identidad.unidades.historia = confirmado('Historia familiar aprobada de prueba', 'Fixture');
 `);

@@ -3,6 +3,7 @@ import type { Unidad } from './editorial.ts';
 
 const validarContacto = { responsable: 'La dueña y el responsable comercial' };
 const textoElegidoC16 = { ...origenComercial, fuente: 'Texto elegido por Franco durante C-16' };
+const puntoGoogleMaps = 'https://maps.app.goo.gl/UcHsSwvudnN9VFFT9';
 
 export const identidad = {
   id: 'el-camello',
@@ -37,6 +38,8 @@ export const contacto: {
     direccion: Unidad<string>;
     indicaciones: Unidad<string>;
     enlaceMapa: Unidad<string>;
+    mapaEmbebido: Unidad<{ hrefMapa: string; src: string }>;
+    traslado: Unidad<{ introduccion: string; enfasis: string; cierre: string }>;
   };
 } = {
   id: 'canales',
@@ -49,9 +52,21 @@ export const contacto: {
     mensajePersonalizado: provisional('¡Hola! Quisiera armar una propuesta a medida para mi grupo. ¿Podemos conversar sobre la fecha y las actividades?', 'Revisar con la dueña antes de habilitar el enlace.', validarContacto),
     correo: pendiente('Confirmar la dirección de Gmail del parador para el bloque Contacto.', validarContacto),
     instagram: confirmado('https://www.instagram.com/parador_elcamello/', 'Perfil compartido por Franco en el chat del proyecto'),
-    direccion: pendiente('Confirmar la dirección escrita del predio.', validarContacto),
+    direccion: confirmado('Ruta Panamericana 5507, Cacheuta, Mendoza', 'Confirmación explícita de Franco durante C-17'),
     indicaciones: pendiente('Confirmar las indicaciones para acceder al predio.', validarContacto),
-    enlaceMapa: confirmado('https://maps.app.goo.gl/UcHsSwvudnN9VFFT9', 'Enlace directo a Google Maps proporcionado por Franco durante C-08'),
+    enlaceMapa: confirmado(puntoGoogleMaps, 'Enlace directo a Google Maps proporcionado por Franco durante C-08'),
+    mapaEmbebido: confirmado({
+      hrefMapa: puntoGoogleMaps,
+      src: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3344.4435855858324!2d-69.0791757!3d-33.0447867!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967de74f541e956b%3A0x367b961742849bcd!2sParador%20el%20camello!5e0!3m2!1ses-419!2sar!4v1796402579377!5m2!1ses-419!2sar',
+    }, 'Embed oficial de Google Maps de la preview A de C-17, cotejado con el enlace confirmado'),
+    traslado: provisional({
+      introduccion: 'En todas nuestras propuestas ofrecemos como opcional',
+      enfasis: 'traslado de ida y vuelta',
+      cierre: 'para tu grupo',
+    }, 'Confirmar con la dueña la disponibilidad del traslado opcional de ida y vuelta para todas las propuestas.', {
+      ...origenComercial,
+      fuente: 'Texto elegido por Franco durante C-17 para el diseño de Ubicación',
+    }),
   },
 };
 
