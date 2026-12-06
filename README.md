@@ -11,7 +11,7 @@ npm run dev
 
 Abrí la raíz `/` en la dirección que indique Astro. Encontrás Presentación, El Parador, Propuestas, Nosotros, Ubicación, Preguntas frecuentes, Contacto y Galería. Las tres fichas se abren desde Propuestas y vuelven a ese bloque. «Ver todas las fotos» abre la galería a pantalla completa en `/galeria/`.
 
-La principal, las fichas y la galería tienen la base visual de C-15 y la revisión de contenido de C-16. **C-17 sigue en curso**. Franco dio por cerrada la revisión visual de **Nosotros en móvil y escritorio el 04/12/2026**. **Ubicación ya tiene aplicado el rediseño aprobado:** papel naranja, dirección sobre cinta petróleo, mapa navegable con marco crema y filo petróleo y ómnibus petróleo sobre círculo crema. Los textos y medios provisionales conservan sus pendientes editoriales; el párrafo de traslado se ve en desarrollo y espera confirmación comercial para publicarse. La portada audiovisual espera las tomas horizontales y verticales.
+La principal, las fichas y la galería tienen la base visual de C-15 y la revisión de contenido de C-16. **C-17 sigue en curso**. Franco dio por cerrada la revisión visual de **Nosotros, Ubicación y Preguntas frecuentes** en móvil y escritorio. Ubicación usa papel naranja, mapa navegable con marco crema y filo petróleo, dirección sobre cinta petróleo montada en el marco en escritorio y ómnibus naranja sobre círculo crema. Los textos y medios provisionales conservan sus pendientes editoriales; el párrafo de traslado se ve en desarrollo y espera confirmación comercial para publicarse. La portada audiovisual espera las tomas horizontales y verticales.
 
 ## Continuar el desarrollo
 

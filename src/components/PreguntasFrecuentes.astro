@@ -7,7 +7,21 @@ const variasCategorias = categorias.length > 1;
 
 {categorias.length > 0 && (
   <section id="preguntas-frecuentes" aria-labelledby="titulo-preguntas-frecuentes" tabindex="-1">
-    <h2 id="titulo-preguntas-frecuentes">Preguntas Frecuentes</h2>
+    <div class="papel">
+    <div class="cintas" aria-hidden="true">
+      <span class="cinta cinta-centro"></span>
+      <span class="cinta cinta-izquierda"></span>
+      <span class="cinta cinta-derecha"></span>
+    </div>
+    <div class="dibujos" aria-hidden="true">
+      <img class="dibujo montanas" src="/faq-dibujo-01-montanas.webp" alt="" loading="lazy" />
+      <img class="dibujo interrogacion" src="/faq-dibujo-02-signo-interrogacion.webp" alt="" loading="lazy" />
+      <img class="dibujo exclamacion" src="/faq-dibujo-03-signo-exclamacion.webp" alt="" loading="lazy" />
+      <img class="dibujo pelota" src="/faq-dibujo-04-volleyball.webp" alt="" loading="lazy" />
+      <img class="dibujo paleta" src="/faq-dibujo-05-paleta-pingpong.webp" alt="" loading="lazy" />
+    </div>
+    <div class="contenido">
+    <h2 id="titulo-preguntas-frecuentes"><span class="titulo-preguntas">Preguntas</span> <span class="titulo-frecuentes">Frecuentes</span></h2>
     {variasCategorias && (
       <div class="categorias" role="tablist" aria-label="Categorías de preguntas" hidden>
         {categorias.map(({ id, nombre }, indice) => (
@@ -32,6 +46,8 @@ const variasCategorias = categorias.length > 1;
         ))}
       </div>
     ))}
+    </div>
+    </div>
   </section>
 )}
 
@@ -40,6 +56,8 @@ const variasCategorias = categorias.length > 1;
     container-type: inline-size;
     padding-block: clamp(1.5rem, 4vw, 3rem) 2.25rem;
   }
+  .dibujos { display: block; }
+  .dibujo { position: absolute; z-index: 0; height: auto; }
   h2 {
     margin: 0 auto;
     font-size: clamp(2.375rem, 7.4cqi, 4.625rem);
@@ -62,12 +80,14 @@ const variasCategorias = categorias.length > 1;
     padding: .5rem clamp(.625rem, 2.65cqi, 1.375rem);
     border: 1px solid color-mix(in srgb, var(--accion) 50%, transparent);
     border-radius: 8px;
-    background: transparent;
+    background: #fff;
     color: var(--tinta);
     font: 700 .875rem/1.3 var(--fuente-lectura);
     white-space: nowrap;
     cursor: pointer;
+    transition: transform 160ms ease;
   }
+  @media (hover: hover) { .categoria:hover { transform: scale(1.04); } }
   .relleno {
     position: absolute;
     inset: -1px;
@@ -97,7 +117,8 @@ const variasCategorias = categorias.length > 1;
   }
   .pregunta[open]:not([data-cerrando]) { border-color: var(--accion); }
   summary {
-    display: flex;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 20px;
     align-items: center;
     justify-content: space-between;
     gap: .875rem;
@@ -132,10 +153,53 @@ const variasCategorias = categorias.length > 1;
   .respuesta { overflow: hidden; }
   .respuesta p {
     max-width: 59ch;
-    margin: 0;
+    margin: 0 auto;
     padding: 0 clamp(.8125rem, 2.1cqi, 1.3125rem) .9375rem;
     font-size: .9375rem;
     line-height: 1.48;
+    text-align: center;
+  }
+  summary > span:first-child { grid-column: 2; text-align: center; }
+  summary .signo { grid-column: 3; }
+    .papel { position: relative; isolation: isolate; }
+    .papel::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background-color: #fffaf6;
+      background-image: linear-gradient(to right, rgb(0 102 106 / 24%) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 102 106 / 24%) 1px, transparent 1px);
+      background-size: 32px 32px;
+      clip-path: polygon(.5% 1%, 5% .5%, 12% .8%, 18% .3%, 25% .7%, 33% .3%, 40% .8%, 48% .3%, 55% .6%, 63% .2%, 70% .6%, 78% .2%, 85% .5%, 92% .2%, 99.5% .4%, 99.8% 25%, 99.5% 51%, 99.8% 76%, 99.6% 99%, 92% 99.4%, 85% 99%, 77% 99.4%, 69% 99%, 62% 99.5%, 54% 99.1%, 47% 99.5%, 39% 99%, 31% 99.5%, 24% 99%, 16% 99.5%, 8% 99%, .5% 99.4%, .2% 75%, .5% 50%, .2% 25%);
+    }
+    .papel { filter: drop-shadow(1px 1px 1px rgb(78 50 30 / 12%)); }
+    .papel::after {
+      content: ''; position: absolute; z-index: -2; left: 1%; right: 1%; bottom: -19px; height: 55px;
+      background: radial-gradient(ellipse at 15% 65%, rgb(62 39 23 / 48%), transparent 58%), radial-gradient(ellipse at 85% 65%, rgb(62 39 23 / 48%), transparent 58%);
+      filter: blur(10px); pointer-events: none;
+    }
+    .cinta {
+      display: none; position: absolute; z-index: 3; width: 152px; height: 44px;
+      background: rgb(236 218 184 / 94%); border: 1px solid rgb(126 91 56 / 58%);
+      clip-path: polygon(1% 0, 99% 3%, 97% 20%, 100% 38%, 98% 61%, 100% 82%, 98% 100%, 1% 96%, 2% 75%, 0 55%, 2% 31%, 0 14%);
+      pointer-events: none;
+    }
+    .contenido { position: relative; z-index: 1; max-width: 1180px; margin: auto; }
+  @media (min-width: 801px) {
+    section { padding: 24px 2%; }
+    .papel { width: 90%; margin-inline: auto; padding: 64px 16% 80px; zoom: .9; }
+    .cinta-izquierda { display: block; left: -46px; top: 8px; rotate: -30deg; }
+    .cinta-derecha { display: block; right: -46px; top: 8px; rotate: 30deg; }
+    h2 { color: #004b4f; font-size: min(6.2vw, 122px); line-height: .98; white-space: nowrap; }
+    .categorias { gap: 8px; margin: 32px 0 38px; }
+    .categoria { padding: 8px 22px; border-color: #a1b9b7; color: var(--accion); font-size: 15px; zoom: 1.15; }
+    .relleno { color: #fff; }
+    .panel { gap: 12px; max-width: none; }
+    .pregunta { color: #004b4f; border-color: #cdd6d4; border-radius: 12px; background: #fff; box-shadow: 0 5px 6px rgb(37 39 22 / 18%); }
+    summary { min-height: 58px; padding: 12px 22px; font-size: 18px; font-weight: 500; }
+    .respuesta p { max-width: 70ch; padding: 0 22px 16px; font-size: 16px; line-height: 1.5; }
+    .montanas { top: 5%; left: 2.6%; width: 10%; }
+    .interrogacion { top: 9%; right: 4%; width: 8.55%; }
+    .exclamacion { top: 38%; left: 3%; width: 6.14125%; }
+    .pelota { bottom: 4%; left: 3%; width: 9.9%; }
+    .paleta { bottom: 6%; right: 2.5%; width: 8.67%; }
   }
   @container (max-width: 460px) {
     h2 { max-width: 9.5ch; }
@@ -145,8 +209,30 @@ const variasCategorias = categorias.length > 1;
     .categorias { gap: 5px; }
     .categoria { padding-inline: 6px; }
   }
+  @media (max-width: 800px) {
+    section { padding: 12px 8px; }
+    .papel { padding: 40px 18px 105px; }
+    .papel::before { background-size: 24px 24px; }
+    .papel::after { bottom: -12px; height: 36px; filter: blur(7px); }
+    .cinta-centro { display: block; top: -10px; left: 50%; width: 96px; height: 30px; translate: -50% 0; }
+    h2 { max-width: 7.7em; margin: 0 auto; color: #004b4f; font-size: clamp(32px, 9vw, 44px); line-height: .97; white-space: normal; text-wrap: balance; }
+    h2 span { display: block; }
+    .titulo-preguntas { font-size: 1.18em; }
+    .titulo-frecuentes { font-family: var(--fuente-lectura); font-size: .94em; font-weight: 500; letter-spacing: -.04em; }
+    .categorias { gap: 9px; margin: 30px 0 28px; }
+    .categoria { padding: 8px clamp(6px, 2vw, 14px); border-color: #a1b9b7; color: var(--accion); font-size: clamp(12px, 3.35vw, 14px); }
+    .relleno { color: #fff; }
+    .panel { gap: 10px; }
+    .pregunta { color: #004b4f; border-color: #cdd6d4; border-radius: 12px; background: #fff; box-shadow: 0 5px 6px rgb(37 39 22 / 18%); }
+    summary { min-height: 55px; padding: 12px 14px; font-size: 16px; font-weight: 500; }
+    .respuesta p { padding: 0 14px 15px; font-size: 15px; }
+    .montanas { top: 58px; left: 18px; width: 52px; }
+    .interrogacion { top: 58px; right: 29px; width: 38px; rotate: -10deg; }
+    .exclamacion, .pelota { display: none; }
+    .paleta { bottom: 13px; left: 50%; width: 70px; translate: -50% 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .relleno, .pregunta, .signo { transition: none; }
+    .categoria, .relleno, .pregunta, .signo { transition: none; }
   }
 </style>
 

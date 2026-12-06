@@ -741,3 +741,45 @@ Los datos siguen centralizados: el embed confirmado debe corresponder al enlace 
 Verificación final ejecutada: `npm run verify`, **70/70 pruebas** y 72 archivos Astro revisados con **cero errores, advertencias o hints**, incluidos el build público y el fixture aprobado. La ejecución que terminó no permite acreditar una verificación baseline anterior a los cambios; no se declara como realizada. El script acotado `../tmp/ubicacion-cierre-rapido.cjs` comprobó la principal en 1440×900, 390×844, 320×568 y 801×900: título y dirección en una línea, colores exactos del ícono/círculo, grosor del marco, orden visual y semántico, texto íntegro y ausencia de desbordamiento horizontal. La diferencia de centrado fue 0 px en escritorio estándar y 0,0078 px a 801 px. Google Maps cargó en las dos capturas reales, inspeccionadas en `../outputs/ubicacion/principal-{1440,390}.png`.
 
 Se completó la verificación en pasos acotados después de dos delegaciones interrumpidas por demora; no se atribuyen resultados de pruebas o interacciones al trabajo interrumpido. C-17 sigue abierto. Sin commit, push, merge ni archivo del change.
+
+#### Ubicación · cinta sobre el mapa aprobada en escritorio; comparación móvil — 05/12/2026
+
+Franco confirmó la opción A de escritorio: cinta de dirección centrada y superpuesta al borde superior del marco. El bus será naranja sobre el círculo crema. Antes de integrar en la principal, pidió dos previews exclusivamente móviles, con la cinta montada sobre el borde superior o sobre el inferior. Reutilizan `../outputs/ubicacion/a.html?franja=mapa&movil=superior` y `movil=inferior`, con estilos móviles acotados y el mismo escritorio aprobado. La elección móvil y la integración permanecen pendientes; los datos conservan sus estados editoriales.
+
+#### Ubicación · cierre visual
+
+Franco descartó las comparaciones móviles y eligió conservar la disposición y separación originales de la principal. Se aplican la cinta centrada sobre el borde superior del mapa en escritorio y el ómnibus naranja sobre círculo crema en ambos tamaños. Se retiran los activadores de esta comparación; los datos y medios conservan sus estados editoriales. La revisión visual de Ubicación queda cerrada y C-17 continúa abierto.
+
+Verificación: `npm run verify` pasó 70/70 pruebas y Astro revisó 72 archivos sin diagnósticos. En la principal de desarrollo se comprobó a 1440×900 la cinta centrada sobre el marco sin tapar el mapa, y a 390×844 el orden original y el margen de 27 px antes del mapa. En ambas vistas el ómnibus es naranja y no hay desbordamiento horizontal.
+
+#### Preguntas frecuentes · diseño de escritorio aplicado
+
+Franco aprobó la referencia de hoja cuadriculada con dibujos y pidió integrarla. En escritorio se aplican hoja clara con bordes irregulares, cuadrícula de 32 px, título y preguntas en petróleo oscuro, tarjetas blancas, botones blancos con llenado existente y hover de escala 1,04. Los cinco dibujos suministrados en `../outputs/dibujos_extraidos/` se aislaron del fondo y el azul se convirtió al petróleo de la identidad; sus derivados WebP transparentes viven en `public/faq-dibujo-*.webp`. Acompañan suavemente los cambios de altura, también al cambiar de categoría. El controlador conserva la interacción existente y respeta movimiento reducido.
+
+En móvil se mantiene la composición anterior, salvo los botones blancos y su hover compartido; el diseño móvil de la hoja y los dibujos queda pendiente de revisión con Franco. Los datos conservan sus estados editoriales y C-17 sigue abierto. `npm run verify` pasó 70/70 pruebas y Astro revisó 72 archivos sin diagnósticos. En Chromium a 1440×900 se comprobó la carga de los cinco dibujos, el título, el cambio de categoría, la apertura de respuesta y la animación de los dibujos; a 390×844 se comprobó la disposición móvil sin desbordes. A 801×900 se comprobaron el título y el cambio inmediato con movimiento reducido; se observó desbordamiento horizontal en otros bloques de la principal, fuera de FAQ.
+
+#### Preguntas frecuentes · móvil petróleo y reinicio de respuestas
+
+Franco eligió la versión móvil petróleo y pidió aplicar «Frecuentes» unos píxeles más pequeño. Se integró la hoja cuadriculada de 24 px, el título en dos líneas, montaña, interrogación y paleta centrada al pie, junto con tarjetas y categorías aprobadas. Escritorio conserva su composición de cinco dibujos. El diseño y los textos respetan los estados editoriales existentes.
+
+También se corrigió el comportamiento de las categorías en móvil y escritorio: al volver a una categoría sus preguntas se muestran cerradas. Se cancelan las animaciones de respuesta en curso antes de reiniciar el panel, para evitar que una finalización tardía vuelva a abrir una pregunta. El caso se reprodujo antes del cambio y se cubrió con pruebas para movimiento normal y reducido. `npm run verify`: 72/72 pruebas y 73 archivos revisados sin diagnósticos. En Chromium se comprobó el ciclo abrir → cambiar → volver en 390×844 con movimiento reducido y 1440×900 con movimiento normal; en móvil se verificaron tres dibujos y categorías en una línea. C-17 sigue abierto.
+
+#### Preguntas frecuentes · ajuste de escala de escritorio
+
+A pedido de Franco, la hoja completa se reduce un 10 % y permanece centrada. Sobre esa escala se reducen el signo derecho un 10 % y el signo izquierdo y la paleta un 15 %; los botones de categorías se amplían un 15 %. Se ajustó el ancho interior para que el título conserve el centrado sin recortes. Móvil conserva sus medidas. Chromium comprobó 1440×900 y 801×900 en escritorio y 390×844 en móvil. `npm run verify`: 72/72 pruebas y 73 archivos sin diagnósticos.
+
+Luego Franco pidió reducir el signo izquierdo otro 15 % sobre su tamaño anterior. Se aplicó solo en escritorio y se comprobó su ancho en Chromium a 1440×900.
+
+En el siguiente ajuste de escritorio pidió reducirlo nuevamente un 15 %, ampliar la pelota de vóley un 10 % y reducir la paleta un 15 %, todos sobre sus tamaños inmediatamente anteriores. Se comprobaron las dimensiones y ausencia de desborde a 1440×900.
+
+#### Preguntas frecuentes · cintas y relieve aprobados
+
+Franco confirmó el relieve con sombra inferior reforzada, sombra superior mínima y cintas crema diagonales en las esquinas para escritorio. Para móvil eligió el mismo relieve con una cinta crema horizontal centrada. Se integraron como capas CSS decorativas en la principal, sin alterar textos, controles ni estados editoriales. Se retiraron las rutas y archivos de preview de FAQ; los dibujos originales suministrados y la referencia se conservan fuera del repositorio. C-17 sigue abierto.
+
+Verificación: Astro revisó 73 archivos sin diagnósticos y 70 pruebas pasaron en la primera ejecución de `npm run verify`; los dos builds de la suite fallaron por recursos insuficientes del sistema. Tras cerrar las pestañas de preview, `node --test tests/sitio.test.mjs` pasó 5/5, incluidos ambos builds. Chromium comprobó dos cintas diagonales en 1440×900, una centrada en 390×844, color y sombra correctos, ausencia de desborde y cambio de categoría funcional en móvil.
+
+#### Preguntas frecuentes · cierre visual
+
+Franco aprobó centrar las preguntas y respuestas en escritorio y móvil y dio por cerrada visualmente la sección. El signo de apertura permanece a la derecha, con el texto centrado respecto de la tarjeta. Se retiró la ruta aislada de comparación. Los contenidos conservan sus estados editoriales y C-17 continúa abierto.
+
+La principal se comprobó en Chromium a 1440×900 y 390×844: textos centrados en las tarjetas, respuestas centradas y sin desbordamiento. `npm run verify` se interrumpió inicialmente por falta de memoria en Astro Check; en un único reintento Astro revisó 73 archivos sin diagnósticos y pasaron 70 pruebas, pero los dos builds fallaron por recursos de memoria insuficientes. Los builds habían pasado en la verificación anterior, antes de este último ajuste CSS; no se atribuye ese resultado al estado posterior.

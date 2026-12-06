@@ -209,7 +209,7 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   assert.ok(ubicacion.indexOf(traslado[0]) > ubicacion.indexOf('</iframe>'));
 
   const preguntas = html.slice(html.indexOf('id="preguntas-frecuentes"'), html.indexOf('id="consulta"'));
-  assert.match(preguntas, /<h2\b[^>]*>Preguntas Frecuentes<\/h2>/);
+  assert.match(preguntas, /<h2\b[^>]*><span\b[^>]*>Preguntas<\/span>\s*<span\b[^>]*>Frecuentes<\/span><\/h2>/);
   assert.match(preguntas, /role="tablist"[^>]*\bhidden\b/);
   assert.equal((preguntas.match(/role="tab"/g) ?? []).length, 3);
   assert.match(preguntas, /<button\b[^>]*id="faq-pestana-el-parador"[^>]*>\s*El Parador</);

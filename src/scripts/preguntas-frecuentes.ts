@@ -1,7 +1,8 @@
 export function conectarPreguntasFrecuentes(raiz: HTMLElement) {
   const paneles = Array.from(raiz.querySelectorAll<HTMLElement>('[data-faq-panel]'));
   const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const panel of paneles) conectarRespuestas(panel, movimientoReducido);
+  const dibujos = Array.from(raiz.querySelectorAll<HTMLElement>('.dibujo'));
+  const cerrarRespuestas = paneles.map(panel => conectarRespuestas(panel, movimientoReducido));
 
   const lista = raiz.querySelector<HTMLElement>('[role="tablist"]');
   if (!lista) return;
@@ -42,13 +43,24 @@ export function conectarPreguntasFrecuentes(raiz: HTMLElement) {
       anterior.inert = true;
       const salida = animarPreguntas(anterior, false);
       if (salida.length) await Promise.allSettled(salida.map(animacion => animacion.finished));
+      const posiciones = dibujos.map(dibujo => dibujo.getBoundingClientRect().top);
       anterior.hidden = true;
       salida.forEach(animacion => animacion.cancel());
 
       visible = elegida;
       const siguiente = paneles[visible];
+      cerrarRespuestas[visible]();
       siguiente.hidden = false;
       siguiente.inert = false;
+      if (!movimientoReducido.matches) {
+        dibujos.forEach((dibujo, indice) => {
+          const diferencia = posiciones[indice] - dibujo.getBoundingClientRect().top;
+          if (Math.abs(diferencia) > .5) dibujo.animate(
+            [{ transform: `translateY(${diferencia}px)` }, { transform: 'translateY(0)' }],
+            { duration: 300, easing: 'cubic-bezier(.2,.7,.25,1)' },
+          );
+        });
+      }
       const entrada = animarPreguntas(siguiente, true);
       if (entrada.length) await Promise.allSettled(entrada.map(animacion => animacion.finished));
     }
@@ -132,4 +144,13 @@ function conectarRespuestas(panel: HTMLElement, movimientoReducido: MediaQueryLi
       cambiar(pregunta, abrir);
     });
   }
+
+  return () => {
+    for (const pregunta of preguntas) {
+      animaciones.get(pregunta)?.cancel();
+      animaciones.delete(pregunta);
+      pregunta.removeAttribute('data-cerrando');
+      pregunta.open = false;
+    }
+  };
 }
