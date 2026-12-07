@@ -50,5 +50,9 @@ test('la navegación enlaza a la principal y omite secciones vacías', () => {
   assert.ok(enlaces.some(enlace => enlace.href === '/#propuestas'));
   assert.ok(enlaces.some(enlace => enlace.href === '/#preguntas-frecuentes'));
   assert.ok(enlaces.every(enlace => enlace.href !== '/#nosotros'));
+  assert.ok(enlaces.every(enlace => enlace.href !== '/#ubicacion'));
   assert.deepEqual(enlaces.at(-1), { etiqueta: 'Galería', href: '/#galeria' });
+  assert.deepEqual(enlacesPrincipales({ nosotros: true, preguntas: true }).map(enlace => enlace.href), [
+    '/#presentacion', '/#el-parador', '/#propuestas', '/#nosotros', '/#consulta', '/#preguntas-frecuentes', '/#galeria',
+  ]);
 });

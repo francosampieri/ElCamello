@@ -7,9 +7,10 @@ interface Props {
   etiqueta: string;
   hrefTodas?: string;
   proporcionesFijas?: boolean;
+  mostrarPausa?: boolean;
 }
 
-const { fotos, etiqueta, hrefTodas, proporcionesFijas } = Astro.props;
+const { fotos, etiqueta, hrefTodas, proporcionesFijas, mostrarPausa = true } = Astro.props;
 const copias = fotos.length > 1 ? [false, true] : [false];
 ---
 
@@ -30,11 +31,11 @@ const copias = fotos.length > 1 ? [false, true] : [false];
     </div>
   </div>
 
-  {(hrefTodas || copias.length > 1) && <div class="acciones-galeria">
+  {(hrefTodas || (mostrarPausa && copias.length > 1)) && <div class="acciones-galeria">
     {hrefTodas && <a class="ver-fotos" href={hrefTodas}>
       Ver todas las fotos <span aria-hidden="true">↗</span>
     </a>}
-    {copias.length > 1 && <button hidden class="pausa" type="button" aria-label="Pausar franja de fotos" data-pausa-franja>
+    {mostrarPausa && copias.length > 1 && <button hidden class="pausa" type="button" aria-label="Pausar franja de fotos" data-pausa-franja>
       <span aria-hidden="true"></span>
     </button>}
   </div>}
@@ -46,7 +47,7 @@ const copias = fotos.length > 1 ? [false, true] : [false];
   for (const franja of document.querySelectorAll<HTMLElement>('[data-franja-galeria]')) {
     const control = franja.querySelector<HTMLButtonElement>('[data-pausa-franja]');
     const encuadre = franja.querySelector<HTMLElement>('.encuadre');
-    if (!control || !encuadre) continue;
+    if (!encuadre) continue;
 
     if (franja.hasAttribute('data-proporciones-fijas')) {
       const cinta = encuadre.querySelector<HTMLElement>('.cinta');
@@ -77,16 +78,18 @@ const copias = fotos.length > 1 ? [false, true] : [false];
     let pausa = false;
 
     function sincronizar() {
-      if (!control || !encuadre) return;
+      if (!encuadre) return;
       franja.toggleAttribute('data-movimiento', !preferencia.matches);
       franja.toggleAttribute('data-en-marcha', !preferencia.matches && enVista && !pausa && !document.hidden);
-      control.hidden = preferencia.matches;
-      control.toggleAttribute('data-pausada', pausa);
-      control.setAttribute('aria-label', pausa ? 'Reanudar franja de fotos' : 'Pausar franja de fotos');
+      if (control) {
+        control.hidden = preferencia.matches;
+        control.toggleAttribute('data-pausada', pausa);
+        control.setAttribute('aria-label', pausa ? 'Reanudar franja de fotos' : 'Pausar franja de fotos');
+      }
       encuadre.tabIndex = preferencia.matches ? 0 : -1;
     }
 
-    control.addEventListener('click', () => {
+    control?.addEventListener('click', () => {
       pausa = !pausa;
       sincronizar();
     });

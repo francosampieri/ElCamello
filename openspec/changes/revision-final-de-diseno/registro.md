@@ -783,3 +783,23 @@ Verificación: Astro revisó 73 archivos sin diagnósticos y 70 pruebas pasaron 
 Franco aprobó centrar las preguntas y respuestas en escritorio y móvil y dio por cerrada visualmente la sección. El signo de apertura permanece a la derecha, con el texto centrado respecto de la tarjeta. Se retiró la ruta aislada de comparación. Los contenidos conservan sus estados editoriales y C-17 continúa abierto.
 
 La principal se comprobó en Chromium a 1440×900 y 390×844: textos centrados en las tarjetas, respuestas centradas y sin desbordamiento. `npm run verify` se interrumpió inicialmente por falta de memoria en Astro Check; en un único reintento Astro revisó 73 archivos sin diagnósticos y pasaron 70 pruebas, pero los dos builds fallaron por recursos de memoria insuficientes. Los builds habían pasado en la verificación anterior, antes de este último ajuste CSS; no se atribuye ese resultado al estado posterior.
+
+#### Orden de secciones y navegación
+
+Franco decidió ordenar Nosotros, Ubicación, Contacto y Preguntas frecuentes. Ubicación queda agrupada bajo Nosotros en la navegación; Contacto conserva su acceso directo por su importancia para las consultas. Se mantienen los diseños y estados editoriales. Cuando Nosotros no se publica por su estado editorial, su enlace tampoco se muestra. C-17 sigue abierto.
+
+#### Galería · cabecera aprobada aplicada
+
+Franco aprobó integrar la composición de la preview: título y bajada en Bree Serif naranja, trazo aportado bajo el título, botón «Ver Todas» junto a él y dibujo de montañas y pórtico a la derecha en escritorio. En móvil el botón es compacto y se ocultan la bajada y el dibujo. El botón conserva su enlace y nombre accesible; la franja y sus estados editoriales se mantienen. Los originales están en `../outputs/galeria/` y los derivados transparentes en `public/galeria-trazo.webp` y `public/galeria-dibujo.webp`. El control de pausa se retiró solo de la franja de la principal; movimiento reducido conserva el recorrido manual. C-17 sigue abierto.
+
+#### Galería expandida · interacción y acabado integrados
+
+Franco aprobó el oscurecimiento intenso, el título y trazo crema y el regreso expansible petróleo. El título en móvil conserva posición y tamaño originales; en escritorio es un 15 % menor. Al señalar o tocar una foto, esta se ilumina y su columna se detiene; otro toque la reanuda. La selección de escritorio usa la imagen visible, estabiliza temporalmente el plano y actualiza el punto del cursor durante el movimiento, para evitar la desalineación anterior entre el contenedor y la imagen elevada. Las demás columnas siguen avanzando. El retorno conserva nombre accesible, foco y alternativa de movimiento reducido. C-17 sigue abierto.
+
+Verificación: `npm run verify` pasó con 72/72 pruebas y 73 archivos Astro sin diagnósticos, incluidos ambos builds. En navegador se comprobó la selección de escritorio en 16 posiciones, mantenimiento y reanudación de columna, y en 390×844 la pausa y reanudación por toque.
+
+#### Galería · hover de «Ver Todas» y cierre visual
+
+Franco aprobó la máscara crema que nace desde la flecha y revela el texto petróleo, acompañada por una ampliación suave del botón del 5 % al interactuar. El efecto se aplica con hover, foco y pulsación; movimiento reducido cambia de estado sin transición. La revisión visual de Galería queda cerrada en móvil y escritorio. C-17 sigue abierto y los textos y medios conservan sus estados editoriales.
+
+Verificación: `npm run verify` pasó con 72/72 pruebas y 73 archivos Astro sin diagnósticos, incluidos ambos builds. En la principal se comprobó la máscara y la escala al pasar el cursor a 1440×900, y el área táctil de 44 px y la ausencia de transición con movimiento reducido a 390×844. Se retiraron las previews de Galería de esta etapa y se detuvieron los servidores locales usados para la revisión.

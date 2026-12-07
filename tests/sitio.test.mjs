@@ -43,12 +43,12 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   const respuesta = await cargar(base, '/');
   assert.equal(respuesta.status, 200);
   const html = await respuesta.text();
-  const secciones = ['presentacion', 'el-parador', 'propuestas', 'nosotros', 'ubicacion', 'preguntas-frecuentes', 'consulta'];
+  const secciones = ['presentacion', 'el-parador', 'propuestas', 'nosotros', 'ubicacion', 'consulta', 'preguntas-frecuentes'];
   let anterior = -1;
   for (const id of secciones) {
     const posicion = html.indexOf(`id="${id}"`);
     assert.ok(posicion > anterior, `Falta la sección ${id} en el orden esperado`);
-    assert.match(html, new RegExp(`href="/#${id}"`));
+    if (id !== 'ubicacion') assert.match(html, new RegExp(`href="/#${id}"`));
     anterior = posicion;
   }
   const rutas = [
@@ -208,7 +208,7 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   assert.equal(traslado.length, 1);
   assert.ok(ubicacion.indexOf(traslado[0]) > ubicacion.indexOf('</iframe>'));
 
-  const preguntas = html.slice(html.indexOf('id="preguntas-frecuentes"'), html.indexOf('id="consulta"'));
+  const preguntas = html.slice(html.indexOf('id="preguntas-frecuentes"'), html.indexOf('id="galeria"'));
   assert.match(preguntas, /<h2\b[^>]*><span\b[^>]*>Preguntas<\/span>\s*<span\b[^>]*>Frecuentes<\/span><\/h2>/);
   assert.match(preguntas, /role="tablist"[^>]*\bhidden\b/);
   assert.equal((preguntas.match(/role="tab"/g) ?? []).length, 3);
@@ -253,11 +253,11 @@ test('la franja de la principal abre la galería y permite volver a la sección'
   const principal = await (await cargar(base, '/')).text();
   const seccion = principal.match(/<section\b[^>]*id="galeria"[\s\S]*?<\/section>/)?.[0];
   assert.ok(seccion, 'La principal debe mostrar la franja de Galería');
-  assert.match(seccion, /<p\b[^>]*>Rincones del parador, momentos únicos y vistas a la montaña<\/p>/);
+  assert.match(seccion, /<p\b[^>]*>Un recorrido por los paisajes y actividades de El Camello<\/p>/);
   assert.match(seccion, /^<section\b[^>]*\btabindex="-1"/);
   assert.ok(principal.indexOf(seccion) > principal.indexOf('id="consulta"'));
   assert.ok(principal.indexOf(seccion) < principal.indexOf('<footer'));
-  const destino = seccion.match(/href="([^"]*)"[^>]*>\s*Ver todas las fotos/)?.[1];
+  const destino = seccion.match(/href="([^"]*)"[^>]*aria-label="Ver todas las fotos"/)?.[1];
   assert.equal(destino, '/galeria/');
   const respuesta = await cargar(base, destino);
   assert.equal(respuesta.status, 200);

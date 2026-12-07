@@ -21,7 +21,7 @@ Los recursos de curvas de nivel se conservan para evaluar su uso futuro en una s
 
 ## Ancho de las secciones
 
-La principal ocupa todo el ancho disponible, sin márgenes laterales exteriores, salvo **Propuestas** y **Galería**, que conservan el ancho máximo de 70 rem y los márgenes originales de `--margen`. Los espaciados internos de textos, tarjetas y botones se mantienen. La franja de fotos de Galería continúa de borde a borde como antes. Esta distribución se aplica en escritorio y celular; las páginas de propuestas conservan su contenedor anterior.
+La principal ocupa todo el ancho disponible, sin márgenes laterales exteriores, salvo **Propuestas** y **Galería**, que conservan márgenes laterales y un ancho máximo de 90 rem. La franja de fotos de Galería continúa de borde a borde. Esta distribución se aplica en escritorio y celular; las páginas de propuestas conservan su contenedor anterior.
 
 ## Tipografía acordada
 
@@ -150,11 +150,13 @@ La banda petróleo reúne WhatsApp, Gmail e Instagram, en ese orden. En escritor
 
 ## Franja de galería
 
-La sección aprobada se ubica después de Contacto y antes del pie. Sobre fondo crema, el título naranja tostado y una bajada breve introducen una sola franja de fotos a todo el ancho, con desplazamiento horizontal continuo al 120 % de la velocidad inicial. En escritorio, la foto señalada se eleva y proyecta una sombra. Debajo se muestran «Ver todas las fotos», que abre `/galeria/`, y el control de pausa. Con movimiento reducido, la franja se recorre manualmente. La selección y los encuadres definitivos se revisarán más adelante.
+La sección se ubica después de Preguntas frecuentes y antes del pie. **Franco dio por cerrada la revisión visual de Galería en móvil y escritorio.** El diseño aprobado usa Bree Serif naranja para «Galería» y su bajada «Un recorrido por los paisajes y actividades de El Camello». El título lleva debajo el trazo aportado por Franco. En escritorio, el botón petróleo «Ver Todas» con flecha crema y sombra se ubica junto al título; a la derecha aparece el dibujo de montañas y pórtico aportado por Franco. Al interactuar, una máscara crema se expande desde la flecha y revela el texto petróleo; el botón crece suavemente un 5 %. Con movimiento reducido el cambio es inmediato. En móvil, el botón es más pequeño y se mantiene junto al título; se ocultan la bajada y el dibujo. El botón abre `/galeria/` y conserva el nombre accesible «Ver todas las fotos».
+
+La franja de fotos ocupa todo el ancho y se desplaza continuamente al 120 % de la velocidad inicial. En escritorio, la foto señalada se eleva y proyecta una sombra. Franco pidió retirar el control de pausa de esta sección; con movimiento reducido, la franja se recorre manualmente. Los originales del trazo y del dibujo están en `../outputs/galeria/`; los derivados transparentes son `public/galeria-trazo.webp` y `public/galeria-dibujo.webp`. La selección y los encuadres definitivos de las fotos se revisarán más adelante.
 
 ## Galería a pantalla completa
 
-La variante Cinemática ocupa la pantalla de borde a borde. El muro inclinado avanza automáticamente y las fotos se elevan con mouse o toque. El título crema se superpone abajo a la izquierda y «Volver al parador» aparece arriba, también sobre las fotos. Es el único control visible. Con movimiento reducido o sin JavaScript, las fotos se muestran como una cuadrícula estática.
+La variante Cinemática ocupa la pantalla de borde a borde. El muro inclinado avanza automáticamente; las fotos se ven oscurecidas y, al señalarlas o tocarlas, se elevan, recuperan su brillo y detienen su columna. En móvil, otro toque sobre la foto reanuda la columna. En escritorio la inclinación del plano se estabiliza durante la selección para que la foto no se desplace bajo el cursor; las otras columnas continúan. El título crema, con el trazo crema de Galería, se superpone abajo a la izquierda. En móvil conserva la posición y escala originales; en escritorio es un 15 % menor y queda cerca del borde inferior. El regreso «Volver» aparece arriba, con un círculo petróleo que se expande detrás del texto al interactuar; conserva el nombre accesible «Volver al parador». Con movimiento reducido o sin JavaScript, las fotos se muestran como una cuadrícula estática.
 
 El muro usa marcos horizontales del mismo tamaño. Las columnas se desplazan en vertical y recorren un catálogo común. Hay cinco columnas en escritorio, cuatro en anchos intermedios y tres en celular.
 
@@ -165,6 +167,8 @@ En la principal de escritorio, la barra flota centrada a 34 px del borde superio
 La principal de escritorio reúne únicamente las secciones y el camello en la barra crema, con «Preguntas» como etiqueta corta. Las fichas conservan el logo, la cabecera de papel y WhatsApp en petróleo cuando el canal está disponible. El camello ilustrado gira hacia el enlace apuntado y levanta una pata en el lugar. Al elegir una sección, aparece la píldora activa y el camello camina hasta ella. En celular, las dos líneas flotan sobre el contenido y abren un panel de ancho completo, con una capa naranja tostado seguida por una crema y enlaces que entran de a uno. El botón se convierte en una cruz al abrir.
 
 En la principal, la selección acompaña el scroll al cruzar una guía debajo de la cabecera. Actividades e Instalaciones comparten «El Parador». En escritorio el camello camina brevemente hacia el enlace activo y agrupa los saltos rápidos en un solo viaje. El panel móvil abre con la sección actual marcada. Con movimiento reducido, el cambio es inmediato.
+
+La principal ordena Nosotros, Ubicación, Contacto y Preguntas frecuentes. Ubicación se agrupa bajo «Nosotros» en la navegación; Contacto conserva su acceso directo y aparece antes de Preguntas. Si Nosotros no se publica por su estado editorial, se omite también su enlace.
 
 «Galería» es el último enlace en escritorio y celular. Lleva a la franja de la principal, desde donde se abre el muro a pantalla completa.
 

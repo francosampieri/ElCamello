@@ -9,7 +9,7 @@ import { fotosGaleria } from '../data/galeria.ts';
     <header class="introduccion">
       <h1 id="titulo-muro">Galería</h1>
       <a href="/#galeria" aria-label="Volver al parador">
-        <span aria-hidden="true">←</span> Volver<span class="texto-amplio"> al parador</span>
+        <span class="flecha-volver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path class="trazo-flecha" d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg></span><span>Volver</span>
       </a>
     </header>
 
@@ -60,36 +60,56 @@ import { fotosGaleria } from '../data/galeria.ts';
 
   h1 {
     position: absolute;
-    inset-inline-start: max(clamp(1rem, 5vw, 3.5rem), env(safe-area-inset-left));
-    inset-block-end: max(clamp(1.7rem, 5vw, 3.15rem), env(safe-area-inset-bottom));
+    inset-inline-start: max(clamp(.5rem, 2.5vw, 1.75rem), env(safe-area-inset-left));
+    inset-block-end: max(1.65rem, calc(env(safe-area-inset-bottom) + 1.15rem));
     margin: 0;
     color: var(--superficie);
-    font-size: clamp(4rem, 15vw, 9.2rem);
+    font-size: clamp(3.4rem, 12.75vw, 7.82rem);
     line-height: .9;
     letter-spacing: -.06em;
     text-shadow: 0 .45rem 2.4rem #0a181335;
+  }
+  h1::after {
+    content: '';
+    position: absolute;
+    left: -2%;
+    top: calc(100% - .025em);
+    width: 108%;
+    height: .08em;
+    background: var(--superficie);
+    mask: url('/galeria-trazo.webp') center / 100% 100% no-repeat;
+    -webkit-mask: url('/galeria-trazo.webp') center / 100% 100% no-repeat;
   }
 
   .introduccion a {
     position: absolute;
     inset-block-start: max(clamp(.875rem, 3vw, 1.875rem), env(safe-area-inset-top));
     inset-inline-start: max(clamp(.875rem, 3vw, 1.875rem), env(safe-area-inset-left));
-    display: inline-flex;
+    isolation: isolate;
+    display: flex;
     align-items: center;
-    min-block-size: 2.75rem;
-    padding-inline: .875rem;
-    border: 1px solid #faeacb66;
+    gap: 10px;
+    box-sizing: border-box;
+    width: max-content;
+    height: 44px;
+    padding: 2px 12px 2px 0;
+    border: 0;
     border-radius: 100vw;
-    background: #142823ee;
+    background: transparent;
     color: var(--superficie);
-    font: 700 .89rem/1.1 var(--fuente-lectura);
+    font: 700 15px/1 var(--fuente-lectura);
     text-decoration: none;
     pointer-events: auto;
   }
-  .introduccion a [aria-hidden="true"] { margin-inline-end: .55rem; }
-  .introduccion a:hover { background: var(--superficie); color: var(--tinta); }
-  .introduccion a:focus-visible { outline-color: var(--superficie); }
-  .texto-amplio { margin-inline-start: .24em; }
+  .introduccion a::before { content: ''; position: absolute; z-index: -1; left: 0; top: 2px; width: 40px; height: 40px; border-radius: 999px; background: linear-gradient(180deg, #004c50 0%, #007b7e 100%); box-shadow: 0 8px 20px #00383b80, inset 0 1px 12px 1px #9bd6d880, inset 0 1px 3px 1px #d5f1eaaa; transition: width 450ms cubic-bezier(.22,.8,.25,1); }
+  .flecha-volver { display: grid; place-items: center; flex: 0 0 40px; transition: transform 450ms cubic-bezier(.22,.8,.25,1); }
+  .flecha-volver svg { display: block; width: 24px; height: 24px; }
+  .trazo-flecha { opacity: 0; transition: opacity 150ms ease 50ms; }
+  .introduccion a:is(:hover, :focus-visible, :active) { color: #fff; }
+  .introduccion a:is(:hover, :focus-visible, :active)::before { width: 100%; }
+  .introduccion a:is(:hover, :focus-visible, :active) .flecha-volver { transform: translateX(10px) scale(1.05); }
+  .introduccion a:is(:hover, :focus-visible, :active) .trazo-flecha { opacity: 1; }
+  .introduccion a:focus-visible { outline: 3px solid var(--superficie); outline-offset: 4px; }
 
   .escena, .perspectiva {
     position: absolute;
@@ -136,11 +156,13 @@ import { fotosGaleria } from '../data/galeria.ts';
     border-radius: clamp(.45rem, .95vw, .85rem);
     object-fit: cover;
     background: #23433b;
-    pointer-events: none;
+    pointer-events: auto;
     user-select: none;
-    transition: transform .48s cubic-bezier(.21,.76,.32,1), box-shadow .48s ease;
+    filter: brightness(.43);
+    transition: filter .35s ease, transform .48s cubic-bezier(.21,.76,.32,1), box-shadow .48s ease;
   }
   .plano-muro :global(.foto-muro[data-destacada] img) {
+    filter: brightness(1);
     transform: translateZ(3.4rem) scale(1.045);
     box-shadow: 0 1.2rem 2rem #091c19b0;
   }
@@ -173,12 +195,14 @@ import { fotosGaleria } from '../data/galeria.ts';
     clip-path: inset(50%);
   }
   @media (max-width: 45rem) {
-    h1 { font-size: clamp(3.9375rem, 19vw, 4.875rem); }
-    .texto-amplio { display: none; }
+    h1 { inset-inline-start: max(clamp(1rem, 5vw, 3.5rem), env(safe-area-inset-left)); inset-block-end: max(clamp(1.7rem, 5vw, 3.15rem), env(safe-area-inset-bottom)); font-size: clamp(3.9375rem, 19vw, 4.875rem); }
     .plano-muro {
       --alto-foto: clamp(7.875rem, 36vw, 9.5rem);
       inline-size: 126%;
     }
     .cuadricula { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .introduccion a::before, .flecha-volver, .trazo-flecha { transition: none; }
   }
 </style>

@@ -46,6 +46,8 @@ export function prepararMuro(galeria: HTMLElement) {
   let cuadro = 0;
   let instanteAnterior = 0;
   let destacada: Element | null = null;
+  let columnaDetenida: HTMLElement | null = null;
+  let puntoMouse: { x: number; y: number } | null = null;
 
   const fotoEn = (columna: Columna, fila: number) => fotos[modulo(columna.origen + fila * pasoCatalogo, fotos.length)];
 
@@ -55,6 +57,9 @@ export function prepararMuro(galeria: HTMLElement) {
     const cantidad = ancho < 720 ? 3 : ancho < 1000 ? 4 : 5;
     pasoCatalogo = fotos.length <= cantidad ? 1 : cantidad;
     plano.style.setProperty('--columnas', String(cantidad));
+    puntoMouse = null;
+    columnaDetenida = null;
+    liberarPlano();
     resaltar(null);
     plano.replaceChildren();
     columnas = velocidades.slice(0, cantidad).map((velocidad, origen) => {
@@ -92,7 +97,10 @@ export function prepararMuro(galeria: HTMLElement) {
   function animar(instante: number) {
     const intervalo = instanteAnterior ? Math.min((instante - instanteAnterior) / 1000, .05) : 0;
     instanteAnterior = instante;
-    for (const columna of columnas) avanzar(columna, intervalo);
+    if (puntoMouse) actualizarMouse(puntoMouse.x, puntoMouse.y);
+    for (const columna of columnas) {
+      if (columna.tira !== columnaDetenida) avanzar(columna, intervalo);
+    }
     cuadro = requestAnimationFrame(animar);
   }
 
@@ -119,6 +127,35 @@ export function prepararMuro(galeria: HTMLElement) {
     destacada?.setAttribute('data-destacada', '');
   }
 
+  function liberarPlano() {
+    plano?.style.removeProperty('transform');
+    plano?.style.removeProperty('transition');
+  }
+
+  function dentroDeDestacada(x: number, y: number, margen: number) {
+    const rect = destacada?.querySelector('img')?.getBoundingClientRect();
+    return Boolean(rect && x >= rect.left - margen && x <= rect.right + margen && y >= rect.top - margen && y <= rect.bottom + margen);
+  }
+
+  function fotoEnPunto(x: number, y: number) {
+    return document.elementFromPoint(x, y)?.closest('.foto-muro') ?? null;
+  }
+
+  function actualizarMouse(x: number, y: number) {
+    if (!plano) return;
+    const foto = dentroDeDestacada(x, y, 12) ? destacada : fotoEnPunto(x, y);
+    if (foto && !columnaDetenida) {
+      // Detiene la transición del plano donde se encuentra para que no se desplace bajo el cursor.
+      const matriz = getComputedStyle(plano).transform;
+      plano.style.transition = 'none';
+      plano.style.transform = matriz;
+    } else if (!foto && columnaDetenida) {
+      liberarPlano();
+    }
+    columnaDetenida = foto?.closest<HTMLElement>('.columna-muro') ?? null;
+    resaltar(foto);
+  }
+
   cambiarVista();
   new ResizeObserver(acomodar).observe(escena);
   new IntersectionObserver(([entrada]) => {
@@ -129,20 +166,28 @@ export function prepararMuro(galeria: HTMLElement) {
   preferencia.addEventListener('change', cambiarVista);
   escena.addEventListener('pointermove', evento => {
     if (evento.pointerType !== 'mouse') return;
-    resaltar(document.elementFromPoint(evento.clientX, evento.clientY)?.closest('.foto-muro') ?? null);
+    puntoMouse = { x: evento.clientX, y: evento.clientY };
+    actualizarMouse(evento.clientX, evento.clientY);
     const limites = escena.getBoundingClientRect();
     plano.style.setProperty('--giro-x', `${(0.5 - (evento.clientY - limites.top) / limites.height) * 6}deg`);
     plano.style.setProperty('--giro-y', `${((evento.clientX - limites.left) / limites.width - 0.5) * 8}deg`);
   });
   escena.addEventListener('pointerleave', evento => {
     if (evento.pointerType !== 'mouse') return;
+    puntoMouse = null;
+    columnaDetenida = null;
+    liberarPlano();
     resaltar(null);
     plano.style.removeProperty('--giro-x');
     plano.style.removeProperty('--giro-y');
   });
   escena.addEventListener('pointerup', evento => {
     if (evento.pointerType === 'mouse') return;
-    const foto = document.elementFromPoint(evento.clientX, evento.clientY)?.closest('.foto-muro') ?? null;
-    resaltar(destacada === foto ? null : foto);
+    const foto = dentroDeDestacada(evento.clientX, evento.clientY, 0) ? destacada : fotoEnPunto(evento.clientX, evento.clientY);
+    const elegida = destacada === foto ? null : foto;
+    puntoMouse = null;
+    liberarPlano();
+    columnaDetenida = elegida?.closest<HTMLElement>('.columna-muro') ?? null;
+    resaltar(elegida);
   });
 }

@@ -6,9 +6,8 @@ export function enlacesPrincipales({ nosotros, preguntas }: { nosotros: boolean;
     { etiqueta: 'El Parador', href: '/#el-parador' },
     { etiqueta: 'Propuestas', href: '/#propuestas' },
     ...(nosotros ? [{ etiqueta: 'Nosotros', href: '/#nosotros' }] : []),
-    { etiqueta: 'Ubicación', href: '/#ubicacion' },
-    ...(preguntas ? [{ etiqueta: 'Preguntas frecuentes', href: '/#preguntas-frecuentes' }] : []),
     { etiqueta: 'Contacto', href: '/#consulta' },
+    ...(preguntas ? [{ etiqueta: 'Preguntas frecuentes', href: '/#preguntas-frecuentes' }] : []),
     { etiqueta: 'Galería', href: '/#galeria' },
   ];
 }
