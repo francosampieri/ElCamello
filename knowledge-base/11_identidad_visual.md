@@ -200,6 +200,8 @@ La principal ordena Nosotros, Ubicación, Contacto y Preguntas frecuentes. Ubica
 
 El pie compartido «Valle al atardecer» usa un campo serrano y el perfil de la panorámica `IMG_9293.HEIC`, de la carpeta Paisaje. El paisaje se muestra sin grano superpuesto. Franco aprobó el tratamiento del lema de revisión: «Encuentros en la» y «montaña» en Source Serif 4 900 local, con «a tu manera» en DM Sans 800 cursiva sobre una pincelada naranja arqueada y de extremos irregulares. El bloque se ubica en el cielo y el logo inferior se amplió un 50 % respecto de su tamaño anterior. En móvil se evita recortar la primera línea. El lema mantiene su estado editorial; si se usa otro texto, se conserva su presentación alternativa. Los iconos redondos de WhatsApp, correo e Instagram van abajo a la derecha, con nombres accesibles. El pie reutiliza las condiciones de publicación de Contacto.
 
+**Revisión visual del pie cerrada por Franco en escritorio y móvil.** En móvil, el conjunto del lema se redujo un 15 % y luego un 10 % respecto del tamaño anterior, y se desplazó hacia el margen izquierdo y abajo. El logo se redujo un 15 % respecto del tamaño recién ampliado y bajó 10 px. Escritorio conserva el diseño integrado. C-17 sigue abierto y el lema mantiene su estado editorial.
+
 ## Revisar una sección
 
 Usar [frontend-design](../.agents/skills/frontend-design/SKILL.md). Comparar pocas opciones con el mismo contenido real. Explicar qué gana cada una en la composición y la interacción. Revisar en celular y escritorio, ajustar según el feedback y anotar lo aprobado aquí antes de avanzar a otra sección.

@@ -855,3 +855,7 @@ Franco cerró visualmente Propuestas en escritorio y móvil. Tras la integració
 Franco eligió Source Serif 4 900 para «Encuentros en la» y «montaña», y DM Sans 800 cursiva para «a tu manera» sobre una pincelada naranja de extremos variados y forma suavemente arqueada. Se integró el diseño de la preview y se amplió el logo un 50 %. En móvil se ajustó la posición vertical para evitar el recorte superior que presentaba la preview. El lema conserva su estado editorial y, si cambia o no está aprobado para publicación, se mantiene el texto alternativo sin fragmentarlo. Source Serif 4 se aloja localmente con su licencia. C-17 continúa abierto.
 
 Verificación acotada: navegador en 1440×900, 390×844 y 320×568; fuente local, lema accesible, canales y encuadre móvil comprobados. Pasaron 16/16 pruebas de `parador.test.mjs` y `contenido.test.mjs`. No se ejecutó `npm run verify` completo por la presión de memoria documentada.
+
+#### Pie · ajustes móviles y cierre visual
+
+Franco redujo el bloque del lema móvil un 15 % y luego otro 10 %, y ajustó su posición hacia la izquierda y abajo. Redujo el logo móvil un 15 % respecto del tamaño anterior y lo bajó 10 px. Cerró visualmente el pie en móvil y escritorio; C-17 permanece abierto y el lema conserva su estado editorial. Comprobación acotada en navegador a 390×844: lema y logo dentro del pie y sin desborde horizontal. No se ejecutó `npm run verify` completo.
