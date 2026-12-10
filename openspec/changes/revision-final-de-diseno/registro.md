@@ -849,3 +849,9 @@ Verificación acotada: 11/11 pruebas de pila, incluido el nuevo cálculo de inte
 #### Propuestas · cierre visual y ajustes finales
 
 Franco cerró visualmente Propuestas en escritorio y móvil. Tras la integración se redujeron las tarjetas de escritorio un 8 %, conservando 16:9; móvil mantiene su tamaño. También se eliminó el contorno de foco de las secciones que aparecía al volver desde rutas como la galería, conservando los indicadores de foco de controles. Se comprobó el foco de las ocho secciones sin contorno. Los cambios posteriores de tamaño no se verificaron a pedido de Franco. C-17 permanece abierto; los estados editoriales no cambian.
+
+#### Pie · tipografía, pincelada y logo
+
+Franco eligió Source Serif 4 900 para «Encuentros en la» y «montaña», y DM Sans 800 cursiva para «a tu manera» sobre una pincelada naranja de extremos variados y forma suavemente arqueada. Se integró el diseño de la preview y se amplió el logo un 50 %. En móvil se ajustó la posición vertical para evitar el recorte superior que presentaba la preview. El lema conserva su estado editorial y, si cambia o no está aprobado para publicación, se mantiene el texto alternativo sin fragmentarlo. Source Serif 4 se aloja localmente con su licencia. C-17 continúa abierto.
+
+Verificación acotada: navegador en 1440×900, 390×844 y 320×568; fuente local, lema accesible, canales y encuadre móvil comprobados. Pasaron 16/16 pruebas de `parador.test.mjs` y `contenido.test.mjs`. No se ejecutó `npm run verify` completo por la presión de memoria documentada.

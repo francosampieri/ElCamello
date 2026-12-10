@@ -10,7 +10,15 @@
   font-family: 'DM Sans';
   src: url('/fuentes/dm-sans-latin-variable.woff2') format('woff2');
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/fuentes/source-serif-4-latin-900.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
   font-display: swap;
 }
 

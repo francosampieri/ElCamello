@@ -198,7 +198,7 @@ La principal ordena Nosotros, Ubicación, Contacto y Preguntas frecuentes. Ubica
 
 ## Pie de página
 
-El pie compartido «Valle al atardecer» usa un campo serrano y el perfil de la panorámica `IMG_9293.HEIC`, de la carpeta Paisaje. El paisaje se muestra sin grano superpuesto. El lema de Presentación ocupa el cielo y comparte el margen izquierdo con el logo, ubicado abajo y ampliado un 30 % respecto de la vista aprobada. Los iconos redondos de WhatsApp, correo e Instagram van abajo a la derecha, con nombres accesibles. El pie reutiliza las condiciones de publicación de Contacto.
+El pie compartido «Valle al atardecer» usa un campo serrano y el perfil de la panorámica `IMG_9293.HEIC`, de la carpeta Paisaje. El paisaje se muestra sin grano superpuesto. Franco aprobó el tratamiento del lema de revisión: «Encuentros en la» y «montaña» en Source Serif 4 900 local, con «a tu manera» en DM Sans 800 cursiva sobre una pincelada naranja arqueada y de extremos irregulares. El bloque se ubica en el cielo y el logo inferior se amplió un 50 % respecto de su tamaño anterior. En móvil se evita recortar la primera línea. El lema mantiene su estado editorial; si se usa otro texto, se conserva su presentación alternativa. Los iconos redondos de WhatsApp, correo e Instagram van abajo a la derecha, con nombres accesibles. El pie reutiliza las condiciones de publicación de Contacto.
 
 ## Revisar una sección
 

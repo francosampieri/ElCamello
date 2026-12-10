@@ -12,15 +12,36 @@ interface Props {
 const { marca } = Astro.props;
 const revision = import.meta.env.DEV;
 const { encabezado: lema } = leerPresentacion(revision);
+const lemaDisenado = lema === 'Encuentros en la montaña. A tu manera';
 const canales = canalesDeContacto(revision);
 ---
 
 <footer class="pie-paisaje">
+  <svg class="filtro-pincel" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="arqueo-pincel-pie" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">
+        <feImage preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='80'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='rgb(128,140,128)'/%3E%3Cstop offset='.55' stop-color='rgb(128,175,128)'/%3E%3Cstop offset='.75' stop-color='rgb(128,155,128)'/%3E%3Cstop offset='1' stop-color='rgb(128,0,128)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0h400v80H0z'/%3E%3C/svg%3E" result="curva" />
+        <feDisplacementMap in="SourceGraphic" in2="curva" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
   <!-- El recorte con cover necesita hasta 850 px de ancho antes de ocupar toda la pantalla. -->
   <Image class="valle" src={valle} alt="" width={1700} widths={[850, 1440, 1700, 1920, 2560, 3200, valle.width]}
     sizes="(max-width: 850px) 850px, 100vw" format="webp" quality={92} loading="lazy" decoding="async" />
   <div class="composicion">
-    <p class:list={['lema', { 'lema-extenso': lema.length > 32 }]}>{lema}</p>
+    {lemaDisenado ? (
+      <p class="lema lema-disenado" aria-label={lema}>
+        <span class="lema-primera" aria-hidden="true">Encuentros en la</span>
+        <span class="lema-montana" aria-hidden="true">montaña</span>
+        <span class="lema-ultima" aria-hidden="true">
+          <svg class="pincel" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M48 15 87 9 154 10 211 7 286 9 342 8 Q355 9 365 13 L348 15 Q358 16 363 18 L354 20 380 21 380 24 358 25 Q382 26 391 28 L360 30 377 31 377 33 365 35 400 38 368 40 Q380 41 384 43 L367 45 394 46 394 49 365 50 Q376 51 379 53 L359 55 390 58 353 60 Q362 61 366 63 L340 64 355 67 307 68 249 71 183 70 116 73 57 72 39 77 Q43 73 47 70 L34 71 38 66 18 66 18 64 34 62 22 61 Q25 58 30 57 L3 55 27 52 13 51 13 48 24 46 0 43 Q13 40 25 40 L13 37 27 34 7 33 7 30 31 28 21 26 Q25 24 35 23 L15 21 40 19 33 17Z" />
+            <path d="M42 12 Q69 7 100 7 L78 10 Q49 12 32 15ZM10 30 Q22 27 40 26 L22 30ZM0 58 Q15 55 33 55 L15 59ZM27 74 Q44 70 68 69 L40 74ZM343 11 Q362 9 373 10 L355 14ZM361 17 Q377 15 383 16 L370 19ZM365 56 Q381 53 389 54 L380 57ZM339 68 Q356 64 369 64 L350 68Z" />
+            <path d="M1 34 Q15 32 25 33 L13 35ZM5 64 20 62 9 65ZM380 24 394 23 386 25ZM378 51 Q391 49 398 49 L388 52Z" />
+          </svg>a tu manera
+        </span>
+      </p>
+    ) : <p class:list={['lema', { 'lema-extenso': lema.length > 32 }]}>{lema}</p>}
     <img class="logo" src={logo.src} width={logo.width} height={logo.height} alt={marca} loading="lazy" decoding="async" />
     {canales.length > 0 && (
       <div class="canales" role="group" aria-label="Canales de contacto">
@@ -67,6 +88,7 @@ const canales = canalesDeContacto(revision);
     background: linear-gradient(transparent, #113a36ae);
     content: '';
   }
+  .filtro-pincel { position: absolute; }
   .composicion {
     --margen-pie: clamp(17px, 5cqi, 53px);
     --tamano-lema: clamp(1.6rem, 4.35cqi, 2.9rem);
@@ -75,7 +97,7 @@ const canales = canalesDeContacto(revision);
     align-items: start;
     gap: 12px;
     min-block-size: max(354px, 39cqi);
-    padding: clamp(17px, 2.05cqi, 23px) var(--margen-pie) clamp(17px, 3.7cqi, 42px);
+    padding: clamp(17px, 3.9cqi, 56px) var(--margen-pie) clamp(17px, 3.7cqi, 42px);
   }
   .lema {
     grid-area: 1 / 1 / 2 / -1;
@@ -91,9 +113,48 @@ const canales = canalesDeContacto(revision);
     max-inline-size: min(100%, 17ch);
     font-size: calc(var(--tamano-lema) * .78);
   }
+  .lema-disenado {
+    width: min(100%, 390px);
+    max-inline-size: none;
+    color: #823216;
+    font: 900 1rem/.84 'Source Serif 4', Georgia, serif;
+    letter-spacing: -.045em;
+    text-wrap: initial;
+    transform: translate(21px, -31px) scale(.95);
+    transform-origin: top left;
+  }
+  .lema-primera, .lema-montana, .lema-ultima { display: block; white-space: nowrap; }
+  .lema-primera { font-size: clamp(22.5px, 2.87cqi, 40.5px); }
+  .lema-montana {
+    margin-top: -.15em;
+    font-size: clamp(56px, 7.4cqi, 107px);
+    letter-spacing: -.055em;
+  }
+  .lema-ultima {
+    position: relative;
+    isolation: isolate;
+    width: max-content;
+    margin: .12em 0 0 1.2em;
+    padding: .04em .34em .13em;
+    color: #faeacb;
+    font: italic 800 clamp(23px, 2.8cqi, 39px)/.84 'DM Sans', sans-serif;
+    letter-spacing: -.025em;
+    transform: rotate(-2deg);
+  }
+  .pincel {
+    position: absolute;
+    z-index: -1;
+    inset: -.18em -.85em -.17em;
+    width: calc(100% + 1.7em);
+    height: calc(100% + .35em);
+    max-width: none;
+    overflow: visible;
+    fill: #ac481f;
+    filter: url(#arqueo-pincel-pie);
+  }
   .logo {
     grid-area: 2 / 1;
-    inline-size: calc(clamp(52px, 7.7cqi, 78px) * 1.3);
+    inline-size: calc(clamp(52px, 7.7cqi, 78px) * 1.3 * 1.5);
     aspect-ratio: 1;
     border-radius: 50%;
     object-fit: cover;
@@ -130,5 +191,9 @@ const canales = canalesDeContacto(revision);
       min-block-size: 344px;
       padding-block: 20px 17px;
     }
+    .lema-disenado { width: min(100%, 330px); transform: translate(21px, -16px) scale(.95); }
+    .lema-primera { font-size: clamp(22.5px, 6.97cqi, 29.2px); }
+    .lema-montana { font-size: clamp(56px, 18cqi, 75px); }
+    .lema-ultima { font-size: clamp(23px, 6.9cqi, 29px); }
   }
 </style>
