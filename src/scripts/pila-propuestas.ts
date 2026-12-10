@@ -34,9 +34,14 @@ export function calcularEntradaPrimera(topSeccion: number, altoVista: number, al
   return recorrido * (1 - progreso * progreso * (3 - 2 * progreso));
 }
 
+export function calcularIntervaloMovil(altoVista: number, tope: number, altoTarjeta: number, margen: number) {
+  return Math.max(0, altoVista - tope - altoTarjeta - margen);
+}
+
 export function activarPilaPropuestas(seccion: HTMLElement) {
   const pila = seccion.querySelector<HTMLElement>('[data-pila]');
   const espacios = Array.from(seccion.querySelectorAll<HTMLElement>('[data-espacio-tarjeta]'));
+  const intervalos = Array.from(seccion.querySelectorAll<HTMLElement>('[data-intervalo-pila]'));
   const tarjetas = espacios.map(espacio => espacio.querySelector<HTMLElement>('[data-tarjeta-pila]'));
   const acciones = espacios.map(espacio => espacio.querySelector<HTMLElement>('[data-accion-exterior]'));
   const encabezado = seccion.querySelector<HTMLElement>('.encabezado-pila');
@@ -61,11 +66,9 @@ export function activarPilaPropuestas(seccion: HTMLElement) {
     if (limites.bottom < 0 || limites.top > innerHeight) return;
     if (entradaInicial) espacios[0].style.setProperty('--entrada-y', `${calcularEntradaPrimera(limites.top, innerHeight, altoEscena, recorridoInicial).toFixed(2)}px`);
     const posiciones = espacios.map(espacio => espacio.getBoundingClientRect().top);
-    if (movil.matches) {
-      const ultimo = posiciones.length - 1;
-      const salida = Math.min(0, posiciones[ultimo] - tope - ultimo * separacion);
-      encabezado?.style.setProperty('--salida-titulo', `${salida.toFixed(2)}px`);
-    }
+    const ultimo = posiciones.length - 1;
+    const salida = Math.min(0, posiciones[ultimo] - tope - ultimo * separacion);
+    encabezado?.style.setProperty('--salida-titulo', `${salida.toFixed(2)}px`);
     const estados = calcularApilado(posiciones, alturas, tope, separacion);
     estados.forEach(({ escala, oscuridad }, indice) => {
       const tarjeta = tarjetas[indice]!;
@@ -90,11 +93,21 @@ export function activarPilaPropuestas(seccion: HTMLElement) {
     if (seccion.style.getPropertyValue('--alto-cabecera') !== altoCabecera) seccion.style.setProperty('--alto-cabecera', altoCabecera);
     activo = !reducirMovimiento.matches;
     seccion.toggleAttribute('data-pila-activa', activo);
-    if (!activo || !movil.matches) encabezado?.style.removeProperty('--salida-titulo');
+    if (!activo) encabezado?.style.removeProperty('--salida-titulo');
     if (!activo || !movil.matches) acciones.forEach(accion => {
       accion?.style.removeProperty('--visibilidad-boton');
       accion?.style.removeProperty('--repliegue-tarjeta');
       accion?.removeAttribute('data-sin-interaccion');
+    });
+    intervalos.forEach((intervalo, indice) => {
+      if (!activo || !movil.matches) {
+        intervalo.style.removeProperty('min-height');
+        return;
+      }
+      const anterior = espacios[indice];
+      const estilo = getComputedStyle(anterior);
+      const alto = calcularIntervaloMovil(innerHeight, parseFloat(estilo.top) || 0, anterior.offsetHeight, parseFloat(estilo.marginBottom) || 0);
+      intervalo.style.minHeight = `${alto}px`;
     });
     if (!activo) {
       espacios[0].style.removeProperty('--entrada-y');

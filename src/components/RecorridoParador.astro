@@ -5,15 +5,14 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
 ---
 
 <div class="recorrido-parador" data-recorrido-parador>
-  <section class="actividades" data-recorrido-actividades aria-labelledby="titulo-actividades"
-    style={`--tramos-actividades: ${actividadesDelRecorrido.length - 1}`}>
-    <div class="escena" data-escena-actividades>
-      <header class="encabezado">
-        <h2 id="titulo-el-parador">El Parador</h2>
-      </header>
-      <div class="composicion">
-        <h3 id="titulo-actividades" class="titulo-actividades">Actividades</h3>
+  <section class="actividades" data-recorrido-actividades aria-labelledby="titulo-actividades">
+    <header class="encabezado" data-encabezado-actividades>
+      <h2 id="titulo-el-parador">El Parador</h2>
+    </header>
+    <div class="composicion">
+      <div class="escena" data-escena-actividades>
         <div class="marco">
+          <h3 id="titulo-actividades" class="titulo-actividades">Actividades</h3>
           {actividadesDelRecorrido.map(({ id, titulo, imagen }, indice) => (
             <figure class="foto-actividad" data-foto-actividad={id} data-activa={indice === 0 || undefined}>
               {imagen ? (
@@ -27,15 +26,15 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
             </figure>
           ))}
         </div>
-        <div class="ventana-titulos" data-ventana-titulos aria-hidden="true">
-          <ul class="lista" data-lista-actividades>
-            {actividadesDelRecorrido.map(({ titulo }) => (
-              <li class="actividad" data-titulo-actividad>
-                <p>{titulo}<span>{titulo}</span></p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      </div>
+      <div class="ventana-titulos" data-ventana-titulos aria-hidden="true">
+        <ul class="lista" data-lista-actividades>
+          {actividadesDelRecorrido.map(({ titulo }) => (
+            <li class="actividad" data-titulo-actividad>
+              <p>{titulo}<span>{titulo}</span></p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -63,6 +62,13 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
 </div>
 
 <style>
+  @font-face {
+    font-family: 'Patrick Hand';
+    src: url('/fuentes/patrick-hand-latin-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
   .recorrido-parador {
     --alto: min(100svh - var(--alto-cabecera), 43rem);
     --tope: calc((100svh - var(--alto)) / 2 + var(--alto-cabecera) / 2);
@@ -71,50 +77,15 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     container-type: inline-size;
   }
 
-  .escena {
-    --relleno-vertical: clamp(1rem, 3svh, 1.85rem);
-    --tamano-parador: clamp(2.45rem, 7cqi, 4.45rem);
-    --tamano-actividades: clamp(2.25rem, 5.5cqi, 4rem);
-    --separacion-encabezado: clamp(.875rem, 3cqi, 1.9rem);
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: var(--separacion-encabezado);
-    padding: var(--relleno-vertical) clamp(1.125rem, 5cqi, 3.5rem);
-    background: var(--superficie);
-  }
-
-  .actividades {
-    --tope: min(6rem, 100svh - var(--alto-escena, var(--alto)) - 1.5rem);
-  }
-  .actividades[data-animado] { height: calc(var(--alto-escena, var(--alto)) + clamp(7rem, 20svh, 11rem) * var(--tramos-actividades)); }
-  [data-animado] > .escena, [data-animado] > .ventana { position: sticky; top: var(--tope); height: var(--alto); }
-  .encabezado { display: flex; align-items: end; justify-content: space-between; gap: .875rem; margin-bottom: 1rem; }
-  .encabezado h2 {
-    margin: 0;
-    font-size: var(--tamano-parador);
-    line-height: .94;
-    letter-spacing: -.062em;
-  }
-  .titulo-actividades {
-    min-width: 0;
-    margin: 0 0 1.25rem;
-    color: var(--tinta);
-    font: 800 var(--tamano-actividades)/1.04 var(--fuente-titular);
-    letter-spacing: -.05em;
-    text-align: center;
-  }
-  [data-animado] .composicion {
-    display: grid;
-    grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
-    grid-template-rows: auto auto;
-    grid-template-areas: 'foto titulo' 'foto lista';
-    align-items: center;
-    align-content: center;
-    gap: .625rem clamp(1.25rem, 5cqi, 3.35rem);
-  }
-  [data-animado] .titulo-actividades { grid-area: titulo; margin: 0; align-self: end; }
-  [data-animado] .marco { grid-area: foto; }
-  [data-animado] .ventana-titulos { grid-area: lista; align-self: start; }
+  .encabezado { padding: clamp(1rem, 3svh, 1.85rem) clamp(1.125rem, 5cqi, 3.5rem) 0; margin-bottom: 1.5rem; text-align: center; }
+  .encabezado h2 { margin: 0; font-size: clamp(2.45rem, 7cqi, 4.45rem); line-height: .94; letter-spacing: -.062em; }
+  .composicion { padding: 0 clamp(1.125rem, 5cqi, 3.5rem); }
+  .titulo-actividades { grid-column: 1 / -1; margin: 0 0 1rem; color: var(--energia); font: 800 clamp(2.25rem, 5.5cqi, 4rem)/1.04 var(--fuente-titular); text-align: center; }
+  .actividades[data-animado] .encabezado { margin-bottom: clamp(140px, 20.8svh, 200px); }
+  .actividades[data-animado] .composicion { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr); gap: clamp(1.25rem, 5cqi, 3.35rem); align-items: start; }
+  .actividades[data-animado] .composicion { row-gap: 0; }
+  .actividades[data-animado] .composicion::after { content: ''; display: block; grid-column: 1 / -1; height: var(--reserva-salida, 0px); pointer-events: none; }
+  .actividades[data-animado] .escena { position: sticky; top: max(0px, calc((100svh - var(--alto-foto, 0px)) / 2)); min-width: 0; margin-top: -20px; }
   .marco {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -134,31 +105,30 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     font-weight: 700;
     font-size: .9rem;
   }
-  [data-animado] .marco {
+  .actividades[data-animado] .marco {
     display: block;
     position: relative;
-    align-self: center;
     width: 100%;
     aspect-ratio: 16 / 9;
     isolation: isolate;
+    transform: translateY(12px);
+    filter: drop-shadow(1px 1px 1px rgb(78 50 30 / 12%));
   }
-  [data-animado] .foto-actividad {
+  .actividades[data-animado] .marco::before { content: ''; position: absolute; z-index: -1; inset: -16px -17px -22px; background: #fcfaf4; clip-path: polygon(0 2%, 9% 1%, 18% 2%, 30% 0, 42% 1%, 54% 0, 66% 2%, 78% 1%, 90% 2%, 100% 0, 99% 13%, 100% 26%, 99% 40%, 100% 55%, 99% 71%, 100% 85%, 99% 100%, 89% 99%, 78% 100%, 67% 98%, 55% 100%, 43% 99%, 32% 100%, 21% 98%, 10% 100%, 0 99%, 1% 84%, 0 70%, 1% 55%, 0 40%, 1% 25%, 0 12%); filter: drop-shadow(0 5px 5px #4a331b55); }
+  .actividades[data-animado] .marco::after { content: ''; position: absolute; z-index: -2; left: 1%; right: 1%; bottom: -41px; height: 55px; background: radial-gradient(ellipse at 15% 65%, rgb(62 39 23 / 48%), transparent 58%), radial-gradient(ellipse at 85% 65%, rgb(62 39 23 / 48%), transparent 58%); filter: blur(10px); pointer-events: none; }
+  .actividades[data-animado] .titulo-actividades { position: absolute; z-index: 5; isolation: isolate; top: 0; left: 51%; display: grid; place-items: center; width: 52%; aspect-ratio: 3.526; margin: 0; padding: 0 .4rem; box-sizing: border-box; color: #3c2018; font: 400 clamp(2rem, 4.5cqi, 4.4rem)/1 'Patrick Hand', cursive; letter-spacing: .035em; text-align: center; transform: translate(-50%, -78%) rotate(-2deg) scale(.9); filter: drop-shadow(0 3px 3px #60452b38); pointer-events: none; }
+  .actividades[data-animado] .titulo-actividades::before { content: ''; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(3deg, transparent 0 6px, rgb(255 255 255 / 5%) 7px 8px), linear-gradient(105deg, rgb(255 255 255 / 13%), transparent 35%, rgb(255 255 255 / 9%)), rgb(236 218 184 / 88%); clip-path: polygon(1% 2%, 8% 1%, 16% 2%, 24% 1%, 33% 2%, 42% 1%, 51% 2%, 60% 1%, 69% 2%, 78% 1%, 88% 2%, 99% 1%, 98.5% 9%, 99.5% 17%, 98.5% 25%, 99.5% 34%, 98.5% 43%, 99.5% 52%, 98.5% 61%, 99.5% 70%, 98.5% 79%, 99.5% 88%, 99% 99%, 90% 98%, 80% 99%, 70% 98%, 60% 99%, 50% 98%, 40% 99%, 30% 98%, 20% 99%, 10% 98%, 1% 99%, 1.5% 90%, .5% 80%, 1.5% 70%, .5% 60%, 1.5% 50%, .5% 40%, 1.5% 30%, .5% 20%, 1.5% 10%); }
+  .actividades[data-animado] .foto-actividad {
     position: absolute;
     inset: 0;
     height: 100%;
     opacity: 0;
-    mix-blend-mode: plus-lighter;
-    transition: opacity 880ms cubic-bezier(.23, 1, .32, 1);
-    /* Ritmo medido en el recorrido de Bellevoire. */
-    transition-timing-function: linear(
-      0, .04 2%, .11 4%, .271 7.6%, .416 11.4%, .535 15.2%, .632 19%,
-      .74 24.7%, .854 34.1%, .928 45.5%, .964 56.8%, .982 68.2%,
-      .991 79.5%, .996 91%, 1
-    );
+    overflow: clip;
+    transition: opacity 880ms linear;
   }
-  [data-animado] .foto-actividad[data-activa] { opacity: 1; }
-  [data-animado] .imagen-actividad { block-size: 100%; }
-  [data-animado] .foto-actividad figcaption {
+  .actividades[data-animado] .foto-actividad[data-activa] { opacity: 1; }
+  .actividades[data-animado] .imagen-actividad { width: 100%; height: 100%; aspect-ratio: auto; }
+  .actividades[data-animado] .foto-actividad figcaption {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -167,32 +137,26 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   }
 
   .ventana-titulos { display: none; }
-  [data-animado] .ventana-titulos {
-    --alto-renglon: clamp(3.5rem, 10svh, 5.5rem);
-    --titulos-visibles: 4;
-    --renglon-foco: 1;
-    display: block;
-    max-block-size: calc(var(--alto-renglon) * var(--titulos-visibles) + 1px);
-    overflow: clip;
-    border-block-end: 1px solid var(--regla);
-  }
-  .lista { list-style: none; margin: 0; padding: 0; }
+  .actividades[data-animado] .ventana-titulos { display: block; position: sticky; top: calc(100svh - var(--alto-lista, 100svh) - var(--ajuste-final, 0px)); align-self: start; min-width: 0; }
+  .lista { list-style: none; margin: 0; padding: max(0px, calc(100svh * .7 / 3 - (clamp(2.25rem, 5.5cqi, 4rem) * 1.04 + 2rem))) 0 0; }
   .actividad {
     --foco-titulo: 0;
     display: flex;
     align-items: center;
-    block-size: var(--alto-renglon);
-    border-block-start: 1px solid var(--regla);
+    min-height: calc((100svh * .7 / 3 - clamp(2.34rem, 3.87cqi, 3.96rem)) * .9 + clamp(2.34rem, 3.87cqi, 3.96rem));
+    border-block-start: 1px solid #806a55;
   }
+  .actividad:first-child { border-block-start: 0; }
   .actividad:first-child { --foco-titulo: 1; }
   .actividad p {
     position: relative;
     width: fit-content;
     margin: 0;
     color: var(--tinta-apagada);
-    font: 800 min(clamp(1.8rem, min(4.6cqi, 6.6svh), 3.15rem), calc(var(--alto-renglon) * .46))/1 var(--fuente-titular);
-    letter-spacing: -.052em;
+    font: 400 clamp(2.34rem, 3.87cqi, 3.96rem)/1 var(--fuente-rotulo);
+    letter-spacing: -.025em;
   }
+  .actividad[data-pasada] p { color: #39271d; }
   .actividad span { position: absolute; inset: 0; color: var(--energia); opacity: var(--foco-titulo); pointer-events: none; }
 
   .instalaciones {
@@ -204,7 +168,7 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   }
   .instalaciones[data-animado] { height: calc(var(--alto) + var(--distancia-instalaciones, 0px)); }
   .ventana { position: relative; isolation: isolate; }
-  .instalaciones[data-animado] > .ventana { overflow: clip visible; }
+  .instalaciones[data-animado] > .ventana { position: sticky; top: var(--tope); height: var(--alto); overflow: clip visible; }
   .ventana::before {
     content: '';
     position: absolute;
@@ -270,10 +234,6 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   .estampa:nth-of-type(3) { --ancho-foto: 49cqi; --posicion-foto: .07; --alto-foto: .712; }
 
   @container (width > 36.875rem) {
-    /* El bloque entra completo antes de fijarse, sin reducir las fotos. */
-    .escena { --separacion-encabezado: .5rem; }
-    .actividades[data-animado] > .escena { height: auto; }
-    [data-animado] .composicion { align-content: start; }
     .instalaciones {
       --centrado-reactivo: 1;
       --amplitud-subida: 1.35;
@@ -300,33 +260,21 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   }
 
   @container (max-width: 36.875rem) {
-    .actividades {
-      --alto: min(100svh, 43rem);
-      --tope: min((100svh - var(--alto)) / 2, 100svh - var(--alto-escena, var(--alto)) - 1rem);
-    }
-    .actividades[data-animado] { height: calc(var(--alto-escena, var(--alto)) + clamp(7rem, 20svh, 11rem) * var(--tramos-actividades)); }
-    [data-animado] > .escena { height: auto; min-height: var(--alto); }
-    .escena {
-      --tamano-parador: clamp(2.45rem, 12.6cqi, 3.5rem);
-      --tamano-actividades: clamp(1.88rem, 9.44cqi, 2.3rem);
-      --alto-renglon-movil: clamp(1.8rem, 5.3svh, 2.8rem);
-      --separacion-encabezado: .75rem;
-      padding-inline: clamp(.95rem, 5cqi, 1.5rem);
-      grid-template-rows: auto auto;
-      align-content: start;
-    }
-    .encabezado { display: grid; gap: .55rem; margin-bottom: 0; }
+    .encabezado { padding: 1rem 1.25rem 0; }
+    .encabezado h2 { font-size: clamp(2.45rem, 12.6cqi, 3.5rem); }
+    .actividades[data-animado] .encabezado { margin-bottom: clamp(4.5rem, 12svh, 6rem); }
+    .composicion { padding-inline: clamp(1.25rem, 5cqi, 1.75rem); }
+    .actividades[data-animado] .composicion { display: block; }
+    .actividades[data-animado] .escena { z-index: 4; top: clamp(3.75rem, 8svh, 5rem); margin-top: 0; }
     .marco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .imagen-actividad, [data-animado] .marco { aspect-ratio: 1; }
-    .titulo-actividades { color: var(--energia); }
-    [data-animado] .composicion {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
-      grid-template-areas: 'titulo' 'foto' 'lista';
-      gap: .9rem;
-    }
-    [data-animado] .ventana-titulos { --alto-renglon: var(--alto-renglon-movil); --titulos-visibles: 5; --renglon-foco: 2; }
-    .actividad p { font-size: clamp(1.4rem, 7.4cqi, 2.05rem); }
+    .imagen-actividad, .actividades[data-animado] .marco { aspect-ratio: 1; }
+    .actividades[data-animado] .marco { transform: none; }
+    .actividades[data-animado] .marco::before { inset: -10px -10px -14px; }
+    .actividades[data-animado] .marco::after { bottom: -31px; height: 45px; }
+    .actividades[data-animado] .titulo-actividades { padding: 0 .35rem; font-size: clamp(1.35rem, 6cqi, 1.8rem); }
+    .lista { padding: .5rem 0 0; }
+    .actividad { justify-content: center; min-height: calc((clamp(5rem, 16svh, 9rem) - clamp(1.55rem, 7cqi, 2.25rem)) * .55 + clamp(1.55rem, 7cqi, 2.25rem)); }
+    .actividad p { font-size: clamp(1.55rem, 7cqi, 2.25rem); text-align: center; }
     .instalaciones { --margen-galeria: 5.7cqi; --separacion-galeria: 5.3cqi; }
     .titulo-instalaciones h3 { font-size: clamp(1.9rem, 9.3cqi, 2.9rem); }
     [data-animado] .titulo-instalaciones { width: 62cqi; }

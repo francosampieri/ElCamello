@@ -19,7 +19,7 @@ export const actividadesDelRecorrido: readonly Actividad[] = [
   { id: 'caminata', titulo: 'Caminata', imagen: { foto: caminata, alt: 'Una persona explora un paso rocoso' } },
   { id: 'palestra', titulo: 'Palestra', imagen: { foto: palestra, alt: 'Torre naranja de escalada entre árboles y montañas' } },
   { id: 'pileta', titulo: 'Pileta', imagen: { foto: pileta, alt: 'Pileta con deck de madera frente a las montañas' } },
-  { id: 'tobogan', titulo: 'Tobogán de agua', imagen: { foto: tobogan, alt: 'Tobogán de agua de dos carriles entre árboles' } },
+  { id: 'tobogan', titulo: 'Tobogán acuático', imagen: { foto: tobogan, alt: 'Tobogán de agua de dos carriles entre árboles' } },
   { id: 'cama-elastica', titulo: 'Cama elástica' },
   { id: 'voley', titulo: 'Vóley', imagen: { foto: voley, alt: 'Jugadora junto a la red en una cancha de arena' } },
   { id: 'futbol', titulo: 'Fútbol' },

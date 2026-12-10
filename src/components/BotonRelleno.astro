@@ -102,5 +102,21 @@ const Accion = href ? 'a' : 'button';
   .estado-whatsapp { position: absolute; z-index: 5; inset: 4px 0; display: flex; justify-content: center; align-items: center; gap: inherit; padding: inherit; border-radius: inherit; background: #fff; color: #0c7a3e; clip-path: circle(0% at 26px 50%); transition: clip-path 450ms cubic-bezier(.785,.135,.15,.86); pointer-events: none; }
   .estado-whatsapp :global(svg) { flex: none; }
   .whatsapp:is(:hover, :focus-visible, :active) .estado-whatsapp { clip-path: circle(140% at 26px 50%); }
+  @media (max-width: 42rem) {
+    .enlace.enlace-relleno { color: #fff; font-weight: 700; }
+    .enlace-relleno::before {
+      border: 1px solid #37b5beaa;
+      background: linear-gradient(150deg, #168994c9, #004b5de8 48%, #007681d1);
+      box-shadow: inset 0 1px 5px #a6f5ec88, inset 0 -2px 7px #23b6bb55, 0 4px 10px #001c2066;
+      backdrop-filter: blur(9px) saturate(1.4);
+    }
+    .relleno, .circulo-flecha { background: #fff; }
+    .circulo-flecha, .etiqueta-revelada { color: var(--accion); }
+    .whatsapp::before {
+      border-color: #48d988aa;
+      background: linear-gradient(150deg, #46b873d1, #075c2de8 48%, #0c7a3ed1);
+      box-shadow: inset 0 1px 5px #c7ffdb88, inset 0 -2px 7px #40cd7855, 0 4px 10px #062d1966;
+    }
+  }
   @media (prefers-reduced-motion: reduce) { .relleno, .etiqueta-revelada, .flecha, .estado-whatsapp { transition: none; } }
 </style>

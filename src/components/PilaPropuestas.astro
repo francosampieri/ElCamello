@@ -6,6 +6,17 @@ import BotonPropuesta from './BotonPropuesta.astro';
 
 interface Props { paneles: PanelDePropuesta[]; panoramica?: boolean; botonRelleno?: boolean; composicion?: 'pie' | 'extremos' | 'centro' | 'franja'; botonArriba?: boolean; resumenUnaLinea?: boolean; botonExteriorMovil?: boolean; botonEsquina?: 'naranja' | 'petroleo' | 'crema'; entradaInicial?: boolean }
 const { paneles, panoramica = false, botonRelleno = false, composicion, botonArriba = false, resumenUnaLinea = false, botonExteriorMovil = false, botonEsquina, entradaInicial = false } = Astro.props;
+const destacados: Record<string, string> = {
+  empresas: 'en la montaña',
+  'cumpleanos-adultos': 'a tu manera',
+  'primaria-padres': 'entre compañeros',
+  'arma-tu-propuesta': 'tu propuesta',
+};
+function partesTitulo(id: string, titulo: string) {
+  const final = destacados[id];
+  if (!final || !titulo.toLocaleLowerCase('es').endsWith(final)) return [titulo, ''];
+  return [titulo.slice(0, -final.length).trimEnd(), titulo.slice(-final.length)];
+}
 ---
 
 <section id="propuestas" class="propuestas-pila" data-propuestas-pila data-entrada-inicial={entradaInicial || undefined} data-boton-esquina={botonEsquina} data-boton-exterior-movil={botonExteriorMovil || undefined} data-composicion={composicion} data-resumen-una-linea={resumenUnaLinea || undefined} data-boton-arriba={botonArriba || undefined} data-pila-panoramica={panoramica || undefined} aria-labelledby="titulo-pila" tabindex="-1" style={`--cantidad: ${paneles.length}`}>
@@ -25,7 +36,7 @@ const { paneles, panoramica = false, botonRelleno = false, composicion, botonArr
               format="webp" loading={indice === 0 ? 'eager' : 'lazy'} decoding="async" />
             <div class="contenido-tarjeta">
               <div class="texto-tarjeta">
-                <h3 id={`titulo-pila-${id}`}>{titulo}</h3>
+                <h3 id={`titulo-pila-${id}`}><span class="titulo-normal">{partesTitulo(id, titulo)[0]}</span>{partesTitulo(id, titulo)[1] && <> <span class="titulo-resaltado">{partesTitulo(id, titulo)[1]}</span></>}</h3>
                 <p id={`resumen-propuesta-${id}`} class="resumen">{resumen}</p>
               </div>
               {botonRelleno ? <BotonRelleno href={href} titulo={titulo} etiqueta={etiquetaAccion} whatsapp={whatsapp} /> : <a class:list={['enlace', { 'enlace-expandible': panoramica }]} href={href} aria-label={`Ver más sobre ${titulo}`}>
@@ -43,7 +54,7 @@ const { paneles, panoramica = false, botonRelleno = false, composicion, botonArr
             {botonEsquina && <div class="accion-esquina"><BotonPropuesta href={href} titulo={titulo} variante={whatsapp ? 'whatsapp' : botonEsquina} etiqueta={etiquetaAccion} /></div>}
             <div class="sombra-pila" aria-hidden="true"></div>
           </article>
-          {botonExteriorMovil && <div class="accion-exterior" data-accion-exterior><BotonRelleno href={href} titulo={titulo} etiqueta={etiquetaAccion ?? 'Ver propuesta'} whatsapp={whatsapp} /></div>}
+          {botonExteriorMovil && <div class="accion-exterior" data-accion-exterior><BotonRelleno href={href} titulo={titulo} etiqueta={etiquetaAccion ?? 'Ver Propuesta'} whatsapp={whatsapp} /></div>}
         </div>
       </>
     ))}
@@ -176,7 +187,7 @@ const { paneles, panoramica = false, botonRelleno = false, composicion, botonArr
   .intervalo, .final-pila { display: none; }
   .accion-exterior { display: none; }
   .accion-esquina { display: none; }
-  [data-pila-activa] .encabezado-pila { position: sticky; top: var(--tope-titulo); }
+  [data-pila-activa] .encabezado-pila { position: sticky; top: var(--tope-titulo); translate: 0 var(--salida-titulo, 0px); }
   [data-pila-activa] .espacio-tarjeta {
     position: sticky;
     top: calc(var(--tope-tarjeta) + var(--indice) * var(--separacion));
@@ -286,6 +297,102 @@ const { paneles, panoramica = false, botonRelleno = false, composicion, botonArr
     [data-composicion] .contenido-tarjeta { padding: .65rem 1rem; gap: .5rem; }
     [data-composicion] .texto-tarjeta h3 { font-size: 1.4rem; max-width: 32ch; }
     [data-composicion] .resumen { font-size: .8rem; margin-top: .4rem; line-height: 1.25; }
+  }
+
+  /* Composición aprobada para la pila fotográfica de la principal. */
+  [data-boton-esquina][data-boton-exterior-movil] {
+    --alto-titulo: calc(var(--tamano-titulo) * 1.24);
+    --aire-titulo: calc(clamp(.75rem, 2.3svh, 1.4rem) + 10px);
+  }
+  [data-boton-esquina][data-boton-exterior-movil] .encabezado-pila h2 {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin-inline: auto;
+    padding: .14em .5em .18em;
+    color: var(--superficie);
+    text-align: center;
+  }
+  [data-boton-esquina][data-boton-exterior-movil] .encabezado-pila h2::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -.04em -.08em;
+    background: url('/cinta.png') center / 100% 100% no-repeat;
+    transform: scaleY(1.15);
+  }
+  [data-boton-esquina][data-boton-exterior-movil] .tarjeta { border-radius: 3.5cqi; }
+  [data-boton-esquina][data-boton-exterior-movil] .tarjeta::before {
+    background: linear-gradient(0deg, #071b17ed 0%, #071b1799 24%, #071b1700 58%);
+  }
+  [data-boton-esquina][data-boton-exterior-movil] .resumen { display: none; }
+  [data-boton-esquina][data-boton-exterior-movil] .texto-tarjeta { width: 100%; max-width: none; }
+  [data-boton-esquina][data-boton-exterior-movil] .texto-tarjeta h3 {
+    max-width: none;
+    margin: 0;
+    font: 700 clamp(1.3rem, 6.5cqi, 4.6rem)/1 'Oswald', sans-serif;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+  }
+  [data-boton-esquina][data-boton-exterior-movil] .titulo-normal,
+  [data-boton-esquina][data-boton-exterior-movil] .titulo-resaltado {
+    display: block;
+    transform: scaleY(1.1);
+    transform-origin: center bottom;
+  }
+  [data-boton-esquina][data-boton-exterior-movil] .titulo-normal { color: #fff; }
+  [data-boton-esquina][data-boton-exterior-movil] .titulo-resaltado {
+    color: #008c91;
+    font: 400 clamp(1.2rem, 5.7cqi, 4rem)/1 'Permanent Marker', cursive;
+    letter-spacing: -.03em;
+    white-space: nowrap;
+  }
+  @media (min-width: 42.001rem) {
+    [data-pila-panoramica][data-boton-esquina][data-boton-exterior-movil] .pila {
+      width: min(73.7955%, calc(var(--alto-disponible) * 16 / 9 * .98394));
+    }
+    [data-boton-esquina][data-boton-exterior-movil][data-composicion] .contenido-tarjeta {
+      display: block;
+      inset: auto 42% 4.5% 4.2%;
+      padding: 0;
+      text-align: left;
+    }
+    [data-boton-esquina][data-boton-exterior-movil][data-composicion] .texto-tarjeta h3 {
+      max-width: none;
+      margin: 0;
+      font-size: clamp(1.3rem, 6.5cqi, 4.6rem);
+      line-height: 1;
+    }
+    [data-boton-esquina][data-boton-exterior-movil] .accion-esquina {
+      top: auto;
+      right: 4.7%;
+      bottom: 8.5%;
+      width: 32%;
+      height: 13%;
+    }
+  }
+  @media (max-width: 42rem) {
+    [data-boton-esquina][data-boton-exterior-movil] {
+      --tamano-titulo: clamp(2.75rem, 7.92vw, 5.225rem);
+      --aire-titulo: clamp(.75rem, 2.3svh, 1.4rem);
+      --escala-accion: 1.243;
+    }
+    [data-boton-esquina][data-boton-exterior-movil][data-composicion] .contenido-tarjeta {
+      display: block;
+      inset: auto 5% 3.5%;
+      padding: 0;
+      text-align: center;
+    }
+    [data-boton-esquina][data-boton-exterior-movil][data-composicion] .texto-tarjeta h3 {
+      max-width: none;
+      margin: 0;
+      font-size: clamp(1.15rem, 8cqi, 2.2rem);
+      line-height: 1;
+      text-align: center;
+    }
+    [data-boton-esquina][data-boton-exterior-movil] .titulo-resaltado {
+      font-size: clamp(1rem, 6.8cqi, 1.9rem);
+    }
   }
 </style>
 

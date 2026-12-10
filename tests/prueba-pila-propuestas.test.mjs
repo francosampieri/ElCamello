@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { calcularApilado, calcularVisibilidadBoton, calcularEntradaPrimera } from '../src/scripts/pila-propuestas.ts';
+import { calcularApilado, calcularVisibilidadBoton, calcularEntradaPrimera, calcularIntervaloMovil } from '../src/scripts/pila-propuestas.ts';
 
 const alturas = [600, 600, 600];
+
+test('la tarjeta siguiente espera fuera de pantalla hasta que la anterior se fija', () => {
+  assert.equal(calcularIntervaloMovil(844, 93, 420, 36), 295);
+  assert.equal(calcularIntervaloMovil(568, 100, 450, 36), 0);
+  assert.equal(calcularIntervaloMovil(844, 105, 420, 24), 295);
+});
 
 test('la primera tarjeta espera a que asome la sección y extiende la entrada hasta antes del sticky', () => {
   assert.equal(calcularEntradaPrimera(900, 900, 690, 120), 120);

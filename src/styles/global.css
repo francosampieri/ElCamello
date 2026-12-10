@@ -22,6 +22,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fuentes/oswald-latin-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Permanent Marker';
+  src: url('/fuentes/permanent-marker-latin-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 
 :root {
@@ -73,6 +89,7 @@ img { display: block; max-width: 100%; height: auto; }
 figcaption { margin-block-start: .35rem; }
 a { color: var(--accion); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+section[tabindex="-1"]:focus { outline: none; }
 
 .salto {
   position: fixed;

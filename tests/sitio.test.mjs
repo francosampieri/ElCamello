@@ -141,7 +141,7 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   assert.deepEqual([...parador.matchAll(/data-foto-instalacion="([^"]+)"/g)].map(([, id]) => id), [
     'quincho-terraza', 'quincho-mesas', 'habitaciones', 'living',
   ]);
-  for (const texto of ['Caminata', 'Palestra', 'Pileta', 'Tobogán de agua', 'Cama elástica', 'Vóley', 'Fútbol', 'Pool', 'Metegol', 'Ping-pong', 'Quincho', 'Habitaciones', 'Living']) {
+  for (const texto of ['Caminata', 'Palestra', 'Pileta', 'Tobogán acuático', 'Cama elástica', 'Vóley', 'Fútbol', 'Pool', 'Metegol', 'Ping-pong', 'Quincho', 'Habitaciones', 'Living']) {
     assert.ok(parador.includes(texto), texto);
   }
   const fotosPendientes = [...parador.matchAll(/<figure\b[^>]*data-foto-actividad="([^"]+)"[^>]*><div\b[^>]*data-foto-pendiente/g)].map(([, id]) => id);
@@ -167,10 +167,10 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   assert.match(personalizada, /data-icono-whatsapp/);
   assert.equal((propuestas.match(/id="titulo-pila-arma-tu-propuesta"/g) ?? []).length, 1);
   assert.ok(propuestas.indexOf('id="titulo-pila-arma-tu-propuesta"') > propuestas.indexOf('id="titulo-pila-primaria-padres"'));
-  assert.match(propuestas, /aria-label="Ver propuesta: Team Building en la montaña"/);
+  assert.match(propuestas, /aria-label="Ver Propuesta: Team Building en la montaña"/);
   assert.match(propuestas, /<p\b[^>]*>Jornadas al aire libre con actividades para competir sanamente y trabajar en equipo<\/p>/);
-  assert.match(propuestas, /aria-label="Ver propuesta: Tu cumpleaños, a tu manera"/);
-  assert.match(propuestas, /aria-label="Ver propuesta: Día de campo entre compañeros"/);
+  assert.match(propuestas, /aria-label="Ver Propuesta: Tu cumpleaños, a tu manera"/);
+  assert.match(propuestas, /aria-label="Ver Propuesta: Día de campo entre compañeros"/);
   const bajadaPrimaria = propuestas.match(/id="resumen-propuesta-primaria-padres"[^>]*>([^<]*)<\/p>/)?.[1];
   assert.equal(bajadaPrimaria, 'Un día para que los chicos jueguen y compartan actividades al aire libre');
   const fotoPrimaria = propuestas.match(/<img\b[^>]*\bsrc="([^"]*c16-primaria-portada-escolar[^"]*)"/)?.[1];
@@ -183,7 +183,7 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
   assert.equal((await cargar(base, fotoCumple.replaceAll('&amp;', '&'))).status, 200);
   assert.ok(propuestas.indexOf('Armá tu propuesta') > propuestas.lastIndexOf('Ver más'));
   for (const [, ruta] of rutas) {
-    assert.match(propuestas, new RegExp(`href="${ruta}"[^>]*aria-label="Ver propuesta: `));
+    assert.match(propuestas, new RegExp(`href="${ruta}"[^>]*aria-label="Ver Propuesta: `));
   }
 
   const nosotros = html.slice(html.indexOf('id="nosotros"'), html.indexOf('id="ubicacion"'));

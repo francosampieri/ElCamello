@@ -1,7 +1,7 @@
 ---
 import WhatsApp from '../assets/marcas/whatsapp.svg';
 interface Props { href?: string; titulo: string; variante: 'naranja' | 'petroleo' | 'crema' | 'whatsapp'; etiqueta?: string }
-const { href, titulo, variante, etiqueta = 'Ver propuesta' } = Astro.props;
+const { href, titulo, variante, etiqueta = 'Ver Propuesta' } = Astro.props;
 const Accion = href ? 'a' : 'button';
 ---
 
@@ -82,5 +82,40 @@ const Accion = href ? 'a' : 'button';
   .estado-whatsapp :global(svg) { flex: none; }
   .whatsapp:is(:hover, :focus-visible, :active) .estado-whatsapp { clip-path: circle(140% at 30px 50%); }
   .whatsapp:is(:hover, :focus-visible, :active) :global(svg) { transform: none; }
+  @media (min-width: 42.001rem) {
+    .boton-propuesta {
+      scale: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 44px;
+      padding: 0 20% 0 13%;
+      border: 1px solid #37b5beaa;
+      background: linear-gradient(150deg, #1689949c, #004b5dcc 48%, #007681a8);
+      color: #fff;
+      font: 700 clamp(.8rem, 2.2cqi, 1.35rem)/1 var(--fuente-lectura);
+      box-shadow: inset 0 1px 5px #a6f5ec88, inset 0 -2px 7px #23b6bb55, 0 5px 14px #001c20a8;
+      backdrop-filter: blur(9px) saturate(1.4);
+    }
+    .crema { --circulo: 4.85cqi; --desfase: 6%; }
+    .crema .relleno-crema { background: #fff; }
+    .crema .texto-revelado { color: var(--accion); }
+    .crema .icono {
+      width: var(--circulo);
+      height: var(--circulo);
+      border: 2px solid #fff;
+      background: #fff;
+      color: var(--accion);
+    }
+    .crema:is(:hover, :focus-visible, :active) .icono { border-color: var(--accion); }
+    .crema:is(:hover, :focus-visible, :active) .icono .entrada { transform: translate(-50%, -50%) scale(1); }
+    .crema:is(:hover, :focus-visible, :active) .icono .salida { transform: translate(70%, -50%) scale(0); }
+    .boton-propuesta.whatsapp {
+      padding: 0 8%;
+      gap: .5em;
+      border-color: #48d988aa;
+      background: linear-gradient(150deg, #46b873a8, #075c2dcc 48%, #0c7a3eba);
+      box-shadow: inset 0 1px 5px #c7ffdb88, inset 0 -2px 7px #40cd7855, 0 5px 14px #062d19a8;
+    }
+  }
   @media (prefers-reduced-motion: reduce) { .boton-propuesta, svg, .relleno-crema, .texto-revelado, .crema .icono svg, .estado-whatsapp { transition: none; } }
 </style>

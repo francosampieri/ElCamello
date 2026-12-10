@@ -2,13 +2,37 @@ import { calcularParallaxFoto } from './parallax-instalaciones.ts';
 
 const limitar = (valor: number, maximo = 1) => Math.min(maximo, Math.max(0, valor));
 
-export function calcularTrasladoTitulos(foco: number, altoRenglon: number, distanciaMaxima: number, renglonFoco: number) {
-  return -limitar((foco - renglonFoco) * altoRenglon, distanciaMaxima) || 0;
+export function calcularEstadoActividades(filas: readonly { centro: number; alto: number }[], guia: number, suavizar: boolean) {
+  let activa = 0;
+  let mejor = Infinity;
+  const focos: number[] = [];
+  const pasadas: boolean[] = [];
+  filas.forEach(({ centro, alto }, indice) => {
+    const distancia = alto > 0 ? (centro - guia) / alto : Infinity;
+    const foco = limitar(1 - Math.abs(distancia));
+    focos.push(suavizar ? foco * foco * (3 - 2 * foco) : foco);
+    pasadas.push(distancia < 0);
+    if (Math.abs(distancia) < mejor) { mejor = Math.abs(distancia); activa = indice; }
+  });
+  return { activa, focos, pasadas };
 }
 
 export function calcularProgresoCentrado(posicionSuperior: number, tramo: number) {
   const avance = limitar(1 - posicionSuperior / tramo);
   return avance * avance * (3 - 2 * avance);
+}
+
+export function calcularReservaSalida(altoVista: number, guia: number, altoUltimaFila: number) {
+  return Math.max(0, altoVista - guia - altoUltimaFila / 2);
+}
+
+export function calcularAjusteFinal(reserva: number, altoUltimaFila: number) {
+  return Math.min(Math.max(0, reserva), Math.max(0, altoUltimaFila));
+}
+
+export function calcularGuiaSalida(guia: number, reserva: number, distanciaHastaVista: number, centroUltima = Infinity) {
+  const posicion = reserva > 0 ? guia + limitar(1 - distanciaHastaVista / reserva) * reserva : guia;
+  return distanciaHastaVista <= 0 ? Math.min(posicion, centroUltima) : posicion;
 }
 
 function progreso(seccion: HTMLElement, escena: HTMLElement, distancia: number) {
@@ -19,12 +43,13 @@ function progreso(seccion: HTMLElement, escena: HTMLElement, distancia: number) 
 export function activarRecorridoParador(raiz: HTMLElement) {
   const actividades = raiz.querySelector<HTMLElement>('[data-recorrido-actividades]');
   const escena = raiz.querySelector<HTMLElement>('[data-escena-actividades]');
+  const marco = escena?.querySelector<HTMLElement>('.marco');
+  const encabezado = raiz.querySelector<HTMLElement>('[data-encabezado-actividades]');
   const instalaciones = raiz.querySelector<HTMLElement>('[data-recorrido-instalaciones]');
   const ventana = raiz.querySelector<HTMLElement>('[data-ventana-instalaciones]');
   const pista = raiz.querySelector<HTMLElement>('[data-pista-instalaciones]');
   const fotos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-foto-actividad]'));
   const titulos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-titulo-actividad]'));
-  const ventanaTitulos = raiz.querySelector<HTMLElement>('[data-ventana-titulos]');
   const lista = raiz.querySelector<HTMLElement>('[data-lista-actividades]');
   const fotosInstalaciones = Array.from(raiz.querySelectorAll<HTMLElement>('[data-foto-instalacion]'));
   const marcosInstalaciones = fotosInstalaciones.flatMap(figura => {
@@ -34,17 +59,13 @@ export function activarRecorridoParador(raiz: HTMLElement) {
     return base && marco && imagen ? [{ figura, base, marco, imagen, sizesOriginal: imagen.sizes }] : [];
   });
 
-  if (!actividades || !escena || !instalaciones || !ventana || !pista || !ventanaTitulos || !lista || fotos.length < 2 || fotos.length !== titulos.length) return;
+  if (!actividades || !escena || !marco || !encabezado || !instalaciones || !ventana || !pista || !lista || fotos.length < 2 || fotos.length !== titulos.length) return;
 
   const alturaSuficiente = matchMedia('(min-height: 28rem)');
   const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
+  const pantallaMovil = matchMedia('(max-width: 36.875rem)');
   let fotoActiva = 0;
-  let distanciaActividades = 0;
   let distanciaInstalaciones = 0;
-  let altoTitulo = 0;
-  let renglonFoco = 1;
-  let distanciaTitulos = 0;
-  let avanceAnterior = -1;
   let trasladoAnterior = -1;
   let centrarInstalaciones = false;
   let tramoCentrado = 1;
@@ -54,23 +75,40 @@ export function activarRecorridoParador(raiz: HTMLElement) {
 
   function dibujar() {
     cuadro = 0;
-    if (!actividades || !escena || !instalaciones || !ventana || !pista || !lista) return;
+    if (!actividades || !escena || !marco || !encabezado || !instalaciones || !ventana || !pista || !lista) return;
 
-    if (distanciaActividades > 0) {
-      const avance = progreso(actividades, escena, distanciaActividades) / distanciaActividades * (fotos.length - 1);
-      if (avance !== avanceAnterior) {
-        const siguiente = Math.round(avance);
-        if (siguiente !== fotoActiva) {
-          fotos[fotoActiva]?.removeAttribute('data-activa');
-          fotos[siguiente]?.setAttribute('data-activa', '');
-          fotoActiva = siguiente;
-        }
-        const paso = Math.floor(avance);
-        const mezcla = limitar((avance - paso - .17) / .66);
-        const foco = paso + mezcla * mezcla * (3 - 2 * mezcla);
-        titulos.forEach((titulo, indice) => titulo.style.setProperty('--foco-titulo', String(limitar(1 - Math.abs(foco - indice)))));
-        lista.style.transform = `translate3d(0, ${calcularTrasladoTitulos(foco, altoTitulo, distanciaTitulos, renglonFoco)}px, 0)`;
-        avanceAnterior = avance;
+    if (actividades.hasAttribute('data-animado')) {
+      const movil = pantallaMovil.matches;
+      const posicionSiguiente = instalaciones.getBoundingClientRect().top;
+      let guia = innerHeight / 2;
+      if (movil) {
+        const limite = Math.min(innerHeight - 24, Math.max(0, marco.getBoundingClientRect().bottom + 18));
+        const recorte = Math.min(lista.offsetHeight, Math.max(0, limite - lista.getBoundingClientRect().top));
+        lista.style.clipPath = `inset(${recorte}px 0 0 0)`;
+        guia = marco.getBoundingClientRect().bottom + (Number.parseFloat(getComputedStyle(lista).paddingTop) || 0) + titulos[0].offsetHeight / 2;
+      } else {
+        lista.style.removeProperty('clip-path');
+      }
+      const reserva = Number.parseFloat(actividades.style.getPropertyValue('--reserva-salida')) || 0;
+      const ajusteFinal = Number.parseFloat(actividades.style.getPropertyValue('--ajuste-final')) || 0;
+      const ultima = titulos[titulos.length - 1].getBoundingClientRect();
+      guia = calcularGuiaSalida(guia, Math.max(0, reserva - ajusteFinal), posicionSiguiente - innerHeight, ultima.top + ultima.height / 2);
+      const posicion = escena.getBoundingClientRect().top;
+      const tope = Number.parseFloat(getComputedStyle(escena).top) || 0;
+      encabezado.style.opacity = String(limitar((posicion - tope) / 60));
+      const filas = titulos.map(titulo => {
+        const rect = titulo.getBoundingClientRect();
+        return { centro: rect.top + rect.height / 2, alto: rect.height };
+      });
+      const estado = calcularEstadoActividades(filas, guia, movil);
+      titulos.forEach((titulo, indice) => {
+        titulo.style.setProperty('--foco-titulo', String(estado.focos[indice]));
+        titulo.toggleAttribute('data-pasada', estado.pasadas[indice]);
+      });
+      if (estado.activa !== fotoActiva) {
+        fotos[fotoActiva]?.removeAttribute('data-activa');
+        fotos[estado.activa]?.setAttribute('data-activa', '');
+        fotoActiva = estado.activa;
       }
     }
 
@@ -114,7 +152,7 @@ export function activarRecorridoParador(raiz: HTMLElement) {
   }
 
   function medir() {
-    if (!actividades || !escena || !instalaciones || !ventana || !pista || !ventanaTitulos || !lista) return;
+    if (!actividades || !escena || !marco || !encabezado || !instalaciones || !ventana || !pista || !lista) return;
     const animar = alturaSuficiente.matches && !movimientoReducido.matches;
     actividades.toggleAttribute('data-animado', animar);
     instalaciones.toggleAttribute('data-animado', animar);
@@ -144,18 +182,32 @@ export function activarRecorridoParador(raiz: HTMLElement) {
     }
     if (!centrarInstalaciones) instalaciones.style.removeProperty('--avance-centrado');
 
-    // El encuadre y el contenido determinan el alto real de la escena.
-    // Medirlo evita recortes y conserva toda la distancia del recorrido.
-    actividades.style.setProperty('--alto-escena', `${escena.offsetHeight}px`);
-    distanciaActividades = Math.max(0, actividades.offsetHeight - escena.offsetHeight);
-    altoTitulo = titulos[0].getBoundingClientRect().height;
-    renglonFoco = Number.parseFloat(getComputedStyle(ventanaTitulos).getPropertyValue('--renglon-foco')) || 1;
-    distanciaTitulos = Math.max(0, lista.scrollHeight - ventanaTitulos.clientHeight);
+    if (animar) {
+      const altoFoto = `${marco.getBoundingClientRect().height}px`;
+      if (escena.style.getPropertyValue('--alto-foto') !== altoFoto) escena.style.setProperty('--alto-foto', altoFoto);
+      const altoUltimaFila = titulos[titulos.length - 1].getBoundingClientRect().height;
+      const guiaSalida = pantallaMovil.matches
+        ? (Number.parseFloat(getComputedStyle(escena).top) || 0) + marco.getBoundingClientRect().height
+          + (Number.parseFloat(getComputedStyle(lista).paddingTop) || 0) + titulos[0].offsetHeight / 2
+        : innerHeight / 2;
+      const reservaSalida = calcularReservaSalida(innerHeight, guiaSalida, altoUltimaFila);
+      const reserva = `${reservaSalida}px`;
+      if (actividades.style.getPropertyValue('--reserva-salida') !== reserva) actividades.style.setProperty('--reserva-salida', reserva);
+      const ajuste = `${calcularAjusteFinal(reservaSalida, altoUltimaFila)}px`;
+      if (actividades.style.getPropertyValue('--ajuste-final') !== ajuste) actividades.style.setProperty('--ajuste-final', ajuste);
+      const altoLista = `${lista.getBoundingClientRect().height}px`;
+      if (actividades.style.getPropertyValue('--alto-lista') !== altoLista) actividades.style.setProperty('--alto-lista', altoLista);
+    } else {
+      escena.style.removeProperty('--alto-foto');
+      actividades.style.removeProperty('--reserva-salida');
+      actividades.style.removeProperty('--ajuste-final');
+      actividades.style.removeProperty('--alto-lista');
+      encabezado.style.removeProperty('opacity');
+      lista.style.removeProperty('clip-path');
+    }
     distanciaInstalaciones = instalaciones.hasAttribute('data-animado') ? Math.max(0, pista.scrollWidth - ventana.clientWidth) : 0;
     instalaciones.style.setProperty('--distancia-instalaciones', `${distanciaInstalaciones}px`);
     if (!distanciaInstalaciones) pista.style.removeProperty('transform');
-    if (!distanciaActividades) lista.style.removeProperty('transform');
-    avanceAnterior = -1;
     trasladoAnterior = -1;
     solicitarCuadro();
   }
@@ -166,6 +218,8 @@ export function activarRecorridoParador(raiz: HTMLElement) {
   const observador = new ResizeObserver(medir);
   observador.observe(ventana);
   observador.observe(pista);
+  observador.observe(marco);
+  observador.observe(lista);
   for (const foto of fotosInstalaciones) observador.observe(foto);
   medir();
 }

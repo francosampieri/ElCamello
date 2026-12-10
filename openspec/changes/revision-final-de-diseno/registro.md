@@ -803,3 +803,49 @@ Verificación: `npm run verify` pasó con 72/72 pruebas y 73 archivos Astro sin 
 Franco aprobó la máscara crema que nace desde la flecha y revela el texto petróleo, acompañada por una ampliación suave del botón del 5 % al interactuar. El efecto se aplica con hover, foco y pulsación; movimiento reducido cambia de estado sin transición. La revisión visual de Galería queda cerrada en móvil y escritorio. C-17 sigue abierto y los textos y medios conservan sus estados editoriales.
 
 Verificación: `npm run verify` pasó con 72/72 pruebas y 73 archivos Astro sin diagnósticos, incluidos ambos builds. En la principal se comprobó la máscara y la escala al pasar el cursor a 1440×900, y el área táctil de 44 px y la ausencia de transición con movimiento reducido a 390×844. Se retiraron las previews de Galería de esta etapa y se detuvieron los servidores locales usados para la revisión.
+
+#### Actividades · composición aprobada integrada
+
+Franco pidió integrar la composición de escritorio y la variante móvil `actividades-espacio`: encabezado inicial, marco de papel rasgado con sombra inferior y cinta centrada, foto fija y lista que avanza naturalmente. Los nombres usan Bree Serif; el título sobre la cinta usa Patrick Hand, incorporada localmente con su licencia. En escritorio el foco sigue el centro de pantalla; en móvil usa la posición inicial de Caminata y transiciona gradualmente a la actividad siguiente. El marco es 16:9 en escritorio y cuadrado en móvil. La selección de revisión usa «Tobogán acuático»; los estados editoriales se conservan y el build público mantiene la alternativa sin medios pendientes. Instalaciones conserva su recorrido. Con movimiento reducido o sin JavaScript se ofrece la grilla estática.
+
+Verificación: baseline anterior de recorrido 4/4; los casos nuevos de foco fallaron antes de implementar el contrato y pasaron después. En navegador se cotejaron medidas de la principal con las previews en 1440×900 y 390×844, foco móvil gradual y reversible, tamaños cuadrados también en 320×568, recorrido de Instalaciones y alternativa de movimiento reducido. Sin JavaScript se verificaron las diez figuras visibles y sin desborde dentro de Actividades; a 320 px la página completa presentó desborde horizontal fuera de esa sección, pendiente de análisis.
+
+La primera ejecución de `npm run verify` terminó por falta de memoria durante Astro Check. En el único reintento Astro revisó 73 archivos sin diagnósticos y pasaron 70 pruebas, pero los dos builds fallaron por memoria. Ejecutados después por separado, los tests del build público y del build con datos aprobados pasaron 2/2. No se declara que una ejecución completa de `npm run verify` haya pasado en este estado.
+
+#### Actividades · salida hacia Instalaciones
+
+Franco señaló que el bloque naranja aparecía al empezar Metegol, antes de llegar a la última actividad. Se agregó una reserva de scroll adaptable después de la lista para que Instalaciones empiece a asomar cuando Ping-pong alcanza su foco máximo. La reserva forma parte del recorrido y permite que el marco continúe fijo; al volver hacia arriba, el comportamiento se revierte. No se añade a la grilla sin movimiento.
+
+Verificación: caso nuevo de cálculo en `tests/recorrido.test.mjs`, RED antes del cambio y GREEN después. En navegador se comprobó el borde de entrada al enfocar Metegol y Ping-pong, y el retorno, en 1440×900, 390×844 y 320×568. En las tres vistas el bloque naranja llega al borde inferior al alcanzar el foco de Ping-pong. `npm run verify` pasó completo: 73 archivos Astro sin diagnósticos y 73/73 pruebas, incluidos ambos builds.
+
+#### Actividades · foco al final de la lista
+
+Franco pidió evitar que la lista siga subiendo y deje un vacío al final. La lista se fija cuando la última fila queda visible y el foco avanza progresivamente sobre las últimas actividades; al alcanzar Ping-pong, Instalaciones empieza a entrar. Durante la entrada, el foco se conserva en la última foto. El comportamiento se revierte al subir y no se aplica a la grilla sin movimiento.
+
+Se verificaron la posición fija de la última fila, el avance y retorno del foco, la foto y la entrada naranja en 1440×900, 390×844 y 320×568. El caso nuevo de cálculo falló antes del ajuste y pasó después. `npm run verify` pasó completo: 73 archivos Astro sin diagnósticos y 74/74 pruebas, incluidos ambos builds.
+
+#### Actividades · última fila más arriba
+
+Franco pidió que la lista suba una fila más antes de detenerse, dejando la última actividad en la posición que ocupaba la penúltima y reduciendo el espacio inferior. El ajuste se limita al recorrido disponible en vistas pequeñas; el foco continúa hasta la última y el bloque naranja entra cuando alcanza el máximo. Se comprobó la posición, el foco, el retorno y la entrada naranja en 1440×900, 390×844 y 320×568. `npm run verify` pasó completo: 73 archivos Astro sin diagnósticos y 75/75 pruebas, incluidos ambos builds.
+
+#### Actividades · salida móvil con la última actividad visible
+
+Franco pidió que en móvil la lista siga subiendo hasta que Ping-pong llegue a la primera posición y al foco máximo. Desde ese punto, foto y lista salen juntas mientras el bloque naranja entra desde abajo; la última actividad permanece visible en vez de quedar tapada. El escritorio conserva su comportamiento anterior y la transición es reversible.
+
+Los ocho casos de `tests/recorrido.test.mjs` pasaron; el caso nuevo falló antes del cambio y pasó después. En navegador se verificaron avance, retorno y visibilidad en 390×844 y 320×568, y la conservación de escritorio en 1440×900. La ejecución de `npm run verify` se detuvo al iniciar Astro Check por falta de memoria WebAssembly; un intento posterior de `npm run check` quedó interrumpido y otro falló por memoria. No se atribuye una verificación completa a este estado.
+
+#### Actividades · restauración de la salida anterior
+
+Franco descartó la salida móvil anterior y pidió volver a la variante donde la lista se fija al final y solo avanza el foco. Se restauró el mismo comportamiento de escritorio y móvil: Ping-pong queda en la posición anterior de Metegol, el foco continúa y el bloque naranja empieza a entrar al alcanzar el máximo. Se conservan el resto de los cambios y la preview de Propuestas.
+
+Verificación: 7/7 casos de `tests/recorrido.test.mjs`; en navegador a 390×844 se comprobó que Ping-pong permanece en su posición mientras avanza el foco y que la entrada naranja y el retorno se conservan. `npm run verify` volvió a detenerse en Astro Check por falta de memoria; no se declara una ejecución completa exitosa posterior a la restauración.
+
+#### Propuestas · diseño aprobado integrado
+
+Franco aprobó escritorio y móvil: cinta aportada, 15 % más alta, títulos Oswald blanco y Permanent Marker petróleo brillante, y botones liquid glass con máscara blanca. Escritorio mantiene tarjetas 16:9, títulos abajo a la izquierda y botón a la derecha; móvil conserva foto cuadrada, títulos centrados y botón exterior animado. El título de la sección sale junto a la última tarjeta en ambos tamaños. En móvil, cada tarjeta espera fuera de pantalla hasta que la anterior se fija. Las descripciones siguen en el catálogo pero se ocultan en las tarjetas; la selección de fragmentos resaltados no altera los títulos editoriales. Fuentes locales y licencias incorporadas. WhatsApp mantiene su estado editorial. C-17 permanece abierto.
+
+Verificación acotada: 11/11 pruebas de pila, incluido el nuevo cálculo de intervalos. En navegador se comprobó escritorio a 1440×900 y móvil a 390×844, fuentes locales, disposición, las cuatro tarjetas, botones exteriores, espera de cada tarjeta, ausencia de desborde y alternativa de movimiento reducido. No se ejecutó `npm run verify` completo por la presión de memoria documentada; permanece pendiente.
+
+#### Propuestas · cierre visual y ajustes finales
+
+Franco cerró visualmente Propuestas en escritorio y móvil. Tras la integración se redujeron las tarjetas de escritorio un 8 %, conservando 16:9; móvil mantiene su tamaño. También se eliminó el contorno de foco de las secciones que aparecía al volver desde rutas como la galería, conservando los indicadores de foco de controles. Se comprobó el foco de las ocho secciones sin contorno. Los cambios posteriores de tamaño no se verificaron a pedido de Franco. C-17 permanece abierto; los estados editoriales no cambian.
