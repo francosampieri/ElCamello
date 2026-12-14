@@ -5,10 +5,10 @@ const canales = canalesDeContacto(import.meta.env.DEV);
 ---
 
 {canales.length > 0 && (
-  <section id="consulta" aria-labelledby="titulo-consulta" tabindex="-1">
+  <section id="consulta" aria-labelledby="titulo-consulta" tabindex="-1" data-contacto-transicion>
     <div class="banda">
-      <h2 id="titulo-consulta">Contacto</h2>
-      <div class="canales">
+      <h2 id="titulo-consulta" data-punch-elemento data-punch-titulo>Contacto</h2>
+      <div class="canales" data-punch-elemento data-punch-canales>
         {canales.map(({ id, nombre, Icono, href }) => {
           const Tarjeta = href ? 'a' : 'button';
           return (

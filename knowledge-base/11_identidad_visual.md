@@ -13,11 +13,11 @@ Franco eligió **Aventura**, una dirección cálida, joven y recreativa que sale
 
 La proporción 60–30–10 es orientativa. Ajustarla al contenido y al color de las fotos. Comprobar el contraste sobre las fotos reales en móvil y escritorio.
 
-## Fondo de papel
+## Fondo general
 
-Franco eligió Paper Texture como fondo general. Se usa el shader original con su preset Default y colores crema/arena. La textura es estática y continúa por el cielo del pie ilustrado. La principal usa una barra flotante crema de secciones y camello. Las fichas mantienen la cabecera con papel. En celular, únicamente flota el botón de dos líneas a la derecha. Su contenedor tiene altura cero y el contenido empieza desde arriba. El panel abierto mantiene el crema sólido original.
+Franco reemplazó el papel crema general por **crema liso `#FAEACB` en todas las rutas**. La barra crema y los demás fondos crema compartidos también son lisos. Se conservan los fondos propios de las secciones, incluido el papel naranja de Instalaciones y Ubicación, el petróleo de Contacto y las hojas de contenido. Los papeles blancos de Nosotros conservan su textura mediante una copia estática local del render anterior, sin cargar el shader de fondo general. En celular, únicamente flota el botón de dos líneas a la derecha. Su contenedor tiene altura cero y el contenido empieza desde arriba. El panel abierto mantiene el crema sólido original.
 
-Los recursos de curvas de nivel se conservan para evaluar su uso futuro en una sección. El selector `?fondo=curvas` fue retirado: la principal utiliza siempre el papel aprobado.
+Los recursos anteriores de papel y curvas de nivel se conservan como material de referencia, sin activarse como fondo general.
 
 ## Ancho de las secciones
 
@@ -81,11 +81,19 @@ Los rótulos definitivos usan **Bree Serif 400, crema y sombra cálida**, la cua
 
 ## Propuestas
 
+### Fichas de propuestas — molde compartido
+
+Franco aprobó integrar el molde de fichas en escritorio y móvil. Escritorio usa portada fotográfica de pantalla completa con título naranja/blanco, degradado oscuro, destacados e invitación a WhatsApp con máscara blanca. Móvil muestra la foto cuadrada con transición al crema, contenido centrado, textos grafito y naranja y el mismo botón; se usan recortes provisionales. La franja fotográfica va inmediatamente después, sin título ni botón de pausa. Le siguen dos hojas cuadriculadas rasgadas: incluidos en naranja y opcionales en petróleo, con cintas, iconos y cancha; en móvil se apilan sin transición de scroll. «Mucho más...» es el último opcional de cada ficha. La navegación usa la cabecera flotante compartida y se retiraron las FAQ y la consulta duplicada del final de las fichas. Los datos, imágenes y el acceso a WhatsApp conservan sus estados editoriales; la bajada de Team Building sigue provisional y las otras propuestas no reciben una bajada inventada.
+
+En Team Building, el destacado central dice «Actividades» y «Torneos deportivos» en dos líneas. Las hojas se compactan por abajo sin tapar el último opcional con la cancha. En Cumpleaños se muestran duración y capacidad por separado, ambas como «Consultar» provisional, y los cinco opcionales elegidos por Franco preceden a «Mucho más...».
+
 ### Diseño aprobado vigente
 
 Franco cerró el diseño de Propuestas en escritorio y móvil. «Propuestas» va centrado en la cinta aportada (`public/cinta.png`), ampliada un 15 % en altura. Las tarjetas conservan la pila fotográfica, 16:9 en escritorio y cuadrada en móvil. Los títulos usan Oswald 700 blanco y Permanent Marker 400 petróleo brillante `#008C91`, con las letras estiradas un 10 % en vertical. En escritorio se sitúan abajo a la izquierda y el botón liquid glass a la derecha; en móvil, los títulos se centran abajo y el botón liquid glass conserva su entrada exterior detrás de la foto. «Ver Propuesta» usa vidrio petróleo, círculo blanco, flecha petróleo y máscara blanca; WhatsApp conserva vidrio verde y máscara blanca, con sus condiciones editoriales. Las descripciones permanecen en los datos pero se ocultan en las tarjetas. Las fuentes están alojadas localmente con sus licencias. El título de la sección sale con la última tarjeta en ambos tamaños. En móvil la siguiente tarjeta espera fuera de pantalla hasta que la anterior se fija. Se preservan la navegación, los estados editoriales y las alternativas de movimiento reducido.
 
 Tras la integración, las tarjetas de escritorio se redujeron un 8 % conservando el 16:9; las móviles mantienen su tamaño anterior. Las secciones no dibujan un contorno al recibir foco programático al volver desde otra ruta; los controles conservan su indicador de foco.
+
+Al llegar a la última propuesta comienza el pasaje hacia Nosotros: tres bandas con extremos redondeados y borde oscuro entran escalonadas desde la izquierda, en naranja, arena y petróleo de arriba hacia abajo. La última tarjeta permanece fija hasta que las bandas cubren la pantalla; luego salen hacia la derecha y revelan Nosotros. El efecto sigue el scroll y se invierte al subir. El enlace directo a Nosotros lleva a la sección revelada. Con movimiento reducido, sin JavaScript o sin pila o Nosotros disponibles, se conserva el flujo normal.
 
 Los apartados siguientes conservan decisiones anteriores como historial cuando difieren de esta composición.
 
@@ -156,6 +164,8 @@ La preview A conserva el mismo diseño y las comparaciones históricas fuera del
 
 **Revisión visual de Ubicación cerrada por Franco:** cinta sobre el marco en escritorio, disposición móvil original y ómnibus naranja sobre crema. C-17 continúa abierto y los pendientes editoriales se conservan.
 
+La aparición aprobada **Punch** presenta «Cómo llegar» letra por letra y el párrafo de traslado como conjunto; el mapa, marco y cinta aparecen juntos 240 ms después. Las letras y el párrafo escalan durante 400 ms, las letras escalonadas 30 ms; el mapa escala durante 500 ms, con `cubic-bezier(.175,.885,.32,1.6)`. La aparición de Ubicación no se revierte al subir. El mapa real conserva sus controles y se habilita al terminar su entrada.
+
 ## Preguntas frecuentes
 
 **Revisión visual cerrada por Franco en escritorio y móvil.** Las preguntas y respuestas están centradas; el signo de apertura conserva su ubicación a la derecha. C-17 continúa abierto y los contenidos mantienen sus estados editoriales.
@@ -172,6 +182,10 @@ Franco confirmó la hoja con **relieve inferior**: sombra superior mínima y som
 
 La banda petróleo reúne WhatsApp, Gmail e Instagram, en ese orden. En escritorio, las tarjetas van en fila y los iconos se centran sobre los nombres. En celular se apilan, con el icono a la izquierda. WhatsApp se distingue con fondo crema. Los tres iconos de marca se muestran en una sola tinta dentro de medallones circulares.
 
+Franco eligió la transición desde Ubicación: al avanzar con el scroll, el fondo petróleo barre la pantalla de abajo hacia arriba; una vez cubierta la vista, aparece el contenido de Contacto. El movimiento se revierte al subir. Ubicación conserva su contenido y mapa; el enlace directo a Contacto lleva al estado final. Con movimiento reducido o sin JavaScript, ambas secciones aparecen en el flujo normal. Si el contenido de Contacto supera la altura disponible, se usa también el flujo normal para mantenerlo accesible.
+
+En Contacto, después de cubrirse la pantalla, el título aparece con Punch letra por letra y las tarjetas como conjunto 240 ms después, sin el fade anterior. Al volver hacia arriba, el contenido baja junto al fondo petróleo sin desaparecer de golpe; una vez que la sección sale por completo, Punch vuelve a estar listo para la próxima entrada.
+
 ## Franja de galería
 
 La sección se ubica después de Preguntas frecuentes y antes del pie. **Franco dio por cerrada la revisión visual de Galería en móvil y escritorio.** El diseño aprobado usa Bree Serif naranja para «Galería» y su bajada «Un recorrido por los paisajes y actividades de El Camello». El título lleva debajo el trazo aportado por Franco. En escritorio, el botón petróleo «Ver Todas» con flecha crema y sombra se ubica junto al título; a la derecha aparece el dibujo de montañas y pórtico aportado por Franco. Al interactuar, una máscara crema se expande desde la flecha y revela el texto petróleo; el botón crece suavemente un 5 %. Con movimiento reducido el cambio es inmediato. En móvil, el botón es más pequeño y se mantiene junto al título; se ocultan la bajada y el dibujo. El botón abre `/galeria/` y conserva el nombre accesible «Ver todas las fotos».
@@ -180,9 +194,9 @@ La franja de fotos ocupa todo el ancho y se desplaza continuamente al 120 % de l
 
 ## Galería a pantalla completa
 
-La variante Cinemática ocupa la pantalla de borde a borde. El muro inclinado avanza automáticamente; las fotos se ven oscurecidas y, al señalarlas o tocarlas, se elevan, recuperan su brillo y detienen su columna. En móvil, otro toque sobre la foto reanuda la columna. En escritorio la inclinación del plano se estabiliza durante la selección para que la foto no se desplace bajo el cursor; las otras columnas continúan. El título crema, con el trazo crema de Galería, se superpone abajo a la izquierda. En móvil conserva la posición y escala originales; en escritorio es un 15 % menor y queda cerca del borde inferior. El regreso «Volver» aparece arriba, con un círculo petróleo que se expande detrás del texto al interactuar; conserva el nombre accesible «Volver al parador». Con movimiento reducido o sin JavaScript, las fotos se muestran como una cuadrícula estática.
+La variante Cinemática ocupa la pantalla de borde a borde. El muro inclinado avanza automáticamente; las fotos se ven oscurecidas y, al señalarlas o tocarlas, se elevan, recuperan su brillo y detienen su columna. En móvil, otro toque sobre la foto reanuda la columna. En escritorio el plano gira suavemente según la posición horizontal del cursor, vuelve a su posición inicial en el centro y no responde al movimiento vertical; las otras columnas continúan. El título crema, con el trazo crema de Galería, se superpone abajo a la izquierda. En móvil conserva la posición y escala originales; en escritorio es un 15 % menor y queda cerca del borde inferior. El regreso «Volver» aparece arriba, con un círculo petróleo que se expande detrás del texto al interactuar; conserva el nombre accesible «Volver al parador». Con movimiento reducido o sin JavaScript, las fotos se muestran como una cuadrícula estática.
 
-El muro usa marcos horizontales del mismo tamaño. Las columnas se desplazan en vertical y recorren un catálogo común. Hay cinco columnas en escritorio, cuatro en anchos intermedios y tres en celular.
+El muro usa marcos 16:9 en escritorio y cuadrados en celular, también en la cuadrícula alternativa sin movimiento. En celular el plano ocupa el 132 % del ancho de pantalla para que los marcos sean algo más anchos. El alto deriva del ancho de cada columna para conservar la proporción al cambiar la pantalla. Las columnas se desplazan en vertical y recorren un catálogo común. Hay cinco columnas en escritorio, cuatro en anchos intermedios y tres en celular.
 
 ## Cabecera y navegación
 
@@ -191,6 +205,10 @@ En la principal de escritorio, la barra flota centrada a 34 px del borde superio
 La principal de escritorio reúne únicamente las secciones y el camello en la barra crema, con «Preguntas» como etiqueta corta. Las fichas conservan el logo, la cabecera de papel y WhatsApp en petróleo cuando el canal está disponible. El camello ilustrado gira hacia el enlace apuntado y levanta una pata en el lugar. Al elegir una sección, aparece la píldora activa y el camello camina hasta ella. En celular, las dos líneas flotan sobre el contenido y abren un panel de ancho completo, con una capa naranja tostado seguida por una crema y enlaces que entran de a uno. El botón se convierte en una cruz al abrir.
 
 En la principal, la selección acompaña el scroll al cruzar una guía debajo de la cabecera. Actividades e Instalaciones comparten «El Parador». En escritorio el camello camina brevemente hacia el enlace activo y agrupa los saltos rápidos en un solo viaje. El panel móvil abre con la sección actual marcada. Con movimiento reducido, el cambio es inmediato.
+
+Al elegir desde la navegación una sección distinta de la actual, una cortina naranja `#A93B12` con borde curvo cubre la vista de izquierda a derecha, se realiza el salto y la cortina continúa para revelar el destino. Cada fase dura 520 ms. También acompaña el regreso desde una ficha a la principal; elegir la sección actual no la activa. Se conserva el foco en el destino y, con movimiento reducido, la navegación es inmediata. El efecto se recreó con CSS y la API de animación del navegador, sin añadir Motion ni React.
+
+**Regla general:** al llegar mediante un acceso directo de la navbar, los elementos visibles en la pantalla de destino aparecen completos, sin ejecutar animaciones de aparición. Solo se exceptúa esa vista; las animaciones y el recorrido del resto de la página siguen funcionando normalmente.
 
 La principal ordena Nosotros, Ubicación, Contacto y Preguntas frecuentes. Ubicación se agrupa bajo «Nosotros» en la navegación; Contacto conserva su acceso directo y aparece antes de Preguntas. Si Nosotros no se publica por su estado editorial, se omite también su enlace.
 

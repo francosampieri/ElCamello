@@ -1,0 +1,43 @@
+---
+import Nosotros from './Nosotros.astro';
+import { archivoFoto } from '../data/fotos.ts';
+import { leerNosotros } from '../data/informacion-practica.ts';
+const datos = leerNosotros({ revision: import.meta.env.DEV, existeFoto: referencia => Boolean(archivoFoto(referencia)) });
+const mostrarNosotros = import.meta.env.DEV || Boolean(datos.historia || datos.fotos.length);
+---
+
+{mostrarNosotros && <div class="pasaje-referencia" data-transicion-nosotros>
+  <div class="pasaje-escena">
+    <div class="pasaje-destino" data-destino-nosotros><Nosotros /></div>
+    <div class="pasaje-cintas" aria-hidden="true">
+      <div class="pasaje-fila" data-fila-pasaje><div class="pasaje-banda naranja" data-banda-pasaje></div></div>
+      <div class="pasaje-fila" data-fila-pasaje><div class="pasaje-banda arena" data-banda-pasaje></div></div>
+      <div class="pasaje-fila" data-fila-pasaje><div class="pasaje-banda petroleo" data-banda-pasaje></div></div>
+    </div>
+  </div>
+  <span class="ancla-nosotros" data-ancla-nosotros tabindex="-1" aria-label="Nosotros"></span>
+</div>}
+
+<script>
+  import { conectarTransicionPropuestas } from '../scripts/transicion-propuestas.ts';
+  for (const recorrido of document.querySelectorAll<HTMLElement>('[data-transicion-nosotros]')) conectarTransicionPropuestas(recorrido);
+</script>
+
+<style>
+  .pasaje-referencia { position: relative; }
+  .pasaje-cintas, .ancla-nosotros { display: none; }
+  :global(#propuestas[data-pila-activa][data-pasaje-activo] .final-pila) { height: calc(clamp(8rem, 35svh, 22rem) + 100svh); }
+  .pasaje-referencia[data-animado] { z-index: 11; pointer-events: none; height: calc(var(--alto-destino, 100vh) + 180vh); margin-top: var(--solapamiento, 0px); }
+  [data-animado] .pasaje-escena { position: sticky; top: 0; min-height: var(--alto-destino, 100vh); }
+  [data-animado] .pasaje-destino { opacity: var(--ver-destino, 0); pointer-events: auto; }
+  [data-animado] .pasaje-cintas { display: block; position: absolute; z-index: 10; inset: 0 0 auto; height: 100vh; overflow: clip; pointer-events: none; }
+  .pasaje-fila { position: absolute; left: 0; width: 100%; height: 33.334%; will-change: transform; }
+  .pasaje-fila:nth-child(1) { top: 0; }
+  .pasaje-fila:nth-child(2) { top: 33.333%; }
+  .pasaje-fila:nth-child(3) { top: 66.666%; }
+  .pasaje-banda { position: absolute; left: -200vw; top: -2px; width: 300vw; height: calc(100% + 4px); border: 3px solid #0f0f0f; border-radius: 9999px; box-sizing: border-box; will-change: transform; }
+  .pasaje-banda.naranja { background: #ff6d38; }
+  .pasaje-banda.arena { background: #e8c99d; }
+  .pasaje-banda.petroleo { background: #00666a; }
+  [data-animado] .ancla-nosotros { display: block; position: absolute; top: calc(180vh + var(--alto-cabecera)); width: 1px; height: 1px; scroll-margin-top: 0; outline: none; }
+</style>

@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import FondoPagina from '../components/FondoPagina.astro';
 import Navegacion from '../components/Navegacion.astro';
 import PiePaisaje from '../components/PiePaisaje.astro';
 import { archivoFoto } from '../data/fotos.ts';
@@ -32,8 +31,15 @@ const enlaces = enlacesPrincipales({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('el-camello-cortina-destino') === location.pathname + location.search + location.hash) {
+          document.documentElement.dataset.cortinaPendiente = '';
+          document.documentElement.dataset.llegadaNavbar = location.hash;
+        }
+      } catch { /* La página no depende del almacenamiento. */ }
+    </script>
     <title>{title}</title>
-    {!inmersivo && <FondoPagina />}
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -47,6 +53,9 @@ const enlaces = enlacesPrincipales({
 
 <style>
   .contenido-principal { width: 100%; margin-inline: 0; }
+  .contenido-principal > :global(#ubicacion),
+  .contenido-principal > :global(#consulta) { margin-block-start: 0; }
+  .contenido-principal > :global([data-recorrido-contacto]) ~ :global(#preguntas-frecuentes) { margin-block-start: clamp(24px, 3vw, 40px); }
   .contenido-principal > :global(:is(#propuestas, #galeria)) {
     width: min(100% - var(--margen) * 2, var(--ancho));
     margin-inline: auto;

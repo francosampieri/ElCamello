@@ -61,50 +61,52 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
     const ficha = await cargar(base, ruta);
     assert.equal(ficha.status, 200);
     const detalle = await ficha.text();
-    assert.match(detalle, /href="\/#propuestas"[^>]*>\s*Volver a las propuestas/);
+    assert.match(detalle, /href="\/#propuestas"[^>]*aria-label="Volver a las propuestas"[^>]*>[\s\S]*?Volver<\/a>/);
     const portada = detalle.indexOf('data-portada-propuesta');
     const fotos = detalle.indexOf('data-franja-galeria');
-    const preguntas = detalle.indexOf('id="preguntas-propuesta"');
-    assert.ok(portada >= 0 && portada < fotos && fotos < preguntas, `Falta portada, franja o preguntas en ${id}`);
+    const servicios = detalle.indexOf('aria-labelledby="incluidos"');
+    assert.ok(portada >= 0 && portada < fotos && fotos < servicios, `Falta portada, franja o incluidos en ${id}`);
+    assert.doesNotMatch(detalle, /id="preguntas-propuesta"|data-pausa-franja/);
+    const opcionales = detalle.match(/<section\b[^>]*aria-labelledby="opcionales"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(opcionales, /Mucho más\.\.\./);
     const incluidos = detalle.match(/<section\b[^>]*aria-labelledby="incluidos"[\s\S]*?<\/section>/)?.[0];
     assert.match(incluidos ?? '', /Qué incluye[\s\S]*Duración[\s\S]*Capacidad/, id);
     if (id === 'empresas') {
-      assert.match(detalle, /<p\b[^>]*>Sacá a tu equipo de la rutina con un día lleno de actividades en la montaña\.<\/p>\s*<p\b[^>]*>Actividades y torneos deportivos que invitan a dejar los cargos a un lado, colaborar y competir por la victoria\.<\/p>\s*<p\b[^>]*>Cerramos la jornada con una entrega de premios\.<\/p>/);
-      const fotoPortada = detalle.slice(portada, fotos).match(/<img\b[^>]*class="portada-foto\b[^>]*>/)?.[0];
+      assert.match(detalle, /Sacá a tu equipo de la rutina con un día lleno de actividades en la montaña/);
+      const fotoPortada = detalle.slice(portada, fotos).match(/<img\b[^>]*class="ficha-portada-foto\b[^>]*>/)?.[0];
       assert.match(fotoPortada ?? '', /c16-empresas-voley-portada/);
-      const franja = detalle.slice(fotos, preguntas);
+      const franja = detalle.slice(fotos, servicios);
       assert.match(franja, /data-proporciones-fijas/);
       assert.match(franja, /c16-empresas-palestra[\s\S]*c16-empresas-voley[\s\S]*c16-empresas-comida/);
       assert.doesNotMatch(franja, /c16-empresas-voley-portada/);
-      assert.match(incluidos ?? '', /Uso exclusivo de todo el predio[\s\S]*Organización de torneos de fútbol y vóley[\s\S]*Cierre con entrega de premios[\s\S]*>Duración<\/dt>[\s\S]*De 10:00 a 20:00 horas[\s\S]*De 10 a 35 personas/);
-      const opcionales = detalle.match(/<section\b[^>]*aria-labelledby="opcionales"[\s\S]*?<\/section>/)?.[0];
+      assert.match(incluidos ?? '', /Uso exclusivo del predio[\s\S]*Organización de torneos de fútbol y vóley[\s\S]*Cierre con entrega de premios[\s\S]*>Duración<\/dt>[\s\S]*10:00 a 20:00 hs[\s\S]*10 a 35 personas/);
       assert.match(opcionales ?? '', /Traslado[\s\S]*Gastronomía[\s\S]*DJ/);
     }
     if (id === 'cumpleanos-adultos') {
-      assert.equal(detalle.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], 'Tu cumpleaños, a tu manera');
+      assert.match(detalle, /<h1\b[^>]*aria-label="Tu cumpleaños, a tu manera"/);
       const apertura = detalle.slice(portada, fotos);
       assert.match(apertura, /c15-ficha-cumple-portada/);
       assert.match(apertura, /<p\b[^>]*>Disfrutá con tu gente con el camping en exclusiva o con un sunset con vistas a la montaña<\/p>/);
       assert.deepEqual(Array.from(incluidos.matchAll(/<dt\b[^>]*>([^<]*)<\/dt>\s*<dd\b[^>]*>([^<]*)<\/dd>/g), ([, etiqueta, valor]) => [etiqueta, valor]), [
-        ['Duración y Capacidad', 'Consultar según propuesta'],
+        ['Duración', 'Consultar'], ['Capacidad', 'Consultar'],
       ]);
-      const franja = detalle.slice(fotos, preguntas);
+      const franja = detalle.slice(fotos, servicios);
       assert.match(franja, /data-proporciones-fijas/);
       const serie = franja.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
       const fuentes = Array.from(serie.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), ([, fuente]) => fuente);
       assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-ficha-cumple-torta|c16-cumpleanos-(?:reunion|mesas|palestra)|predio-atardecer)/)?.[0]), [
         'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas', 'c16-cumpleanos-palestra',
       ]);
-      assert.match(detalle, /<li\b[^>]*>Peloteros<\/li>\s*<li\b[^>]*>Animación<\/li>\s*<\/ul>/);
+      assert.match(opcionales, /Traslados[\s\S]*Torta de cumpleaños[\s\S]*Decoración[\s\S]*Gastronomía[\s\S]*DJ[\s\S]*Mucho más/);
       assert.match(detalle, /href="\/#propuestas"[^>]*aria-current="true"/);
     }
     if (id === 'primaria-padres') {
-      assert.equal(detalle.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], 'Día de campo entre compañeros');
+      assert.match(detalle, /<h1\b[^>]*aria-label="Día de campo entre compañeros"/);
       const apertura = detalle.slice(portada, fotos);
-      const fotoPortada = apertura.match(/<img\b[^>]*class="portada-foto\b[^>]*>/)?.[0];
+      const fotoPortada = apertura.match(/<img\b[^>]*class="ficha-portada-foto\b[^>]*>/)?.[0];
       assert.match(fotoPortada ?? '', /c16-primaria-img-4719/);
       assert.match(apertura, /<p\b[^>]*>Día en la naturaleza para que los chicos compartan fuera del aula\.<\/p>\s*<p\b[^>]*>Recreación a cargo de nuestros coordinadores, juegos y deportes para que pasen un día inolvidable\.<\/p>/);
-      const franja = detalle.slice(fotos, preguntas);
+      const franja = detalle.slice(fotos, servicios);
       assert.match(franja, /data-proporciones-fijas/);
       const serie = franja.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
       const fuentes = Array.from(serie.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), ([, fuente]) => fuente);
@@ -291,7 +293,8 @@ test('el build público reúne los bloques disponibles y protege los borradores'
   for (const id of ['presentacion', 'el-parador', 'propuestas', 'ubicacion', 'consulta']) {
     assert.ok(html.includes(`id="${id}"`), id);
   }
-  assert.doesNotMatch(html, /#nosotros|#preguntas-frecuentes|Team Building en la montaña|Recursos Humanos de empresas|wa\.me|más de 15 años de trayectoria/);
+  assert.doesNotMatch(html, /href="\/#(?:nosotros|preguntas-frecuentes)|Team Building en la montaña|Recursos Humanos de empresas|wa\.me|más de 15 años de trayectoria/);
+  assert.doesNotMatch(html, /<div\b[^>]*\bdata-transicion-nosotros/);
   assert.doesNotMatch(html, /href="\/propuestas\//);
   assert.doesNotMatch(html, /data-recorrido-actividades|data-recorrido-instalaciones|data-panel-propuesta|c15-(?:parador|propuesta|nosotros|ubicacion)-/);
   const presentacion = html.slice(html.indexOf('id="presentacion"'), html.indexOf('id="el-parador"'));
@@ -325,7 +328,7 @@ test('un build con datos aprobados conecta la principal, la ficha pública y su 
     const cumple = readFileSync(join(dist, 'cumpleanos', 'index.html'), 'utf8');
     assert.ok(inicio.includes(`href="/propuestas/${slugFixture}/"`));
     assert.match(inicio, /href="\/cumpleanos"/);
-    assert.match(cumple, /<h1\b[^>]*>Cumpleaños de prueba<\/h1>/);
+    assert.match(cumple, /<h1\b[^>]*aria-label="Cumpleaños de prueba"/);
     assert.match(inicio, /id="nosotros"/);
   assert.doesNotMatch(inicio, /c15-nosotros-|Retrato provisional generado con IA/);
     const inicioPreguntas = inicio.indexOf('id="preguntas-frecuentes"');
@@ -340,7 +343,7 @@ test('un build con datos aprobados conecta la principal, la ficha pública y su 
     const cabecera = ficha.match(/<header\b[\s\S]*?<\/header>/)?.[0];
     assert.ok(cabecera?.includes(`href="https://wa.me/${numeroFixture}?text=${encodeURIComponent(mensajeFixture)}"`));
     assert.match(cabecera, /href="\/#propuestas"[^>]*aria-current="true"/);
-    assert.match(ficha, /<h1\b[^>]*>Jornada de equipo de prueba<\/h1>/);
+    assert.match(ficha, /<h1\b[^>]*aria-label="Jornada de equipo de prueba"/);
     assert.match(ficha, /data-portada-propuesta/);
     assert.doesNotMatch(ficha, /data-franja-galeria|id="preguntas-propuesta"|c15-(?:ficha|propuesta)-/);
     assert.ok(ficha.includes(`https://wa.me/${numeroFixture}?text=${encodeURIComponent(mensajeFixture)}`));

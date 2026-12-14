@@ -59,7 +59,6 @@ export function prepararMuro(galeria: HTMLElement) {
     plano.style.setProperty('--columnas', String(cantidad));
     puntoMouse = null;
     columnaDetenida = null;
-    liberarPlano();
     resaltar(null);
     plano.replaceChildren();
     columnas = velocidades.slice(0, cantidad).map((velocidad, origen) => {
@@ -127,11 +126,6 @@ export function prepararMuro(galeria: HTMLElement) {
     destacada?.setAttribute('data-destacada', '');
   }
 
-  function liberarPlano() {
-    plano?.style.removeProperty('transform');
-    plano?.style.removeProperty('transition');
-  }
-
   function dentroDeDestacada(x: number, y: number, margen: number) {
     const rect = destacada?.querySelector('img')?.getBoundingClientRect();
     return Boolean(rect && x >= rect.left - margen && x <= rect.right + margen && y >= rect.top - margen && y <= rect.bottom + margen);
@@ -144,14 +138,6 @@ export function prepararMuro(galeria: HTMLElement) {
   function actualizarMouse(x: number, y: number) {
     if (!plano) return;
     const foto = dentroDeDestacada(x, y, 12) ? destacada : fotoEnPunto(x, y);
-    if (foto && !columnaDetenida) {
-      // Detiene la transición del plano donde se encuentra para que no se desplace bajo el cursor.
-      const matriz = getComputedStyle(plano).transform;
-      plano.style.transition = 'none';
-      plano.style.transform = matriz;
-    } else if (!foto && columnaDetenida) {
-      liberarPlano();
-    }
     columnaDetenida = foto?.closest<HTMLElement>('.columna-muro') ?? null;
     resaltar(foto);
   }
@@ -169,16 +155,14 @@ export function prepararMuro(galeria: HTMLElement) {
     puntoMouse = { x: evento.clientX, y: evento.clientY };
     actualizarMouse(evento.clientX, evento.clientY);
     const limites = escena.getBoundingClientRect();
-    plano.style.setProperty('--giro-x', `${(0.5 - (evento.clientY - limites.top) / limites.height) * 6}deg`);
-    plano.style.setProperty('--giro-y', `${((evento.clientX - limites.left) / limites.width - 0.5) * 8}deg`);
+    const posicion = Math.max(0, Math.min(1, (evento.clientX - limites.left) / limites.width));
+    plano.style.setProperty('--giro-y', `${(posicion - 0.5) * 4}deg`);
   });
   escena.addEventListener('pointerleave', evento => {
     if (evento.pointerType !== 'mouse') return;
     puntoMouse = null;
     columnaDetenida = null;
-    liberarPlano();
     resaltar(null);
-    plano.style.removeProperty('--giro-x');
     plano.style.removeProperty('--giro-y');
   });
   escena.addEventListener('pointerup', evento => {
@@ -186,7 +170,6 @@ export function prepararMuro(galeria: HTMLElement) {
     const foto = dentroDeDestacada(evento.clientX, evento.clientY, 0) ? destacada : fotoEnPunto(evento.clientX, evento.clientY);
     const elegida = destacada === foto ? null : foto;
     puntoMouse = null;
-    liberarPlano();
     columnaDetenida = elegida?.closest<HTMLElement>('.columna-muro') ?? null;
     resaltar(elegida);
   });

@@ -1,3 +1,6 @@
+import { crearCortinaNavegacion } from './cortina-navegacion.ts';
+import { finalizarLlegadaNavbar, iniciarLlegadaNavbar } from './llegada-navbar.ts';
+
 const duracionGiro = 165;
 const duracionCaminataScroll = 245;
 const pausaEntreSaltos = 105;
@@ -168,14 +171,16 @@ export function conectarNavegacion(cabecera: HTMLElement) {
   if (!nav || !camello || !dibujo || !menu || !control || !panel) return;
 
   const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+  const cortina = crearCortinaNavegacion();
   const posicionar = conectarCamello(nav, camello, dibujo, reducido);
   const cerrar = conectarMenuMovil(menu, control, panel, reducido);
   const enlaces = Array.from(cabecera.querySelectorAll<HTMLAnchorElement>('a[data-destino]'));
   const destinos = new Set(enlaces.map(enlace => enlace.dataset.destino));
   const esFicha = cabecera.hasAttribute('data-ficha-propuesta');
   const secciones = location.pathname === '/'
-    ? Array.from(document.querySelectorAll<HTMLElement>('#contenido > section[id]')).flatMap(elemento => {
-      const destino = `#${elemento.id}`;
+    ? Array.from(document.querySelectorAll<HTMLElement>('#contenido > section[id], #contenido > [data-transicion-nosotros] [data-ancla-nosotros], #contenido > [data-recorrido-contacto] #ubicacion, #contenido > [data-recorrido-contacto] [data-ancla-contacto]')).flatMap(elemento => {
+      if (elemento.hasAttribute('data-ancla-nosotros') && !elemento.closest('[data-transicion-nosotros]')?.querySelector('[data-destino-nosotros] section')) return [];
+      const destino = elemento.hasAttribute('data-ancla-contacto') ? '#consulta' : elemento.hasAttribute('data-ancla-nosotros') ? '#nosotros' : `#${elemento.id}`;
       return destinos.has(destino) ? [{ destino, elemento }] : [];
     })
     : [];
@@ -219,10 +224,11 @@ export function conectarNavegacion(cabecera: HTMLElement) {
     const guia = borde + (window.innerHeight - borde) * .24;
     const activa = secciones.findIndex(seccion => seccion.destino === seleccionado);
     let visible = 0;
-    for (const [indice, { elemento }] of secciones.entries()) {
+    for (const [indice, { destino, elemento }] of secciones.entries()) {
       // La sección activa se conserva dentro de la banda alrededor de la guía.
       const limite = guia + (indice <= activa ? margenDeActivacion : -margenDeActivacion);
-      if (elemento.getBoundingClientRect().top > limite) break;
+      const referencia = (destino === '#consulta' || destino === '#nosotros') && !elemento.id ? document.getElementById(destino.slice(1)) ?? elemento : elemento;
+      if (referencia.getBoundingClientRect().top > limite) break;
       visible = indice;
     }
     return visible;
@@ -268,7 +274,26 @@ export function conectarNavegacion(cabecera: HTMLElement) {
     const veniaDelMenu = menu.contains(enlace) && menu.open;
     if (menu.open) cerrar();
     const destino = new URL(enlace.href);
-    if (destino.origin !== location.origin || destino.pathname !== location.pathname) return;
+    if (destino.origin !== location.origin) return;
+    const mismaPagina = destino.pathname === location.pathname && destino.search === location.search;
+    const seccionActual = mismaPagina && enlace.hasAttribute('aria-current');
+    if (seccionActual && enlace.hasAttribute('data-destino') && !reducido.matches) {
+      iniciarLlegadaNavbar(destino.hash);
+      requestAnimationFrame(() => requestAnimationFrame(finalizarLlegadaNavbar));
+    }
+    if (enlace.hasAttribute('data-destino') && !seccionActual && !reducido.matches) {
+      evento.preventDefault();
+      if (cortina.ocupada) return;
+      void cortina.ejecutar(destino, () => {
+        const objetivo = document.getElementById(destino.hash.slice(1)) ?? document.getElementById('contenido');
+        if (location.hash !== destino.hash) history.pushState(null, '', destino.href);
+        seguirAncla(destino.hash, veniaDelMenu ? 'quieto' : 'clic');
+        objetivo?.scrollIntoView({ behavior: 'instant' });
+        objetivo?.focus({ preventScroll: true });
+      });
+      return;
+    }
+    if (!mismaPagina) return;
     if (enlace.hasAttribute('data-destino')) seguirAncla(destino.hash, veniaDelMenu ? 'quieto' : 'clic');
     if (veniaDelMenu) {
       const objetivo = document.getElementById(destino.hash.slice(1)) ?? document.getElementById('contenido');

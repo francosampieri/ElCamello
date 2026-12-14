@@ -7,11 +7,11 @@ const { localidad, direccion, indicaciones, hrefMapa, srcMapa, traslado } = leer
 <section id="ubicacion" aria-labelledby="titulo-ubicacion" tabindex="-1">
   <div class="interior">
     <div class="lectura">
-      <h2 id="titulo-ubicacion">Cómo llegar</h2>
+      <h2 id="titulo-ubicacion" data-punch-elemento data-punch-titulo>Cómo llegar</h2>
       {indicaciones && <p class="indicaciones">{indicaciones.valor}</p>}
     </div>
     {(srcMapa || hrefMapa || direccion || localidad) && (
-      <div class="cartografia">
+      <div class="cartografia" data-punch-elemento data-punch-mapa>
         {(direccion || localidad) && (
           <p class="direccion"><span class="cinta">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -32,7 +32,7 @@ const { localidad, direccion, indicaciones, hrefMapa, srcMapa, traslado } = leer
       </div>
     )}
     {traslado && (
-      <p class="traslado">
+      <p class="traslado" data-punch-elemento data-punch-parrafo>
         <!-- Lucide Icons (bus), licencia ISC: /iconos/lucide/LICENSE.txt.
         Copyright (c) 2026 Lucide Icons and Contributors.
         Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->

@@ -14,6 +14,7 @@
 3. Usar fotos reales y etiquetar los recortes provisionales en el registro de medios o en la devolución. Para un marco horizontal, ajustar el encuadre y el punto focal conservando el original. La portada queda pendiente del rodaje.
 4. Revisar el resultado en el navegador en móvil y escritorio. El movimiento debe conservar lectura, foco y navegación con teclado, toque y movimiento reducido. Distinguir una decisión de aspecto de un ajuste técnico de implementación.
 5. Registrar las decisiones aprobadas en la guía visual y los datos comerciales en el catálogo. Actualizar hechos comprobados sin una aprobación adicional. Consultar antes de retirar información ambigua o de valor histórico.
+6. Al llegar a una sección mediante un acceso directo de la navbar, omitir siempre las animaciones de aparición de los elementos visibles en la pantalla de destino: la cortina de navegación tiene el protagonismo y el contenido aparece completo. Limitar esta excepción a esa vista; el resto de la página conserva sus animaciones y recorrido normales.
 
 El diseño se trabaja directamente en el sitio local. [CHANGES.md](CHANGES.md) y OpenSpec conservan la planificación y el historial de la etapa anterior.
 

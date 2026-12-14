@@ -60,9 +60,10 @@ test('el catálogo de detalle ofrece tres propuestas y separa incluidos de opcio
   assert.ok(opcionales.valor.includes('Gastronomía'));
   assert.equal(incluidos.valor.includes('Gastronomía'), false);
   const adultos = buscarPropuesta('cumpleanos-adultos').unidades;
-  assert.equal(adultos.duracionYCapacidad?.valor, 'Consultar según propuesta');
-  assert.equal(adultos.duracion, undefined);
-  assert.equal(adultos.capacidad, undefined);
+  assert.equal(adultos.duracion.valor, 'Consultar');
+  assert.equal(adultos.capacidad.valor, 'Consultar');
+  assert.equal(adultos.duracion.estado, 'provisional');
+  assert.equal(adultos.capacidad.estado, 'provisional');
   assert.equal(buscarPropuesta('primaria-padres').unidades.capacidad.estado, 'provisional');
 });
 

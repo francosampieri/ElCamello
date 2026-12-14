@@ -9,6 +9,7 @@ export type Propuesta = Vínculos & {
     slug: Unidad<string>;
     publico: Unidad<string>;
     resumen: Unidad<string>;
+    bajada?: Unidad<string>;
     descripcion: Unidad<string>;
     incluidos: Unidad<string[]>;
     opcionales: Unidad<string[]>;
@@ -41,13 +42,14 @@ export const propuestas: readonly Propuesta[] = [
       slug: ejemplo('eventos-para-empresas', 'Confirmar el slug público.'),
       publico: confirmado('Recursos Humanos de empresas', relevamiento),
       resumen: ejemplo('Jornadas al aire libre con actividades para competir sanamente y trabajar en equipo', 'Texto de la tarjeta elegido por Franco en C-16. Confirmar con la dueña.'),
+      bajada: ejemplo('Naturaleza · Deportes · Equipo', 'Bajada de diseño elegida por Franco. Confirmar con la dueña.'),
       descripcion: ejemplo([
         'Sacá a tu equipo de la rutina con un día lleno de actividades en la montaña.',
         'Actividades y torneos deportivos que invitan a dejar los cargos a un lado, colaborar y competir por la victoria.',
         'Cerramos la jornada con una entrega de premios.',
       ].join('\n\n'), 'Texto de la ficha elegido por Franco en C-16. Confirmar con la dueña.'),
       incluidos: ejemplo([
-        'Uso exclusivo de todo el predio',
+        'Uso exclusivo del predio',
         'Organización de torneos de fútbol y vóley',
         'Cierre con entrega de premios',
       ], 'Incluidos elegidos por Franco en C-16. Confirmar los torneos con la dueña.'),
@@ -72,12 +74,12 @@ export const propuestas: readonly Propuesta[] = [
         'Festejá tu cumpleaños de una forma distinta. Vos elegís el plan y nosotros lo hacemos realidad.',
         'Disfrutá con tu gente con el camping en exclusiva o con un sunset con vistas a la montaña',
       ].join('\n\n'), 'Texto de la ficha elegido por Franco en C-16. Confirmar con la dueña.'),
-      incluidos: ejemplo(['Uso exclusivo de todo el predio', 'Cocina equipada y vajilla'], 'Incluidos elegidos por Franco en C-16. Confirmar con la dueña.'),
+      incluidos: ejemplo(['Uso exclusivo del predio', 'Cocina equipada y vajilla'], 'Incluidos elegidos por Franco en C-16. Confirmar con la dueña.'),
       opcionales: confirmado([
-        'Traslados', 'Torta de cumpleaños', 'Gastronomía', 'DJ', 'Iluminación', 'Barra de bebidas', 'Show',
-        'Juegos de living', 'Cotillón', 'Decoración', 'Peloteros', 'Animación',
-      ], 'Relevamiento y opcionales agregados por Franco en C-16'),
-      duracionYCapacidad: ejemplo('Consultar según propuesta', 'Confirmar el texto de duración y capacidad con la dueña.'),
+        'Traslados', 'Torta de cumpleaños', 'Decoración', 'Gastronomía', 'DJ',
+      ], 'Selección de opcionales indicada por Franco a partir del relevamiento y C-16'),
+      duracion: ejemplo('Consultar', 'Confirmar la duración de la propuesta con la dueña.'),
+      capacidad: ejemplo('Consultar', 'Confirmar la capacidad de la propuesta con la dueña.'),
       mensajeWhatsApp: borradorWhatsApp('¡Hola! Estoy buscando un lugar para festejar un cumpleaños de adultos. ¿Me cuentan qué opciones hay para un grupo de amigos?'),
       medios: ejemplo([
         'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas',
@@ -97,10 +99,10 @@ export const propuestas: readonly Propuesta[] = [
         'Recreación a cargo de nuestros coordinadores, juegos y deportes para que pasen un día inolvidable.',
       ].join('\n\n'), 'Texto de la ficha elegido por Franco en C-16. Confirmar con la dueña.'),
       incluidos: ejemplo([
-        'Recreación con coordinadores', 'Uso exclusivo de todo el predio', 'Cocina equipada y vajilla',
+        'Recreación con coordinadores', 'Uso exclusivo del predio', 'Cocina equipada y vajilla',
       ], 'Incluidos elegidos por Franco en C-16. Confirmar con la dueña.'),
       opcionales: confirmado(['Traslados', 'Gastronomía'], relevamiento),
-      duracion: ejemplo('De 10 a 19 h', 'Validar el horario de la jornada.'),
+      duracion: ejemplo('10:00 a 19:00 hs', 'Validar el horario de la jornada.'),
       capacidad: ejemplo('Consultar', 'Validar límites y condiciones para encuentros de primaria.'),
       mensajeWhatsApp: borradorWhatsApp('¡Hola! Somos un grupo de familias de primaria y queremos organizar un encuentro para los chicos. ¿Cómo podemos consultar actividades y fechas?'),
       portada: ejemplo('c16-primaria-img-4719', 'Confirmar la foto de portada de Día de campo entre compañeros con la dueña.'),

@@ -9,7 +9,7 @@ test('lee el título, los servicios, las condiciones y la FAQ propios de una pro
 
   assert.equal(ficha?.titulo.valor, 'Team Building en la montaña');
   assert.deepEqual(ficha.incluidos.valor, [
-    'Uso exclusivo de todo el predio',
+    'Uso exclusivo del predio',
     'Organización de torneos de fútbol y vóley',
     'Cierre con entrega de premios',
   ]);
@@ -35,16 +35,15 @@ test('las tres propuestas conservan identidad y solo reciben sus propios servici
   const [empresas, adultos, primaria] = ids.map(id => contenido.leerPropuesta(id, opciones));
 
   assert.equal(new Set([empresas, adultos, primaria].map(ficha => ficha.titulo.valor)).size, 3);
-  assert.deepEqual(adultos.incluidos.valor, ['Uso exclusivo de todo el predio', 'Cocina equipada y vajilla']);
+  assert.deepEqual(adultos.incluidos.valor, ['Uso exclusivo del predio', 'Cocina equipada y vajilla']);
   assert.deepEqual(adultos.opcionales.valor, [
-    'Traslados', 'Torta de cumpleaños', 'Gastronomía', 'DJ', 'Iluminación', 'Barra de bebidas', 'Show',
-    'Juegos de living', 'Cotillón', 'Decoración', 'Peloteros', 'Animación',
+    'Traslados', 'Torta de cumpleaños', 'Decoración', 'Gastronomía', 'DJ',
   ]);
   assert.deepEqual(primaria.incluidos.valor, [
-    'Recreación con coordinadores', 'Uso exclusivo de todo el predio', 'Cocina equipada y vajilla',
+    'Recreación con coordinadores', 'Uso exclusivo del predio', 'Cocina equipada y vajilla',
   ]);
   assert.deepEqual(primaria.opcionales.valor, ['Traslados', 'Gastronomía']);
-  assert.equal(primaria.duracion.valor, 'De 10 a 19 h');
+  assert.equal(primaria.duracion.valor, '10:00 a 19:00 hs');
   assert.equal(primaria.capacidad.valor, 'Consultar');
   assert.deepEqual([adultos, primaria].map(ficha => ficha.faqs.map(({ valor }) => valor.pregunta)), [
     ['¿Podemos llevar nuestra propia comida?'],

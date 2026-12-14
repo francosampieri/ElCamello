@@ -3,26 +3,20 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FranjaFotos from './FranjaFotos.astro';
 import ConsultaWhatsApp from './ConsultaWhatsApp.astro';
+import IconoFicha from './IconoFicha.astro';
 import { leerPropuesta } from '../data/contenido.ts';
 import { archivoFoto } from '../data/fotos.ts';
+import '../styles/ficha-propuesta.css';
 
-interface Props {
-  id: string;
-}
-
+interface Props { id: string; }
 const { id } = Astro.props;
 const revision = import.meta.env.DEV;
-const muestras = import.meta.env.DEV ? await import('../data/fichas-propuestas-muestra.ts') : undefined;
+const muestras = revision ? await import('../data/fichas-propuestas-muestra.ts') : undefined;
 const buscarFoto = (referencia: string) => archivoFoto(referencia) ?? muestras?.fotosEnRevision.get(referencia);
-const ficha = leerPropuesta(id, {
-  revision,
-  existeFoto: referencia => Boolean(buscarFoto(referencia)),
-});
+const ficha = leerPropuesta(id, { revision, existeFoto: referencia => Boolean(buscarFoto(referencia)) });
 if (!ficha?.titulo) throw new Error('No se encontró una propuesta con título para ' + id);
-
 const titulo = ficha.titulo.valor;
-const parrafos = (ficha.descripcion ?? ficha.resumen)?.valor.split(/\r?\n(?:[ \t]*\r?\n)+/)
-  .map(parrafo => parrafo.trim()).filter(Boolean) ?? [];
+const parrafos = (ficha.descripcion ?? ficha.resumen)?.valor.split(/\r?\n(?:[ \t]*\r?\n)+/).map(p => p.trim()).filter(Boolean) ?? [];
 const ambito = { tipo: 'propuesta', id } as const;
 function cargarFoto({ referencia, textoAlternativo }: { referencia: string; textoAlternativo: string }) {
   const foto = buscarFoto(referencia);
@@ -32,195 +26,63 @@ const fotosDelCatalogo = ficha.fotos.map(cargarFoto).filter(foto => foto !== und
 const fotos = fotosDelCatalogo.length > 0 ? fotosDelCatalogo : muestras?.fotosDeFicha[id] ?? [];
 const portadaDelCatalogo = ficha.portada && cargarFoto(ficha.portada);
 const portada = portadaDelCatalogo ?? muestras?.portadasDeFicha[id] ?? fotos[0];
-const tamanosPortada = portadaDelCatalogo ? '(max-width: 45rem) 960px, 100vw' : '100vw';
-const anchosPortada = portada && [480, 768, 1024, 1280, 1600]
-  .filter(ancho => ancho < portada.foto.width).concat(portada.foto.width);
+const anchosPortada = portada && [480, 768, 1024, 1280, 1600].filter(ancho => ancho < portada.foto.width).concat(portada.foto.width);
 const incluidos = ficha.incluidos?.valor ?? [];
 const opcionales = ficha.opcionales?.valor ?? [];
 const datosPracticos = ficha.duracionYCapacidad
-  ? [{ etiqueta: 'Duración y Capacidad', unidad: ficha.duracionYCapacidad }]
-  : [
-      { etiqueta: id === 'empresas' ? 'Duración' : 'Duración y horario', unidad: ficha.duracion },
-      { etiqueta: 'Capacidad', unidad: ficha.capacidad },
-    ];
-const datos = datosPracticos.flatMap(({ etiqueta, unidad }) => unidad ? [{ etiqueta, valor: unidad.valor }] : []);
+  ? [{ etiqueta: 'Duración y Capacidad', unidad: ficha.duracionYCapacidad, icono: 'reloj' }]
+  : [{ etiqueta: 'Duración', unidad: ficha.duracion, icono: 'reloj' },
+     { etiqueta: 'Capacidad', unidad: ficha.capacidad, icono: 'usuarios' }];
+const datos = datosPracticos.flatMap(({ etiqueta, unidad, icono }) => unidad ? [{ etiqueta, valor: unidad.valor.replace(/^\s*de\s+/i, '').replace(/\bhoras\b/gi, 'hs'), icono }] : []);
+const trozos = titulo.match(/^(.*?,)\s+(.+)$/);
+const palabras = titulo.trim().split(/\s+/);
+const corte = Math.ceil(palabras.length / 2);
+const lineasTitulo = titulo === 'Team Building en la montaña' ? ['Team Building', 'en la montaña']
+  : trozos ? [trozos[1], trozos[2]] : [palabras.slice(0, corte).join(' '), palabras.slice(corte).join(' ')].filter(Boolean);
+const esEquipoRevision = revision && id === 'empresas' && Boolean(ficha.descripcion && ficha.incluidos);
+const partesBajada = ficha.bajada?.valor.split(' · ').filter(Boolean) ?? [];
+const destacados = esEquipoRevision
+  ? [{ lineas: ['Fortalece la colaboración'], icono: 'manos' }, { lineas: ['Actividades', 'Torneos deportivos'], icono: 'voley' }, { lineas: ['Entrega de premios'], icono: 'trofeo' }]
+  : incluidos.slice(0, 3).map(texto => ({ lineas: [texto], icono: /predio|naturaleza/i.test(texto) ? 'montana' : /comida|cocina|vajilla/i.test(texto) ? 'comida' : 'manos' }));
+function iconoServicio(texto: string) {
+  if (/predio|naturaleza/i.test(texto)) return 'montana';
+  if (/torneo/i.test(texto)) return 'torneo';
+  if (/premio/i.test(texto)) return 'trofeo';
+  if (/traslado/i.test(texto)) return 'bus';
+  if (/torta/i.test(texto)) return 'torta';
+  if (/decoraci[oó]n/i.test(texto)) return 'decoracion';
+  if (/gastronom|cocina|vajilla/i.test(texto)) return 'comida';
+  if (/\bdj\b/i.test(texto)) return 'musica';
+  return 'mas';
+}
 ---
-
 <BaseLayout title={titulo + ' · El Camello'} anchoCompleto fichaPropuesta>
-  <article class="ficha">
-    <div class:list={['portada', { 'con-foto': portada }]} data-portada-propuesta>
-      {portada && (
-        <Image class="portada-foto" src={portada.foto} alt={portada.alt}
-          width={Math.min(portada.foto.width, 1280)} widths={anchosPortada} sizes={tamanosPortada}
-          format="webp" quality={83} loading="eager" fetchpriority="high"
-          style={`--foco-portada: ${portada.foco}; --foco-portada-movil: ${portada.focoMovil ?? portada.foco};`} />
-      )}
-      <div class="portada-marco">
-        <div class="portada-texto">
-          <a class="regreso" href="/#propuestas">Volver a las propuestas <span aria-hidden="true">←</span></a>
-          <h1>{titulo}</h1>
-          {parrafos.map(parrafo => <p>{parrafo}</p>)}
-          <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra />
+  <article class="ficha-diseno" data-propuesta={id}>
+    <div class:list={['ficha-portada', { 'con-foto': portada }]} data-portada-propuesta>
+      {portada && <Image class="ficha-portada-foto" src={portada.foto} alt={portada.alt} width={Math.min(portada.foto.width, 1280)} widths={anchosPortada} sizes={portadaDelCatalogo ? '(max-width: 45rem) 960px, 100vw' : '100vw'} format="webp" quality={83} loading="eager" fetchpriority="high" style={`--foco-portada: ${portada.foco}; --foco-portada-movil: ${portada.focoMovil ?? portada.foco};`} />}
+      <div class="ficha-portada-texto">
+        <a class="ficha-regreso" href="/#propuestas" aria-label="Volver a las propuestas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7" /></svg>Volver</a>
+        <div class="ficha-intro">
+          <h1 aria-label={titulo}>{lineasTitulo.map(linea => <span aria-hidden="true">{linea}</span>)}</h1>
+          {partesBajada.length > 0 && <p class="ficha-bajada">{partesBajada.slice(0, -1).join(' · ')}{partesBajada.length > 1 && ' · '}<strong>{partesBajada.at(-1)}</strong></p>}
+          {(esEquipoRevision ? parrafos.slice(0, 1) : parrafos).map(parrafo => <p class="ficha-descripcion">{parrafo}</p>)}
+          {destacados.length > 0 && <ul class:list={['ficha-destacados', { 'destacados-equipo': esEquipoRevision }]}>{destacados.map(({ lineas, icono }) => <li><span class="ficha-destacado-icono"><IconoFicha tipo={icono}/></span>{lineas.map((linea, indice) => <>{indice > 0 && <br/>}<span class="ficha-destacado-linea">{linea}</span></>)}</li>)}</ul>}
+          <div class="ficha-consulta"><ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra estiloFicha /></div>
         </div>
       </div>
     </div>
-
-    <div class="contenido-ficha">
-      {(incluidos.length > 0 || datos.length > 0 || opcionales.length > 0) && (
-        <div class="servicios">
-          {(incluidos.length > 0 || datos.length > 0) && (
-            <section class="servicio" aria-labelledby="incluidos">
-              <h2 id="incluidos">Qué incluye</h2>
-              {incluidos.length > 0 && <ul>{incluidos.map(servicio => <li>{servicio}</li>)}</ul>}
-              {datos.length > 0 && (
-                <dl class="datos">
-                  {datos.map(({ etiqueta, valor }) => <div><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}
-                </dl>
-              )}
-            </section>
-          )}
-          {opcionales.length > 0 && (
-            <section class="servicio" aria-labelledby="opcionales">
-              <h2 id="opcionales">Qué podés sumar</h2>
-              <ul>{opcionales.map(servicio => <li>{servicio}</li>)}</ul>
-            </section>
-          )}
-        </div>
-      )}
-
-      {fotos.length > 0 && (
-        <section class="fotos" aria-labelledby="fotos-propuesta">
-          <h2 id="fotos-propuesta">Fotos</h2>
-          <FranjaFotos fotos={fotos} etiqueta={`Fotos de ${titulo}`} proporcionesFijas={fotosDelCatalogo.length > 0} />
-        </section>
-      )}
-
-      {ficha.faqs.length > 0 && (
-        <section class="preguntas" aria-labelledby="preguntas-propuesta">
-          <h2 id="preguntas-propuesta">Preguntas frecuentes</h2>
-          {ficha.faqs.map(({ valor }) => (
-            <details>
-              <summary>{valor.pregunta}<span class="signo" aria-hidden="true"></span></summary>
-              <p>{valor.respuesta}</p>
-            </details>
-          ))}
-        </section>
-      )}
-
-      <div class="acciones">
-        <ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra />
-      </div>
+    {fotos.length > 0 && <section class="ficha-fotos" aria-label={`Fotos de ${titulo}`}><FranjaFotos fotos={fotos} etiqueta={`Fotos de ${titulo}`} proporcionesFijas={fotosDelCatalogo.length > 0} mostrarPausa={false} /></section>}
+    <div class="ficha-servicios">
+      {(incluidos.length > 0 || datos.length > 0) && <section class="ficha-hoja incluye" aria-labelledby="incluidos">
+        <span class="ficha-cinta" aria-hidden="true"></span><h2 id="incluidos">Qué incluye</h2>
+        {incluidos.length > 0 && <ul>{incluidos.map(texto => <li><IconoFicha tipo={iconoServicio(texto)}/><span>{texto}</span></li>)}</ul>}
+        {datos.length > 0 && <dl class="ficha-datos">{datos.map(({ etiqueta, valor, icono }) => <div><IconoFicha tipo={icono}/><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}</dl>}
+      </section>}
+      <section class="ficha-hoja extras" aria-labelledby="opcionales">
+        <span class="ficha-cinta" aria-hidden="true"></span><h2 id="opcionales">Qué podés sumar</h2>
+        <ul>{opcionales.map(texto => <li><IconoFicha tipo={iconoServicio(texto)}/><span>{texto}</span></li>)}<li><IconoFicha tipo="mas"/><span>Mucho más...</span></li></ul>
+        <div class="ficha-cancha" aria-hidden="true"><svg viewBox="0 0 120 78"><path d="M4 4h112v70H4zM60 4v70M4 24h14v30H4m112-30h-14v30h14"/><circle cx="60" cy="39" r="12"/></svg></div>
+      </section>
     </div>
   </article>
 </BaseLayout>
-
-<style>
-  .portada {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: end;
-    min-block-size: clamp(24rem, 44.5cqw, 37.5rem);
-    border-block-end: .25rem solid var(--energia);
-    background: var(--superficie);
-  }
-  .portada-foto, .con-foto::after { position: absolute; inset: 0; }
-  .portada-foto {
-    z-index: -2;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    object-position: var(--foco-portada);
-  }
-  .con-foto { background: #392515; color: #fff5df; }
-  .con-foto::after {
-    z-index: -1;
-    background: linear-gradient(90deg, #20190ff7 1%, #20190fe6 24%, #20190f80 48%, transparent 73%);
-    content: '';
-  }
-  .portada-marco, .contenido-ficha {
-    inline-size: min(100% - var(--margen) * 2, var(--ancho));
-    margin-inline: auto;
-  }
-  .portada-texto { padding-block: clamp(2.25rem, 5vw, 4rem); }
-  .portada h1 {
-    max-inline-size: 13ch;
-    margin: .85rem 0 1rem;
-    color: var(--energia);
-    font-size: clamp(2.8rem, 6.1cqw, 5.4rem);
-    line-height: .92;
-    letter-spacing: -.065em;
-    text-wrap: balance;
-  }
-  .con-foto h1 { color: inherit; }
-  .portada p {
-    max-inline-size: min(32ch, 47cqw);
-    margin: 0 0 1.4rem;
-    font-size: clamp(1rem, 1.82vw, 1.18rem);
-    line-height: 1.45;
-  }
-  .regreso {
-    display: inline-flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: .55rem;
-    min-block-size: 44px;
-    color: inherit;
-    font-size: .9rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .regreso:hover { text-decoration: underline; }
-  .contenido-ficha { padding-block: clamp(1.8rem, 4vw, 3.4rem); }
-  .servicios {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: 1rem clamp(1rem, 4vw, 3rem);
-  }
-  .contenido-ficha h2 { margin: 0 0 .75rem; color: var(--energia); letter-spacing: -.035em; }
-  .servicio { padding-block-start: .75rem; border-block-start: 1px solid #a93b1255; }
-  .servicio ul { margin: 0; padding-inline-start: 1.1rem; }
-  .servicio li::marker { color: var(--energia); }
-  .datos { display: grid; gap: .55rem; margin: 0; font-size: .94rem; }
-  .servicio ul + .datos { margin-block-start: .85rem; }
-  .datos dt { font-weight: 700; }
-  .datos dd { margin: 0; }
-  .fotos, .preguntas, .acciones { margin-block-start: clamp(2rem, 5vw, 4rem); }
-  .fotos h2 { margin-block-end: clamp(1rem, 3vw, 1.8rem); }
-  .preguntas details { border-block-start: 1px solid #a93b1255; }
-  .preguntas details:last-child { border-block-end: 1px solid #a93b1255; }
-  .preguntas summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-block-size: 3.25rem;
-    padding-block: .5rem;
-    list-style: none;
-    cursor: pointer;
-    font-weight: 700;
-  }
-  .preguntas summary::-webkit-details-marker { display: none; }
-  .preguntas p { margin: 0 0 1rem; }
-  .signo {
-    position: relative;
-    flex: 0 0 1rem;
-    block-size: 1rem;
-    color: var(--accion);
-    transition: transform .25s ease;
-  }
-  .signo::before, .signo::after { position: absolute; inset: calc(50% - 1px) 0; background: currentColor; content: ''; }
-  .signo::after { rotate: 90deg; }
-  details[open] .signo { transform: rotate(45deg); }
-  .acciones:empty { display: none; }
-  @media (max-width: 45rem) {
-    .portada { min-block-size: clamp(29rem, 66svh, 34rem); }
-    .portada-texto { padding-block: 2rem; }
-    .portada-foto { object-position: var(--foco-portada-movil); }
-    .con-foto::after { background: linear-gradient(0deg, #20190ff5 5%, #20190fd6 31%, #20190f77 51%, transparent 78%); }
-    .portada h1 { font-size: clamp(2.35rem, 11vw, 3.8rem); }
-    .portada p { max-inline-size: 32ch; }
-    .servicios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); }
-  }
-  @media (prefers-reduced-motion: reduce) { .signo { transition: none; } }
-</style>

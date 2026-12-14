@@ -95,7 +95,7 @@ export function leerPropuesta(
   const propuesta = buscarPropuesta(id, fuente.propuestas);
   if (!propuesta) return;
 
-  const { titulo, resumen, descripcion, incluidos, opcionales, duracion, capacidad, duracionYCapacidad, portada, medios } = propuesta.unidades;
+  const { titulo, resumen, bajada, descripcion, incluidos, opcionales, duracion, capacidad, duracionYCapacidad, portada, medios } = propuesta.unidades;
   const preguntas = fuente.faqs.filter(pregunta => pregunta.referencias?.propuestas?.includes(id));
   const idPortada = paraLectura(portada, revision)?.valor;
   const idsFotos = paraLectura(medios, revision)?.valor;
@@ -105,6 +105,7 @@ export function leerPropuesta(
     id,
     titulo: paraLectura(titulo, revision),
     resumen: paraLectura(resumen, revision),
+    bajada: paraLectura(bajada, revision),
     descripcion: paraLectura(descripcion, revision),
     incluidos: paraLectura(incluidos, revision),
     opcionales: paraLectura(opcionales, revision),

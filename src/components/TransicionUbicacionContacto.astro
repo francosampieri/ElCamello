@@ -1,0 +1,45 @@
+---
+import Ubicacion from './Ubicacion.astro';
+import CierreContacto from './CierreContacto.astro';
+---
+
+<div class="recorrido-contacto" data-recorrido-contacto>
+  <div class="escena-contacto">
+    <Ubicacion />
+    <div class="barrido-contacto" aria-hidden="true"></div>
+    <CierreContacto />
+  </div>
+  <span class="ancla-contacto" data-ancla-contacto tabindex="-1" aria-label="Contacto"></span>
+</div>
+
+<script>
+  import { conectarTransicionContacto } from '../scripts/transicion-contacto.ts';
+  for (const recorrido of document.querySelectorAll<HTMLElement>('[data-recorrido-contacto]')) conectarTransicionContacto(recorrido);
+</script>
+
+<style>
+  .recorrido-contacto { position: relative; }
+  .escena-contacto > :global(section) { margin: 0; }
+  .barrido-contacto, .ancla-contacto { display: none; }
+  .recorrido-contacto[data-animado] { height: calc(var(--alto-escena) + 190vh); }
+  [data-animado] .escena-contacto { position: sticky; top: var(--tope-escena); height: var(--alto-escena); overflow: clip; }
+  [data-animado] .barrido-contacto {
+    display: block; position: absolute; z-index: 2; top: var(--inicio-visible); left: 0;
+    width: 100%; height: 100vh; background: var(--accion); transform: scaleY(var(--cobertura, 0));
+    transform-origin: bottom; pointer-events: none;
+  }
+  [data-animado] :global([data-contacto-transicion]) {
+    position: absolute; z-index: 3; top: var(--inicio-visible); width: 100%; visibility: hidden;
+  }
+  [data-animado] :global([data-contacto-transicion][data-punch-contacto-activo]) {
+    visibility: visible; transform: translateY(calc((1 - var(--cobertura, 0)) * 100vh));
+  }
+  [data-animado] :global([data-contacto-transicion] .banda) {
+    display: flex; flex-direction: column; justify-content: center; min-height: 100vh; background: transparent;
+  }
+  [data-animado] :global([data-contacto-transicion] .canales) { width: min(100%, 680px); }
+  [data-animado] .ancla-contacto {
+    display: block; position: absolute; top: calc(var(--alto-escena) + 70vh + var(--alto-cabecera)); width: 1px; height: 1px;
+    scroll-margin-top: 0; outline: none; pointer-events: none;
+  }
+</style>

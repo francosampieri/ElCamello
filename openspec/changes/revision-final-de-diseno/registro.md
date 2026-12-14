@@ -859,3 +859,59 @@ Verificación acotada: navegador en 1440×900, 390×844 y 320×568; fuente local
 #### Pie · ajustes móviles y cierre visual
 
 Franco redujo el bloque del lema móvil un 15 % y luego otro 10 %, y ajustó su posición hacia la izquierda y abajo. Redujo el logo móvil un 15 % respecto del tamaño anterior y lo bajó 10 px. Cerró visualmente el pie en móvil y escritorio; C-17 permanece abierto y el lema conserva su estado editorial. Comprobación acotada en navegador a 390×844: lema y logo dentro del pie y sin desborde horizontal. No se ejecutó `npm run verify` completo.
+
+#### Fichas · molde de propuestas integrado
+
+Franco eligió la portada invertida de escritorio y la composición móvil crema/grafito, y pidió aplicar el molde a las tres propuestas. Se integraron la portada, la franja sin pausa, las hojas de incluidos y opcionales, el último «Mucho más...», la máscara blanca del botón y la cabecera flotante compartida. Se retiraron las FAQ de las fichas y el botón duplicado tras las fotos. La bajada «Naturaleza · Deportes · Equipo» se registra como provisional; no se inventaron bajadas para otras fichas. Los opcionales de la hoja petróleo crecieron un 15 %; el contenido y los medios mantienen sus estados editoriales. El diseño se adapta a listas largas y duración/capacidad combinadas.
+
+Verificación acotada: 24/24 pruebas de catálogo y propuestas, prueba de integración de desarrollo y pruebas aisladas de build público y de build con datos aprobados. En navegador se comprobaron las tres fichas, «Mucho más...», el acceso de WhatsApp pendiente, la navegación y el formato móvil. No se ejecutó `npm run verify` completo; C-17 sigue abierto.
+
+#### Fichas · ajustes de contenido y composición
+
+Franco pidió «Uso exclusivo del predio» en las tres propuestas, sin cambiar el estado editorial. En Cumpleaños dejó cinco opcionales —traslados, torta, decoración, gastronomía y DJ— más «Mucho más...», con ícono de torta; duración y capacidad se muestran separadas como «Consultar», ambas provisionales. Día de campo usa la etiqueta «Duración». En Team Building el destacado central ocupa dos líneas: «Actividades» y «Torneos deportivos». Se compactó la parte inferior de las hojas y se eliminó el contorno del foco programático del contenido principal, conservando el foco de los controles.
+
+#### Uniones de secciones y proporción de Galería
+
+Se eliminaron los márgenes exteriores entre Nosotros y Ubicación y entre Ubicación y Contacto; comprobados sin separación a 1440 y 390 px. En el muro de Galería se fijó explícitamente la proporción 16:9 para las imágenes animadas y la cuadrícula alternativa. La regla anterior definía el alto independientemente del ancho de columna, por lo que la proporción variaba con la ventana; en 1440 px se midió aproximadamente 2,24:1. Ahora el alto deriva del ancho. Se comprobaron las proporciones en 1440 y 390 px, la pausa/reanudación por toque, la selección de escritorio y la cuadrícula con movimiento reducido.
+
+Franco pidió conservar los marcos **cuadrados y algo más anchos en móvil**, manteniendo 16:9 en escritorio. El plano móvil ocupa ahora el 132 % del ancho de pantalla; a 390 px los marcos miden 168×168 px y se mantienen tres columnas. La cuadrícula alternativa móvil también usa cuadrados.
+
+#### Galería · giro del plano con el cursor
+
+Franco detectó que el giro respondía hacia un lado pero no hacia el otro. Al seleccionar una foto, el controlador fijaba la transformación del plano mediante una matriz inline; al mover el cursor sobre las fotos siguientes, la nueva inclinación quedaba anulada por esa matriz. Ahora el plano vuelve a responder mientras se mueve el cursor, con una transición breve, y se fija cuando el cursor se detiene sobre una foto. La columna seleccionada sigue detenida y el plano permanece estable durante la selección en reposo.
+
+Comprobación acotada en 1440×900: giro izquierda, centro, derecha y regreso, con la foto seleccionada y su columna estables al detener el cursor. En 390×844 se comprobó que un toque pausa y otro reanuda la foto. No se ejecutó `npm run verify` completo.
+
+Franco descartó la estabilización del plano y pidió un giro más sutil, continuo y exclusivamente horizontal: izquierda y derecha modifican la inclinación hasta ±2° respecto de la posición base; el centro la restaura y el movimiento vertical no cambia el plano. Se conserva la transición suave y la pausa de la columna seleccionada. Se verificaron izquierda, centro, derecha, regreso y dos posiciones verticales en 1440×900, sin transformación inline de fijación.
+
+#### Contacto · barrido desde Ubicación
+
+Franco aprobó la preview inspirada en `outputs/transicion.mp4`: el fondo petróleo baja desde arriba hasta cubrir la vista, hace una pausa y después aparece el contenido original de Contacto. La transición se guía por el scroll y se invierte al subir. Se conservan el mapa y los estados de los canales. El ancla y la navegación hacia Contacto llevan al estado final; con movimiento reducido, sin JavaScript o si Contacto no cabe en pantalla, las secciones mantienen el flujo normal.
+
+Verificación acotada: prueba del cálculo de fases y prueba de integración de la principal; navegador en 1440×900, 390×844 y 320×568 para el barrido y su reversión, incluido el acceso directo `/#consulta` y el flujo con movimiento reducido. No se ejecutó `npm run verify` completo; C-17 sigue abierto.
+
+Después de comparar la variante que cerraba desde ambos extremos, Franco pidió conservar la secuencia integrada pero invertir su dirección: el barrido petróleo ahora sube desde el borde inferior. La pausa y la aparición posterior de Contacto conservan el mismo recorrido reversible.
+
+#### Fondo general · crema liso
+
+Franco pidió reemplazar todos los fondos de papel crema por el crema liso de la identidad, conservando los fondos propios de las secciones. Se retiró el shader compartido de las rutas y la textura de la cabecera; los papeles blancos de Nosotros usan una copia estática del render anterior para conservar su tratamiento. El papel naranja y los demás fondos independientes no se modificaron. En desarrollo se comprobó la principal, las tres fichas y la galería: fondo compartido sin shader ni canvas y color crema liso, con la textura naranja y los papeles de Nosotros conservados. No se ejecutó `npm run verify` completo.
+
+#### Propuestas → Nosotros · bandas al scroll
+
+Franco aprobó integrar el pasaje de tres bandas desde la preview: naranja, arena y petróleo de arriba hacia abajo. Al fijarse la última tarjeta, las bandas entran escalonadas desde la izquierda mientras la tarjeta permanece fija; una vez cubierta la vista, salen hacia la derecha y revelan Nosotros. El recorrido es reversible. El ancla directa a Nosotros apunta al estado revelado; sin movimiento, sin JavaScript o cuando falta la pila o Nosotros, se mantiene el flujo normal y se respetan los estados editoriales.
+
+Verificación acotada: 12/12 pruebas de pila y cálculo de la transición; builds público y con datos aprobados verificados por separado. En navegador se revisaron el inicio sobre la última tarjeta, revelación, regreso, el acceso directo a Nosotros y movimiento reducido en escritorio y móvil. No se ejecutó `npm run verify` completo; C-17 sigue abierto.
+
+#### Navegación · cortina entre secciones
+
+Franco pidió recrear el efecto de [Curtains: Clip wipe](https://motion.dev/examples/react-curtains-clip-wipe) en arena al seleccionar otra sección desde la navbar. Una capa con borde curvo cubre la vista, el salto se realiza bajo la cobertura y la capa sale hacia la derecha; son 260 ms por fase. No se activa al elegir la sección actual ni con movimiento reducido. También se conserva la cortina al pasar de una ficha a la principal, y el foco se traslada al destino en la navegación dentro de la misma página. Se implementó con recursos nativos, sin dependencias.
+
+Verificación acotada: navegación entre secciones y anclas de Nosotros/Contacto, sección actual sin cortina, menú móvil, movimiento reducido y paso desde ficha a principal. Pasaron 8/8 pruebas de navegación, cabecera y transiciones, y la prueba de integración de la principal. No se ejecutó `npm run verify` completo.
+
+Franco pidió reducir a la mitad la velocidad de la cortina y cambiarla al naranja de la identidad `#A93B12`; cada fase pasa de 260 a 520 ms.
+
+#### Punch y regla de llegada desde la navbar
+
+Franco aprobó integrar Punch en Ubicación y Contacto. En Ubicación aparecen el título letra por letra y el traslado, seguidos por el conjunto del mapa; la aparición no se revierte al subir. En Contacto, tras el barrido petróleo, aparecen el título y las tarjetas sin el fade anterior; al regresar, el contenido baja junto al fondo y Punch se prepara nuevamente solo cuando Contacto sale por completo.
+
+Franco estableció una regla para todas las secciones: al llegar por un acceso directo de la navbar, los elementos visibles en la pantalla de destino aparecen completos sin ejecutar animaciones de aparición, para priorizar la cortina; el resto de la página mantiene sus animaciones normales. La regla también cubre la navegación desde las fichas. Comprobación acotada: recorrido y retorno de Punch, llegada directa a Contacto desde la principal y desde una ficha sin inicio de Punch, Ubicación todavía pendiente fuera de la vista, navegación móvil y movimiento reducido. Astro Check sobre 83 archivos sin diagnósticos, 9/9 pruebas acotadas y prueba de integración de la principal. No se ejecutó `npm run verify` completo.

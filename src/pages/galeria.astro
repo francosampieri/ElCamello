@@ -119,7 +119,6 @@ import { fotosGaleria } from '../data/galeria.ts';
   .perspectiva { perspective: 1050px; }
 
   .plano-muro {
-    --alto-foto: clamp(7.875rem, 15vw, 10.5rem);
     --aire: clamp(.375rem, 1.15vw, .8125rem);
     display: grid;
     grid-template-columns: repeat(var(--columnas, 5), minmax(0, 1fr));
@@ -129,7 +128,7 @@ import { fotosGaleria } from '../data/galeria.ts';
     left: 50%;
     inline-size: 124%;
     block-size: 162%;
-    transform: translateX(-50%) rotateX(calc(12deg + var(--giro-x, 0deg)))
+    transform: translateX(-50%) rotateX(12deg)
       rotateY(calc(-15deg + var(--giro-y, 0deg))) rotateZ(-7deg);
     transform-style: preserve-3d;
     transition: transform .65s ease-out;
@@ -144,7 +143,7 @@ import { fotosGaleria } from '../data/galeria.ts';
   .plano-muro :global(.foto-muro) {
     display: block;
     width: 100%;
-    height: var(--alto-foto);
+    height: auto;
     flex: none;
     padding-block-end: var(--aire);
     transform-style: preserve-3d;
@@ -152,7 +151,8 @@ import { fotosGaleria } from '../data/galeria.ts';
   .plano-muro :global(.foto-muro img) {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     border-radius: clamp(.45rem, .95vw, .85rem);
     object-fit: cover;
     background: #23433b;
@@ -169,7 +169,7 @@ import { fotosGaleria } from '../data/galeria.ts';
   .cuadricula {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    grid-auto-rows: 1fr;
+    grid-auto-rows: auto;
     min-block-size: 100dvh;
     gap: .3rem;
     margin: 0;
@@ -179,8 +179,8 @@ import { fotosGaleria } from '../data/galeria.ts';
   .cuadricula li { min-block-size: 0; }
   .cuadricula img {
     width: 100%;
-    height: 100%;
-    aspect-ratio: 4 / 3;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     background: #23433b;
   }
@@ -197,9 +197,9 @@ import { fotosGaleria } from '../data/galeria.ts';
   @media (max-width: 45rem) {
     h1 { inset-inline-start: max(clamp(1rem, 5vw, 3.5rem), env(safe-area-inset-left)); inset-block-end: max(clamp(1.7rem, 5vw, 3.15rem), env(safe-area-inset-bottom)); font-size: clamp(3.9375rem, 19vw, 4.875rem); }
     .plano-muro {
-      --alto-foto: clamp(7.875rem, 36vw, 9.5rem);
-      inline-size: 126%;
+      inline-size: 132%;
     }
+    .plano-muro :global(.foto-muro img), .cuadricula img { aspect-ratio: 1 / 1; }
     .cuadricula { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {

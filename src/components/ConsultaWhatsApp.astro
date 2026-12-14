@@ -8,19 +8,21 @@ interface Props {
   etiqueta: string;
   conIcono?: boolean;
   mostrarMuestra?: boolean;
+  estiloFicha?: boolean;
 }
 
-const { ambito, etiqueta, conIcono = false, mostrarMuestra = false } = Astro.props;
+const { ambito, etiqueta, conIcono = false, mostrarMuestra = false, estiloFicha = false } = Astro.props;
 const resultado = resolverWhatsApp(ambito);
 const href = resultado.estado === 'disponible' ? resultado.href : undefined;
 const Accion = href ? 'a' : 'button';
 ---
 
 {(href || (import.meta.env.DEV && mostrarMuestra)) && (
-  <Accion class:list={['accion-principal', { 'con-icono': conIcono }]} href={href}
+  <Accion class:list={['accion-principal', { 'con-icono': conIcono, 'consulta-ficha': estiloFicha }]} href={href}
     type={!href ? 'button' : undefined} disabled={!href || undefined}>
     {conIcono && <WhatsApp aria-hidden="true" focusable="false" />}
-    {etiqueta}
+    <span>{etiqueta}</span>
+    {estiloFicha && <svg class="flecha-ficha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7" /></svg>}
   </Accion>
 )}
 
@@ -35,4 +37,18 @@ const Accion = href ? 'a' : 'button';
   }
   .con-icono svg { inline-size: 1rem; block-size: 1rem; fill: currentColor; }
   a.con-icono:hover { background: color-mix(in srgb, var(--accion) 79%, var(--tinta)); }
+  .consulta-ficha {
+    position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center;
+    gap: 16px; min-height: 54px; width: min(100%, 400px); padding: 0 24px; border: 0;
+    border-radius: 999px; background: #ff8624; color: white;
+    font: 700 clamp(16px, 1.35vw, 27px)/1 var(--fuente-lectura); text-decoration: none;
+  }
+  .consulta-ficha::before { content: ''; position: absolute; z-index: -1; inset: 0; background: white; clip-path: circle(0 at 34px 50%); transition: clip-path .5s cubic-bezier(.785,.135,.15,.86); }
+  .consulta-ficha:is(:hover,:focus-visible,:active)::before { clip-path: circle(150% at 34px 50%); }
+  .consulta-ficha:is(:hover,:focus-visible,:active) { color: #a93b12; background: #ff8624; }
+  a.consulta-ficha:is(:hover,:focus-visible,:active) { background: #ff8624; }
+  .consulta-ficha svg { width: 29px; height: 29px; flex: none; fill: currentColor; }
+  .consulta-ficha .flecha-ficha { margin-left: auto; width: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+  .consulta-ficha:disabled { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { .consulta-ficha::before { transition: none; } }
 </style>

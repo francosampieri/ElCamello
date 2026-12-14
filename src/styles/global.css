@@ -97,7 +97,39 @@ img { display: block; max-width: 100%; height: auto; }
 figcaption { margin-block-start: .35rem; }
 a { color: var(--accion); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-section[tabindex="-1"]:focus { outline: none; }
+:is(section, main)[tabindex="-1"]:focus { outline: none; }
+.cortina-secciones, html[data-cortina-pendiente]::after {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: #a93b12;
+  pointer-events: auto;
+}
+.cortina-secciones { clip-path: ellipse(125% 110% at -130% 50%); }
+html[data-cortina-pendiente]::after { content: ''; }
+
+@keyframes aparicion-punch { from { transform: scale(0); } to { transform: scale(1); } }
+.punch-palabra { display: inline-block; white-space: nowrap; }
+.punch-letra { display: inline-block; }
+[data-punch-preparado]:not([data-punch-listo]):not([data-punch-titulo]),
+[data-punch-titulo][data-punch-preparado]:not([data-punch-listo]) .punch-letra { transform: scale(0); }
+[data-punch-titulo][data-punch-animando] .punch-letra {
+  animation: aparicion-punch 400ms cubic-bezier(.175,.885,.32,1.6) both;
+  animation-delay: calc(var(--orden-punch) * 30ms);
+}
+[data-punch-parrafo][data-punch-animando] { animation: aparicion-punch 400ms cubic-bezier(.175,.885,.32,1.6) both; }
+[data-punch-mapa][data-punch-animando], [data-punch-canales][data-punch-animando] {
+  animation: aparicion-punch 500ms cubic-bezier(.175,.885,.32,1.6) 240ms both;
+}
+html[data-punch-pausado] [data-punch-animando],
+html[data-punch-pausado] [data-punch-animando] .punch-letra { animation-play-state: paused; }
+[data-enfasis-presentacion][data-llegada-estatica] { color: var(--tinta) !important; transition: none !important; }
+[data-primera-tarjeta][data-llegada-estatica] { translate: 0 !important; }
+html[data-llegada-navbar] [data-punch-preparado],
+html[data-llegada-navbar] .punch-letra { animation: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-punch-preparado], [data-punch-preparado] .punch-letra { animation: none !important; transform: none !important; }
+}
 
 .salto {
   position: fixed;
