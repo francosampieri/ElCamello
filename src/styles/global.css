@@ -118,6 +118,7 @@ html[data-cortina-pendiente]::after { content: ''; }
   animation-delay: calc(var(--orden-punch) * 30ms);
 }
 [data-punch-parrafo][data-punch-animando] { animation: aparicion-punch 400ms cubic-bezier(.175,.885,.32,1.6) both; }
+[data-punch-pin][data-punch-animando] { animation: aparicion-punch 400ms cubic-bezier(.175,.885,.32,1.6) both; }
 [data-punch-mapa][data-punch-animando], [data-punch-canales][data-punch-animando] {
   animation: aparicion-punch 500ms cubic-bezier(.175,.885,.32,1.6) 240ms both;
 }

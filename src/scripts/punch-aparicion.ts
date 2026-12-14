@@ -67,19 +67,43 @@ function mostrar(elemento: HTMLElement) {
   }
 }
 
+const UMBRAL_UBICACION = .9;
+
+export function reiniciarPunchUbicacion(ubicacion: HTMLElement | null = document.getElementById('ubicacion')) {
+  if (!ubicacion) return;
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const elemento of ubicacion.querySelectorAll<HTMLElement>('[data-punch-elemento]')) {
+    elemento.removeAttribute('data-punch-animando');
+    elemento.removeAttribute('data-punch-listo');
+    if (elemento.hasAttribute('data-punch-mapa') && !reducido) elemento.inert = true;
+  }
+}
+
 export function prepararPunchUbicacion(ubicacion: HTMLElement) {
   const elementos = Array.from(ubicacion.querySelectorAll<HTMLElement>('[data-punch-elemento]'));
   elementos.forEach(preparar);
-  const pendiente = new Set(elementos.filter(elemento => !elemento.hasAttribute('data-punch-listo')));
   const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const cobertura = () => {
+    if (!innerHeight) return 0;
+    const { top, bottom } = ubicacion.getBoundingClientRect();
+    return (Math.min(bottom, innerHeight) - Math.max(top, 0)) / innerHeight;
+  };
+
   const visibles = () => {
+    // Si se vuelve hacia arriba y Ubicación queda por debajo de la vista, la aparición se rearma.
+    const { top } = ubicacion.getBoundingClientRect();
+    if (!preferencia.matches && top >= innerHeight && elementos.some(elemento => elemento.hasAttribute('data-punch-listo'))) {
+      reiniciarPunchUbicacion(ubicacion);
+    }
     if (ubicacion.inert) return;
     const llegada = document.documentElement.dataset.llegadaNavbar;
     if (llegada && llegada !== '#ubicacion') return;
-    for (const elemento of pendiente) {
-      if (!elementoEnPantalla(elemento)) continue;
+    // Al entrar con scroll, espera a que el fondo naranja cubra el 90 % de la vista.
+    if (!llegada && cobertura() < UMBRAL_UBICACION) return;
+    for (const elemento of elementos) {
+      if (elemento.hasAttribute('data-punch-listo') || !elementoEnPantalla(elemento)) continue;
       mostrar(elemento);
-      pendiente.delete(elemento);
     }
   };
   let cuadro = 0;
@@ -91,7 +115,6 @@ export function prepararPunchUbicacion(ubicacion: HTMLElement) {
   const cambiarPreferencia = () => {
     if (!preferencia.matches) return;
     elementos.forEach(completarPunch);
-    pendiente.clear();
   };
   preferencia.addEventListener('change', cambiarPreferencia);
   cambiarPreferencia();

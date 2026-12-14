@@ -154,7 +154,7 @@ Antes de volver a B, Franco exploró **A** conservando título y retrato arriba,
 
 ## Ubicación
 
-**Diseño aprobado aplicado a la principal.** Ubicación usa el mismo papel naranja de Instalaciones, sin fondo fotográfico. En escritorio, «Cómo llegar» y el párrafo ocupan la izquierda; Google Maps navegable y la dirección ocupan la derecha. En móvil, los textos se centran y el orden visual y del documento es título, dirección, mapa y párrafo. El título mantiene Bricolage 800 y se ajusta al ancho de la columna para conservar una línea.
+**Diseño aprobado aplicado a la principal.** Ubicación usa el mismo papel naranja de Instalaciones, sin fondo fotográfico. En escritorio, «Cómo llegar» y el párrafo ocupan la izquierda; Google Maps navegable y la dirección ocupan la derecha. En móvil, los textos se centran y el orden visual y del documento es título, dirección, mapa y párrafo. El título «Cómo llegar» usa Bricolage 800 en mayúsculas y lleva un pin ilustrado a la izquierda; el grupo se centra en móvil.
 
 La dirección confirmada «Ruta Panamericana 5507, Cacheuta, Mendoza» se presenta en una línea, con pin crema sobre cinta petróleo. En escritorio, la cinta se centra montada sobre el borde superior del marco del mapa. En móvil conserva su posición sobre el mapa y la separación original de 27 px. El mapa conserva los controles y las atribuciones de Google, sin botón externo duplicado; hay un enlace alternativo sin JavaScript. Su marco de papel crema ligeramente irregular mide 20 px en escritorio y 15 px en móvil, con un filo interior petróleo de 2 px. El embed oficial está vinculado en el catálogo al enlace de Maps confirmado y se omite si ese vínculo deja de corresponder.
 
@@ -164,7 +164,7 @@ La preview A conserva el mismo diseño y las comparaciones históricas fuera del
 
 **Revisión visual de Ubicación cerrada por Franco:** cinta sobre el marco en escritorio, disposición móvil original y ómnibus naranja sobre crema. C-17 continúa abierto y los pendientes editoriales se conservan.
 
-La aparición aprobada **Punch** presenta «Cómo llegar» letra por letra y el párrafo de traslado como conjunto; el mapa, marco y cinta aparecen juntos 240 ms después. Las letras y el párrafo escalan durante 400 ms, las letras escalonadas 30 ms; el mapa escala durante 500 ms, con `cubic-bezier(.175,.885,.32,1.6)`. La aparición de Ubicación no se revierte al subir. El mapa real conserva sus controles y se habilita al terminar su entrada.
+La aparición aprobada **Punch** presenta el título «Cómo llegar», con su pin a la izquierda, letra por letra y el párrafo de traslado como conjunto; el mapa, marco y cinta aparecen juntos 240 ms después. Las letras, el pin y el párrafo escalan durante 400 ms, las letras escalonadas 30 ms; el mapa escala durante 500 ms, con `cubic-bezier(.175,.885,.32,1.6)`. Al entrar con scroll, el Punch espera a que el fondo naranja cubra el 90 % de la vista. El estado se rearma al volver hacia arriba hasta dejar Ubicación por completo fuera de la pantalla (por ejemplo, al regresar a Propuestas) o al llegar por la navbar a una sección anterior; la sección actual y las posteriores no lo reinician. El mapa real conserva sus controles y se habilita al terminar su entrada.
 
 ## Preguntas frecuentes
 

@@ -7,7 +7,11 @@ const { localidad, direccion, indicaciones, hrefMapa, srcMapa, traslado } = leer
 <section id="ubicacion" aria-labelledby="titulo-ubicacion" tabindex="-1">
   <div class="interior">
     <div class="lectura">
-      <h2 id="titulo-ubicacion" data-punch-elemento data-punch-titulo>Cómo llegar</h2>
+      <div class="titulo">
+        <img class="pin" src="/ubicacion/pin-titulo.png" alt="" width="161" height="227"
+          data-punch-elemento data-punch-pin />
+        <h2 id="titulo-ubicacion" data-punch-elemento data-punch-titulo>Cómo llegar</h2>
+      </div>
       {indicaciones && <p class="indicaciones">{indicaciones.valor}</p>}
     </div>
     {(srcMapa || hrefMapa || direccion || localidad) && (
@@ -67,12 +71,24 @@ const { localidad, direccion, indicaciones, hrefMapa, srcMapa, traslado } = leer
     margin-inline: auto;
   }
   .lectura { grid-area: 2 / 1; container-type: inline-size; }
+  .titulo {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2.2cqi, 18px);
+  }
+  .pin {
+    flex: none;
+    inline-size: auto;
+    block-size: clamp(80px, 34cqi, 210px);
+    filter: drop-shadow(0 3px 4px rgb(56 28 12 / 20%));
+  }
   h2 {
     margin: 0;
-    font-size: 18cqi;
-    line-height: .94;
-    letter-spacing: -.06em;
-    white-space: nowrap;
+    font-size: 20cqi;
+    line-height: .88;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
   .direccion {
     max-inline-size: none;
@@ -157,6 +173,7 @@ const { localidad, direccion, indicaciones, hrefMapa, srcMapa, traslado } = leer
     section { padding: clamp(36px, 9vw, 60px) clamp(20px, 5.65vw, 46px); text-align: center; }
     .interior { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; container-type: inline-size; }
     .lectura, .cartografia, .traslado { grid-area: auto; }
+    .titulo { justify-content: center; }
     .indicaciones { margin-inline: auto; }
     .cartografia { margin-block-start: clamp(25px, 3.1vw, 46px); container-type: normal; }
     .cartografia:has(.direccion) .marco { margin-block-start: 27px; }

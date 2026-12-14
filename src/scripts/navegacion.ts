@@ -1,5 +1,6 @@
 import { crearCortinaNavegacion } from './cortina-navegacion.ts';
 import { finalizarLlegadaNavbar, iniciarLlegadaNavbar } from './llegada-navbar.ts';
+import { reiniciarPunchUbicacion } from './punch-aparicion.ts';
 
 const duracionGiro = 165;
 const duracionCaminataScroll = 245;
@@ -285,6 +286,12 @@ export function conectarNavegacion(cabecera: HTMLElement) {
       evento.preventDefault();
       if (cortina.ocupada) return;
       void cortina.ejecutar(destino, () => {
+        // Al volver a una sección anterior a Ubicación, su aparición se prepara de nuevo.
+        const destinoEl = document.getElementById(destino.hash.slice(1));
+        const ubicacionEl = document.getElementById('ubicacion');
+        if (destinoEl && ubicacionEl && destinoEl !== ubicacionEl && (destinoEl.compareDocumentPosition(ubicacionEl) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          reiniciarPunchUbicacion(ubicacionEl);
+        }
         const objetivo = document.getElementById(destino.hash.slice(1)) ?? document.getElementById('contenido');
         if (location.hash !== destino.hash) history.pushState(null, '', destino.href);
         seguirAncla(destino.hash, veniaDelMenu ? 'quieto' : 'clic');
