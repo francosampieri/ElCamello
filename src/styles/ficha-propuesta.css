@@ -1,15 +1,42 @@
 .ficha-diseno { overflow-x: clip; }
-.ficha-portada { position: relative; isolation: isolate; min-height: 100svh; background: #08100f; color: white; }
+.ficha-portada { position: relative; isolation: isolate; min-height: 100svh; background: #08100f; color: white; --portada-bloque-color: #ff8624; --portada-duracion: 880ms; }
 .ficha-portada-foto { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-portada); }
 .ficha-portada.con-foto::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #080e0dfc 0%, #080e0df5 26%, #080e0fdf 42%, #080e0f80 57%, transparent 76%); }
 .ficha-portada-texto { width: min(51%, 900px); min-height: 100svh; padding: clamp(25px, 2vw, 40px) 0 clamp(45px, 5vh, 70px) clamp(32px, 5vw, 100px); display: flex; flex-direction: column; align-items: flex-start; }
+.portada-revelar { position: relative; }
+.portada-contenido { position: relative; z-index: 0; display: block; }
+.portada-revelar::after { content: ''; position: absolute; z-index: 1; inset: 0; background: var(--portada-bloque-color); transform-origin: left center; pointer-events: none; animation: portada-bloque var(--portada-duracion) cubic-bezier(.65, .05, .36, 1) var(--retraso, 0ms) both; }
+.portada-revelar .portada-contenido,
+.ficha-destacados.portada-revelar > li,
+.ficha-consulta.portada-revelar > .accion-principal > * { animation: portada-aparece var(--portada-duracion) steps(1, end) var(--retraso, 0ms) both; }
+.ficha-consulta.portada-revelar { --portada-bloque-color: #faeacb; }
+.ficha-consulta.portada-revelar::after { display: none; }
+.ficha-consulta.portada-revelar > .accion-principal { position: relative; }
+.ficha-consulta.portada-revelar > .accion-principal::after { content: ''; position: absolute; z-index: 3; inset: 0; background: var(--portada-bloque-color); border-radius: inherit; transform-origin: left center; pointer-events: none; animation: portada-bloque var(--portada-duracion) cubic-bezier(.65, .05, .36, 1) var(--retraso, 0ms) both; }
+@keyframes portada-bloque {
+  0% { transform: scaleX(0); transform-origin: left center; }
+  45% { transform: scaleX(1); transform-origin: left center; }
+  50% { transform: scaleX(1); transform-origin: right center; }
+  100% { transform: scaleX(0); transform-origin: right center; }
+}
+@keyframes portada-aparece {
+  0%, 49.99% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portada-revelar::after,
+  .ficha-consulta.portada-revelar > .accion-principal::after { display: none; }
+  .portada-revelar .portada-contenido,
+  .ficha-destacados.portada-revelar > li,
+  .ficha-consulta.portada-revelar > .accion-principal > * { opacity: 1; animation: none; }
+}
 .ficha-regreso { color: white; text-decoration: none; font: 700 clamp(14px, 1vw, 20px)/1.2 var(--fuente-lectura); display: inline-flex; align-items: center; gap: 13px; min-height: 32px; transform: translate(clamp(-48px, -3.3vw, -16px), -10px); }
 .ficha-regreso:hover { text-decoration: underline; }
 .ficha-regreso svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
 .ficha-intro { width: 100%; margin-block: auto; }
 .ficha-intro h1 { margin: 0; color: white; font: 800 clamp(56px, 5.6vw, 112px)/.88 var(--fuente-titular); letter-spacing: -.065em; transform: translateY(-20px); }
-.ficha-intro h1 span { display: block; }
-.ficha-intro h1 span:first-child { color: #ff8624; }
+.ficha-intro h1 > span { display: block; }
+.ficha-intro h1 > span:first-child { color: #ff8624; }
 .ficha-bajada { max-width: none; margin: .06em 0 0; font: 400 clamp(19px, 1.9vw, 38px)/1.16 var(--fuente-lectura); letter-spacing: -.0175em; transform: translateY(-20px); }
 .ficha-bajada strong { color: #ff8624; }
 .ficha-descripcion { max-width: 39ch; margin: .95em 0 0; color: white; font: 400 clamp(16px, 1.3vw, 26px)/1.35 var(--fuente-lectura); }
@@ -83,7 +110,7 @@
   .ficha-portada:not(.con-foto) .ficha-regreso { position: static; align-self: flex-start; margin-bottom: 28px; }
   .ficha-intro { margin: 0; }
   .ficha-intro h1 { font-size: clamp(40px, 10.7vw, 70px); transform: none; }
-  .ficha-intro h1 span:not(:first-child) { color: #303030; }
+  .ficha-intro h1 > span:not(:first-child) { color: #303030; }
   .ficha-bajada { font-size: clamp(18px, 5vw, 27px); transform: none; }
   .ficha-descripcion { margin-inline: auto; color: #303030; font-size: 16px; }
   .ficha-destacados { margin: 18px auto 0; transform: none; }

@@ -83,7 +83,7 @@ export const propuestas: readonly Propuesta[] = [
       mensajeWhatsApp: borradorWhatsApp('¡Hola! Estoy buscando un lugar para festejar un cumpleaños de adultos. ¿Me cuentan qué opciones hay para un grupo de amigos?'),
       medios: ejemplo([
         'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas',
-        'c16-cumpleanos-palestra',
+        'c16-cumpleanos-palestra', 'c17-galeria-tirolina',
       ], 'Confirmar la selección de la franja de Cumpleaños de adultos con la dueña.'),
     },
   },
@@ -108,6 +108,10 @@ export const propuestas: readonly Propuesta[] = [
       portada: ejemplo('c16-primaria-img-4719', 'Confirmar la foto de portada de Día de campo entre compañeros con la dueña.'),
       medios: ejemplo([
         'c15-parador-juegos', 'c15-propuesta-primaria', 'c16-primaria-tobogan', 'c16-primaria-caminata', 'c16-primaria-cueva',
+        'c17-primaria-tirolina', 'c17-primaria-sendero', 'c17-primaria-cueva-grupo', 'c17-galeria-sandia',
+        'c17-primaria-futbol', 'c17-primaria-metegol', 'c17-primaria-palestra', 'c17-primaria-pool',
+        'c17-primaria-tobogan', 'c17-primaria-voley', 'c17-primaria-pileta-borde', 'c17-primaria-pileta-grupo',
+        'c17-primaria-combi', 'c17-primaria-picnic', 'c17-primaria-grupo-montana', 'c17-galeria-estudiantes-sendero',
       ], 'Confirmar la selección de la franja de Día de campo entre compañeros con la dueña.'),
     },
   },

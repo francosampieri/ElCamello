@@ -16,8 +16,8 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
           {actividadesDelRecorrido.map(({ id, titulo, imagen }, indice) => (
             <figure class="foto-actividad" data-foto-actividad={id} data-activa={indice === 0 || undefined}>
               {imagen ? (
-                <Image class="imagen-actividad" src={imagen.foto} alt={imagen.alt} width={720}
-                  widths={[360, 720, 1080]} sizes="(min-width: 72rem) 600px, (min-width: 40rem) 54vw, 86vw"
+                <Image class="imagen-actividad" src={imagen.foto} alt={imagen.alt} width={790}
+                  widths={[360, 540, 720, 960, 1200, 1440]} sizes="(min-width: 72rem) 56vw, (min-width: 36.9rem) 54vw, 90vw"
                   format="webp" loading="lazy" decoding="async" />
               ) : (
                 <div class="imagen-actividad foto-pendiente" data-foto-pendiente>Foto pendiente</div>
@@ -45,8 +45,8 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
         <header class="titulo-instalaciones">
           <h3 id="titulo-instalaciones">Nuestras <span>instalaciones</span></h3>
         </header>
-        {instalacionesDelRecorrido.map(({ id, foto, alt, foco, titulo }) => (
-          <figure class="estampa" data-foto-instalacion={id} style={`--proporcion-foto: ${foto.width / foto.height}`}>
+        {instalacionesDelRecorrido.map(({ id, foto, alt, foco, titulo, encuadre }) => (
+          <figure class="estampa" data-foto-instalacion={id} data-encuadre={encuadre} style={`--proporcion-foto: ${foto.width / foto.height}`}>
             <div class="base-instalacion" data-base-instalacion>
               <div class="marco-instalacion" data-marco-parallax>
                 <Image src={foto} alt={alt} data-imagen-parallax style={`--foco-foto: ${foco}`} width={720} widths={[360, 720, 1080]}
@@ -232,6 +232,9 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
   .estampa:nth-of-type(1) { --ancho-foto: 54cqi; --posicion-foto: .115; --alto-foto: .678; }
   .estampa:nth-of-type(2) { --ancho-foto: 40cqi; --posicion-foto: .222; --alto-foto: .545; }
   .estampa:nth-of-type(3) { --ancho-foto: 49cqi; --posicion-foto: .07; --alto-foto: .712; }
+  .estampa:nth-of-type(4) { --ancho-foto: 45cqi; --posicion-foto: .17; --alto-foto: .6; }
+  .estampa:nth-of-type(5) { --ancho-foto: 47cqi; --posicion-foto: .075; --alto-foto: .66; }
+  .estampa:nth-of-type(6) { --ancho-foto: 41cqi; --posicion-foto: .21; --alto-foto: .57; }
 
   @container (width > 36.875rem) {
     .instalaciones {
@@ -282,6 +285,9 @@ import { instalacionesDelRecorrido } from '../data/instalaciones-recorrido.ts';
     .estampa:nth-of-type(1) { --ancho-foto: 82cqi; --posicion-foto: .175; --alto-foto: .615; }
     .estampa:nth-of-type(2) { --ancho-foto: 69cqi; --posicion-foto: .273; --alto-foto: .483; }
     .estampa:nth-of-type(3) { --ancho-foto: 85cqi; --posicion-foto: .128; --alto-foto: .65; }
+    .estampa:nth-of-type(4) { --ancho-foto: 76cqi; --posicion-foto: .2; --alto-foto: .56; }
+    .estampa:nth-of-type(5) { --ancho-foto: 81cqi; --posicion-foto: .1; --alto-foto: .64; }
+    .estampa:nth-of-type(6) { --ancho-foto: 71cqi; --posicion-foto: .24; --alto-foto: .5; }
     .estampa figcaption { font-size: clamp(1.5rem, 7.7vw, 2rem); }
   }
 </style>

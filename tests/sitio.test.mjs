@@ -86,7 +86,7 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
       assert.match(detalle, /<h1\b[^>]*aria-label="Tu cumpleaños, a tu manera"/);
       const apertura = detalle.slice(portada, fotos);
       assert.match(apertura, /c15-ficha-cumple-portada/);
-      assert.match(apertura, /<p\b[^>]*>Disfrutá con tu gente con el camping en exclusiva o con un sunset con vistas a la montaña<\/p>/);
+      assert.match(apertura, /<p\b[^>]*>[\s\S]*?Disfrutá con tu gente con el camping en exclusiva o con un sunset con vistas a la montaña[\s\S]*?<\/p>/);
       assert.deepEqual(Array.from(incluidos.matchAll(/<dt\b[^>]*>([^<]*)<\/dt>\s*<dd\b[^>]*>([^<]*)<\/dd>/g), ([, etiqueta, valor]) => [etiqueta, valor]), [
         ['Duración', 'Consultar'], ['Capacidad', 'Consultar'],
       ]);
@@ -94,8 +94,8 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
       assert.match(franja, /data-proporciones-fijas/);
       const serie = franja.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
       const fuentes = Array.from(serie.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), ([, fuente]) => fuente);
-      assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-ficha-cumple-torta|c16-cumpleanos-(?:reunion|mesas|palestra)|predio-atardecer)/)?.[0]), [
-        'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas', 'c16-cumpleanos-palestra',
+      assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-ficha-cumple-torta|c16-cumpleanos-(?:reunion|mesas|palestra)|predio-atardecer|c17-galeria-tirolina)/)?.[0]), [
+        'c15-ficha-cumple-torta', 'c16-cumpleanos-reunion', 'predio-atardecer', 'c16-cumpleanos-mesas', 'c16-cumpleanos-palestra', 'c17-galeria-tirolina',
       ]);
       assert.match(opcionales, /Traslados[\s\S]*Torta de cumpleaños[\s\S]*Decoración[\s\S]*Gastronomía[\s\S]*DJ[\s\S]*Mucho más/);
       assert.match(detalle, /href="\/#propuestas"[^>]*aria-current="true"/);
@@ -105,13 +105,17 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
       const apertura = detalle.slice(portada, fotos);
       const fotoPortada = apertura.match(/<img\b[^>]*class="ficha-portada-foto\b[^>]*>/)?.[0];
       assert.match(fotoPortada ?? '', /c16-primaria-img-4719/);
-      assert.match(apertura, /<p\b[^>]*>Día en la naturaleza para que los chicos compartan fuera del aula\.<\/p>\s*<p\b[^>]*>Recreación a cargo de nuestros coordinadores, juegos y deportes para que pasen un día inolvidable\.<\/p>/);
+      assert.match(apertura, /<p\b[^>]*>[\s\S]*?Día en la naturaleza para que los chicos compartan fuera del aula\.[\s\S]*?<\/p>\s*<p\b[^>]*>[\s\S]*?Recreación a cargo de nuestros coordinadores, juegos y deportes para que pasen un día inolvidable\.[\s\S]*?<\/p>/);
       const franja = detalle.slice(fotos, servicios);
       assert.match(franja, /data-proporciones-fijas/);
       const serie = franja.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
       const fuentes = Array.from(serie.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), ([, fuente]) => fuente);
-      assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-parador-juegos|c15-propuesta-primaria|c16-primaria-(?:tobogan|caminata|cueva))/)?.[0]), [
+      assert.deepEqual(fuentes.map(fuente => fuente.match(/(?:c15-parador-juegos|c15-propuesta-primaria|c16-primaria-(?:tobogan|caminata|cueva)|c17-primaria-[\w-]+|c17-galeria-(?:sandia|estudiantes-sendero))/)?.[0]), [
         'c15-parador-juegos', 'c15-propuesta-primaria', 'c16-primaria-tobogan', 'c16-primaria-caminata', 'c16-primaria-cueva',
+        'c17-primaria-tirolina', 'c17-primaria-sendero', 'c17-primaria-cueva-grupo', 'c17-galeria-sandia',
+        'c17-primaria-futbol', 'c17-primaria-metegol', 'c17-primaria-palestra', 'c17-primaria-pool',
+        'c17-primaria-tobogan', 'c17-primaria-voley', 'c17-primaria-pileta-borde', 'c17-primaria-pileta-grupo',
+        'c17-primaria-combi', 'c17-primaria-picnic', 'c17-primaria-grupo-montana', 'c17-galeria-estudiantes-sendero',
       ]);
     }
     assert.doesNotMatch(detalle, /Datos para organizarte/);
@@ -141,15 +145,15 @@ test('la principal de desarrollo reúne las secciones y enlaza sus tres fichas',
     'caminata', 'palestra', 'pileta', 'tobogan', 'cama-elastica', 'voley', 'futbol', 'pool', 'metegol', 'ping-pong',
   ]);
   assert.deepEqual([...parador.matchAll(/data-foto-instalacion="([^"]+)"/g)].map(([, id]) => id), [
-    'quincho-terraza', 'quincho-mesas', 'habitaciones', 'living',
+    'quincho-terraza', 'quincho-mesas', 'habitaciones', 'living', 'exterior', 'parrillas',
   ]);
-  for (const texto of ['Caminata', 'Palestra', 'Pileta', 'Tobogán acuático', 'Cama elástica', 'Vóley', 'Fútbol', 'Pool', 'Metegol', 'Ping-pong', 'Quincho', 'Habitaciones', 'Living']) {
+  for (const texto of ['Caminata', 'Palestra', 'Pileta', 'Tobogán acuático', 'Cama elástica', 'Vóley', 'Fútbol', 'Pool', 'Metegol', 'Ping-pong', 'Quincho', 'Habitaciones', 'Living', 'Exterior', 'Parrillas']) {
     assert.ok(parador.includes(texto), texto);
   }
   const fotosPendientes = [...parador.matchAll(/<figure\b[^>]*data-foto-actividad="([^"]+)"[^>]*><div\b[^>]*data-foto-pendiente/g)].map(([, id]) => id);
-  assert.deepEqual(fotosPendientes, ['cama-elastica', 'futbol']);
+  assert.deepEqual(fotosPendientes, []);
   const fotos = Array.from(parador.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g), coincidencia => coincidencia[1].replaceAll('&amp;', '&'));
-  assert.equal(fotos.length, 12);
+  assert.equal(fotos.length, 16);
   for (const foto of fotos) assert.equal((await cargar(base, foto)).status, 200, foto);
 
   const propuestas = html.slice(html.indexOf('id="propuestas"'), html.indexOf('id="nosotros"'));
@@ -270,7 +274,7 @@ test('la franja de la principal abre la galería y permite volver a la sección'
   assert.doesNotMatch(html, /<button\b|data-cabecera|<footer\b/);
   const fotos = Array.from(html.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"[^>]*?\balt="([^"]+)"/g))
     .filter(([, src]) => !src.includes('parador-el-camello'));
-  assert.equal(fotos.length, 32, 'La galería de revisión debe ofrecer la selección sin repetir las fotos');
+  assert.equal(fotos.length, 42, 'La galería de revisión debe ofrecer la selección sin repetir las fotos');
   assert.equal(new Set(fotos.map(([, fuente]) => fuente)).size, fotos.length);
   for (const [, src] of fotos) assert.equal((await cargar(base, src.replaceAll('&amp;', '&'))).status, 200, src);
 });

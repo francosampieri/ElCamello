@@ -140,7 +140,10 @@ export function activarRecorridoParador(raiz: HTMLElement) {
         const sizes = `${Math.ceil(ancho * estado.recorte * (movil ? 1.07 : 1.1))}px`;
         if (foto.imagen.sizes !== sizes) foto.imagen.sizes = sizes;
         foto.marco.style.transform = `scale(${estado.escala})`;
-        foto.imagen.style.transform = `translate3d(${estado.desplazamiento}px, 0, 0) scale(${estado.recorte})`;
+        const desplazamiento = foto.figura.dataset.encuadre === 'izquierda'
+          ? ancho * (estado.recorte - 1) / 2
+          : estado.desplazamiento;
+        foto.imagen.style.transform = `translate3d(${desplazamiento}px, 0, 0) scale(${estado.recorte})`;
         foto.figura.style.setProperty('--bajada-rotulo-parallax', `${alto * (estado.escala - 1) / 2}px`);
         foto.figura.style.setProperty('--expansion-marco-x', `${ancho * (estado.escala - 1) / 2}px`);
       }

@@ -23,6 +23,7 @@ function foto(id: string, alternativo: string, origen: string, uso: string): Med
 const originales = '../fotos/Fotos/Instalaciones/';
 const originalesCumpleanos = '../fotos/Fotos/Propuestas/Cumpleaños/';
 const originalesEscolares = '../fotos/Fotos/Propuestas/Escolares/';
+const originalesNuevas = '../fotos/Nuevas/';
 export const medios: readonly Medio[] = [
   foto('predio-atardecer', 'Árboles, guirnaldas y mesas del predio al atardecer', originales + 'Paisaje/DSC_0080.jpg', 'Vista general para El Parador.'),
   foto('pileta-deck', 'Pileta con deck de madera y árboles al pie de la montaña', originales + 'Pileta/7fdbcac0-30c2-4fb6-afee-b97da6ad6dcc.jpg', 'Vista general del sector acuático.'),
@@ -41,6 +42,23 @@ export const medios: readonly Medio[] = [
   foto('c16-primaria-tobogan', 'Una persona baja por el tobogán de agua', originalesEscolares + 'tobogan_cuadrado.png', 'Franja de Día de campo entre compañeros.'),
   foto('c16-primaria-caminata', 'Un grupo camina por un sendero de montaña', originalesEscolares + 'caminata_cuadrada.jpg', 'Franja de Día de campo entre compañeros.'),
   foto('c16-primaria-cueva', 'Un grupo recorre el interior de la cueva', originalesEscolares + 'cueva_cuadrado.png', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-galeria-tirolina', 'Una persona desciende en tirolina entre los árboles', originalesNuevas + 'Actividades/Cama Elastica/569-DSC_1042.jpg', 'Franja de Cumpleaños de adultos.'),
+  foto('c17-galeria-sandia', 'Un hombre corta una sandía en una mesa al aire libre', originalesNuevas + 'Actividades/Familia/420-DSC_0876.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-galeria-estudiantes-sendero', 'Un grupo de estudiantes posa en un sendero de montaña', originalesNuevas + 'Propuestas/Escolares/510-DSC_0971.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-tirolina', 'Una persona con arnés se desliza en tirolina', originalesNuevas + 'Actividades/Cama Elastica/557-DSC_1028.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-sendero', 'Un grupo de estudiantes camina por un sendero de montaña', originalesNuevas + 'Actividades/Caminata/450-DSC_0906.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-cueva-grupo', 'Un grupo de estudiantes recorre el interior de la cueva', originalesNuevas + 'Actividades/Caminata/487-DSC_0945.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-futbol', 'Estudiantes juegan al fútbol en el césped', originalesNuevas + 'Actividades/Futbol/427-DSC_0883.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-metegol', 'Dos estudiantes juegan al metegol', originalesNuevas + 'Actividades/Metegol/264-DSC_0700.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-palestra', 'Una persona escala el muro de la palestra', originalesNuevas + 'Actividades/Palestra/35-DSC_0431.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-pool', 'Una estudiante juega al pool', originalesNuevas + 'Actividades/pool/150-DSC_0581.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-tobogan', 'Un chico baja por el tobogán acuático', originalesNuevas + 'Actividades/Tobogan/293-DSC_0730.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-voley', 'Una jugadora remata en la cancha de vóley', originalesNuevas + 'Actividades/Voley/556-DSC_1027.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-pileta-borde', 'Una persona se sienta al borde de la pileta', originalesNuevas + 'Instalaciones/Pileta/584-DSC_0010.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-pileta-grupo', 'Tres personas saludan desde la pileta', originalesNuevas + 'Instalaciones/Pileta/588-DSC_0014.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-combi', 'Un grupo de estudiantes con mochilas junto a una combi', originalesNuevas + 'Propuestas/Escolares/3-DSC_0373.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-picnic', 'Estudiantes comparten una comida en mesas de picnic', originalesNuevas + 'Propuestas/Escolares/11-DSC_0387.jpg', 'Franja de Día de campo entre compañeros.'),
+  foto('c17-primaria-grupo-montana', 'Un grupo de estudiantes posa en un sendero con montañas', originalesNuevas + 'Actividades/Caminata/444-DSC_0900.jpg', 'Franja de Día de campo entre compañeros.'),
 ];
 
 export function resolverFoto(id: string, fuente: readonly Medio[] = medios) {

@@ -55,6 +55,16 @@ function iconoServicio(texto: string) {
   if (/\bdj\b/i.test(texto)) return 'musica';
   return 'mas';
 }
+const parrafosPortada = esEquipoRevision ? parrafos.slice(0, 1) : parrafos;
+const RITMO_PORTADA = 90;
+const ESPERA_PORTADA = 140;
+const tramoDescripciones = lineasTitulo.length + (partesBajada.length > 0 ? 1 : 0);
+const inicioDestacados = tramoDescripciones + parrafosPortada.length;
+const retrasoTitulo = (indice: number) => `${ESPERA_PORTADA + indice * RITMO_PORTADA}ms`;
+const retrasoBajada = `${ESPERA_PORTADA + lineasTitulo.length * RITMO_PORTADA}ms`;
+const retrasoDescripcion = (indice: number) => `${ESPERA_PORTADA + (tramoDescripciones + indice) * RITMO_PORTADA}ms`;
+const retrasoDestacados = `${ESPERA_PORTADA + inicioDestacados * RITMO_PORTADA}ms`;
+const retrasoConsulta = `${ESPERA_PORTADA + (inicioDestacados + (destacados.length > 0 ? 1 : 0)) * RITMO_PORTADA}ms`;
 ---
 <BaseLayout title={titulo + ' · El Camello'} anchoCompleto fichaPropuesta>
   <article class="ficha-diseno" data-propuesta={id}>
@@ -63,11 +73,11 @@ function iconoServicio(texto: string) {
       <div class="ficha-portada-texto">
         <a class="ficha-regreso" href="/#propuestas" aria-label="Volver a las propuestas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7" /></svg>Volver</a>
         <div class="ficha-intro">
-          <h1 aria-label={titulo}>{lineasTitulo.map(linea => <span aria-hidden="true">{linea}</span>)}</h1>
-          {partesBajada.length > 0 && <p class="ficha-bajada">{partesBajada.slice(0, -1).join(' · ')}{partesBajada.length > 1 && ' · '}<strong>{partesBajada.at(-1)}</strong></p>}
-          {(esEquipoRevision ? parrafos.slice(0, 1) : parrafos).map(parrafo => <p class="ficha-descripcion">{parrafo}</p>)}
-          {destacados.length > 0 && <ul class:list={['ficha-destacados', { 'destacados-equipo': esEquipoRevision }]}>{destacados.map(({ lineas, icono }) => <li><span class="ficha-destacado-icono"><IconoFicha tipo={icono}/></span>{lineas.map((linea, indice) => <>{indice > 0 && <br/>}<span class="ficha-destacado-linea">{linea}</span></>)}</li>)}</ul>}
-          <div class="ficha-consulta"><ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra estiloFicha /></div>
+          <h1 aria-label={titulo}>{lineasTitulo.map((linea, indice) => <span class="portada-revelar" aria-hidden="true" style={`--retraso: ${retrasoTitulo(indice)}`}><span class="portada-contenido">{linea}</span></span>)}</h1>
+          {partesBajada.length > 0 && <p class="ficha-bajada portada-revelar" style={`--retraso: ${retrasoBajada}`}><span class="portada-contenido">{partesBajada.slice(0, -1).join(' · ')}{partesBajada.length > 1 && ' · '}<strong>{partesBajada.at(-1)}</strong></span></p>}
+          {parrafosPortada.map((parrafo, indice) => <p class="ficha-descripcion portada-revelar" style={`--retraso: ${retrasoDescripcion(indice)}`}><span class="portada-contenido">{parrafo}</span></p>)}
+          {destacados.length > 0 && <ul class:list={['ficha-destacados', 'portada-revelar', { 'destacados-equipo': esEquipoRevision }]} style={`--retraso: ${retrasoDestacados}`}>{destacados.map(({ lineas, icono }) => <li><span class="ficha-destacado-icono"><IconoFicha tipo={icono}/></span>{lineas.map((linea, indice) => <>{indice > 0 && <br/>}<span class="ficha-destacado-linea">{linea}</span></>)}</li>)}</ul>}
+          <div class="ficha-consulta portada-revelar" style={`--retraso: ${retrasoConsulta}`}><ConsultaWhatsApp ambito={ambito} etiqueta="Consultar por WhatsApp" conIcono mostrarMuestra estiloFicha /></div>
         </div>
       </div>
     </div>
