@@ -3,15 +3,14 @@ import { finalizarLlegadaNavbar, iniciarLlegadaNavbar } from './llegada-navbar.t
 import { reiniciarPunchUbicacion } from './punch-aparicion.ts';
 
 const duracionGiro = 165;
-const duracionCaminataScroll = 245;
+const duracionCaminataScroll = 500;
 const pausaEntreSaltos = 105;
 const margenDeActivacion = 12;
 type MovimientoCamello = 'quieto' | 'clic' | 'scroll';
 const fotogramasPata = [
   { backgroundPositionX: '0%', offset: 0, easing: 'steps(1, end)' },
-  { backgroundPositionX: '80%', offset: .31, easing: 'steps(1, end)' },
-  { backgroundPositionX: '100%', offset: .65, easing: 'steps(1, end)' },
-  { backgroundPositionX: '100%', offset: 1 },
+  { backgroundPositionX: '40%', offset: .5, easing: 'steps(1, end)' },
+  { backgroundPositionX: '40%', offset: 1 },
 ];
 
 function enlaceDe(destino: EventTarget | null) {
@@ -24,6 +23,12 @@ function conectarCamello(nav: HTMLElement, camello: HTMLElement, dibujo: HTMLEle
   let pose: Animation | undefined;
   let mirando: HTMLAnchorElement | null = null;
   let apuntado: HTMLAnchorElement | null = null;
+  nav.dataset.luzGestionada = '';
+
+  function iluminar(destino?: HTMLElement) {
+    nav.querySelectorAll<HTMLElement>('[data-luz]').forEach(enlace => enlace.removeAttribute('data-luz'));
+    destino?.setAttribute('data-luz', '');
+  }
 
   function soltarPose() {
     pose?.cancel();
@@ -54,10 +59,12 @@ function conectarCamello(nav: HTMLElement, camello: HTMLElement, dibujo: HTMLEle
 
   function posicionar(movimiento: MovimientoCamello = 'quieto') {
     const destino = nav.querySelector<HTMLElement>('[aria-current]') ?? nav.querySelector<HTMLElement>('[data-destino]');
-    if (!nav.clientWidth || !destino) return;
+    if (!nav.clientWidth || !destino) return 0;
     const nuevo = destino.offsetLeft + destino.offsetWidth / 2;
-    if (nuevo === objetivo) return;
-    const anterior = camello.getBoundingClientRect().left - nav.getBoundingClientRect().left - nav.clientLeft;
+    if (nuevo === objetivo) return 0;
+    const rectNav = nav.getBoundingClientRect();
+    const escala = rectNav.width / nav.offsetWidth || 1;
+    const anterior = (camello.getBoundingClientRect().left - rectNav.left) / escala - nav.clientLeft;
     const primera = objetivo === undefined;
     objetivo = nuevo;
     paseo?.cancel();
@@ -66,22 +73,26 @@ function conectarCamello(nav: HTMLElement, camello: HTMLElement, dibujo: HTMLEle
     camello.dataset.listo = '';
     if (movimiento === 'quieto' || primera || reducido.matches || Math.abs(nuevo - anterior) < 1) {
       camello.removeAttribute('data-caminando');
-      return;
+      iluminar(destino);
+      return 0;
     }
 
+    iluminar();
     camello.dataset.hacia = nuevo < anterior ? 'izquierda' : 'derecha';
     camello.dataset.caminando = '';
-    const duration = movimiento === 'scroll' ? duracionCaminataScroll : Math.min(720, 195 + Math.abs(nuevo - anterior) * 1.3);
+    const duration = movimiento === 'scroll' ? duracionCaminataScroll : Math.min(1100, 350 + Math.abs(nuevo - anterior) * 2) / 2;
     const marcha = camello.animate([
       { transform: `translateX(${anterior}px)` },
       { transform: `translateX(${nuevo}px)` },
-    ], { duration, easing: 'cubic-bezier(.3,.12,.38,1)' });
+    ], { duration, easing: movimiento === 'clic' ? 'linear' : 'cubic-bezier(.3,.12,.38,1)' });
     paseo = marcha;
     marcha.onfinish = () => {
       if (paseo !== marcha) return;
       camello.removeAttribute('data-caminando');
+      iluminar(destino);
       reaccionar();
     };
+    return duration;
   }
 
   nav.addEventListener('pointerover', evento => {
@@ -103,6 +114,7 @@ function conectarCamello(nav: HTMLElement, camello: HTMLElement, dibujo: HTMLEle
     if (!reducido.matches) return;
     paseo?.cancel();
     camello.removeAttribute('data-caminando');
+    iluminar(nav.querySelector<HTMLElement>('[aria-current]') ?? undefined);
     soltarPose();
   });
   return posicionar;
@@ -192,6 +204,7 @@ export function conectarNavegacion(cabecera: HTMLElement) {
   let ultimaPosicion = window.scrollY;
   let ultimaMedicion = performance.now();
   let gestoRapidoHasta = 0;
+  let esperandoCortina = false;
 
   function seleccionar(destino: string, entrada = false) {
     if (destino === seleccionado) return;
@@ -207,14 +220,14 @@ export function conectarNavegacion(cabecera: HTMLElement) {
 
   function moverCamello(movimiento: MovimientoCamello) {
     indiceCamello = secciones.findIndex(seccion => seccion.destino === seleccionado);
-    posicionar(movimiento);
+    return posicionar(movimiento);
   }
 
   function seguirAncla(destino: string, movimiento: MovimientoCamello = 'quieto') {
     window.clearTimeout(esperaCamello);
     gestoRapidoHasta = 0;
     seleccionar(destino, movimiento === 'clic');
-    moverCamello(movimiento);
+    return moverCamello(movimiento);
   }
 
   function indiceVisible(posicion: number) {
@@ -237,7 +250,7 @@ export function conectarNavegacion(cabecera: HTMLElement) {
 
   function seguirScroll(instante: number, animar = true) {
     cuadroScroll = 0;
-    if (menu?.hasAttribute('data-abierto')) return;
+    if (menu?.hasAttribute('data-abierto') || esperandoCortina || cortina.ocupada) return;
     const posicion = window.scrollY;
     const distancia = Math.abs(posicion - ultimaPosicion);
     const intervalo = Math.max(instante - ultimaMedicion, 12);
@@ -276,6 +289,10 @@ export function conectarNavegacion(cabecera: HTMLElement) {
     if (menu.open) cerrar();
     const destino = new URL(enlace.href);
     if (destino.origin !== location.origin) return;
+    if (enlace.hasAttribute('data-destino') && (esperandoCortina || cortina.ocupada)) {
+      evento.preventDefault();
+      return;
+    }
     const mismaPagina = destino.pathname === location.pathname && destino.search === location.search;
     const seccionActual = mismaPagina && enlace.hasAttribute('aria-current');
     if (seccionActual && enlace.hasAttribute('data-destino') && !reducido.matches) {
@@ -284,20 +301,28 @@ export function conectarNavegacion(cabecera: HTMLElement) {
     }
     if (enlace.hasAttribute('data-destino') && !seccionActual && !reducido.matches) {
       evento.preventDefault();
-      if (cortina.ocupada) return;
-      void cortina.ejecutar(destino, () => {
-        // Al volver a una sección anterior a Ubicación, su aparición se prepara de nuevo.
-        const destinoEl = document.getElementById(destino.hash.slice(1));
-        const ubicacionEl = document.getElementById('ubicacion');
-        if (destinoEl && ubicacionEl && destinoEl !== ubicacionEl && (destinoEl.compareDocumentPosition(ubicacionEl) & Node.DOCUMENT_POSITION_FOLLOWING)) {
-          reiniciarPunchUbicacion(ubicacionEl);
-        }
-        const objetivo = document.getElementById(destino.hash.slice(1)) ?? document.getElementById('contenido');
-        if (location.hash !== destino.hash) history.pushState(null, '', destino.href);
-        seguirAncla(destino.hash, veniaDelMenu ? 'quieto' : 'clic');
-        objetivo?.scrollIntoView({ behavior: 'instant' });
-        objetivo?.focus({ preventScroll: true });
-      });
+      const enlacesEscritorio = Array.from(nav?.querySelectorAll<HTMLAnchorElement>('a[data-destino]') ?? []);
+      const indiceActual = enlacesEscritorio.findIndex(item => item.hasAttribute('aria-current'));
+      const indiceDestino = enlacesEscritorio.findIndex(item => item.dataset.destino === enlace.dataset.destino);
+      const casillas = Math.abs(indiceDestino - indiceActual);
+      const inicioBarrido = [0, .05, .15, .25, .32, .4][casillas] ?? .4;
+      esperandoCortina = true;
+      const duracion = seguirAncla(enlace.dataset.destino ?? destino.hash, veniaDelMenu ? 'quieto' : 'clic');
+      window.setTimeout(() => {
+        esperandoCortina = false;
+        void cortina.ejecutar(destino, () => {
+          // Al volver a una sección anterior a Ubicación, su aparición se prepara de nuevo.
+          const destinoEl = document.getElementById(destino.hash.slice(1));
+          const ubicacionEl = document.getElementById('ubicacion');
+          if (destinoEl && ubicacionEl && destinoEl !== ubicacionEl && (destinoEl.compareDocumentPosition(ubicacionEl) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+            reiniciarPunchUbicacion(ubicacionEl);
+          }
+          const objetivo = document.getElementById(destino.hash.slice(1)) ?? document.getElementById('contenido');
+          if (location.hash !== destino.hash) history.pushState(null, '', destino.href);
+          objetivo?.scrollIntoView({ behavior: 'instant' });
+          objetivo?.focus({ preventScroll: true });
+        });
+      }, duracion * inicioBarrido);
       return;
     }
     if (!mismaPagina) return;

@@ -2,6 +2,14 @@
 
 **Abierto el 29 de noviembre de 2026 en `feature/change_17`.** La rama parte del cierre de [C-16](../archive/2026-11-29-revision-de-contenido/registro.md), con los textos y fotos de revisión ya disponibles en el sitio local. Las decisiones de diseño se trabajan por secciones y se registran después de revisarlas con Franco.
 
+## Navbar de arcilla crema
+
+Franco eligió la barra crema para la navegación de escritorio tras compararla con la marrón y la anterior. Se integra con el camello de tela y textos uniformes, luz cálida en la sección activa y en hover o foco; conserva la navegación y el menú móvil. La tira del camello se separó en fotogramas individuales para evitar restos de los vecinos al levantar una pata. Se retiran el comparador y las variantes descartadas.
+
+Tras comparar alternativas, Franco eligió que el camello empiece a caminar al hacer clic y la cortina cubra también la navbar. El inicio del barrido depende de la distancia: 5 %, 15 %, 25 %, 32 % y 40 % del trayecto para una a cinco casillas. La caminata por clic va al doble de velocidad que la primera prueba. El contenido visible en el destino sigue omitiendo sus animaciones de aparición.
+
+Franco cerró el diseño desktop: más espacio en los extremos de la barra; luz activa más intensa con borde suavizado, que se apaga al partir el camello y enciende al llegar; hover con la iluminación sutil anterior. Se retira el preview de luces.
+
 ## Alcance acordado
 
 - Revisar cómo se encadenan las secciones de la principal mediante el espaciado, los fondos y las transiciones. Ajustar la jerarquía tipográfica, los encuadres y el ritmo donde haga falta, sobre la [identidad visual acordada](../../../knowledge-base/11_identidad_visual.md).

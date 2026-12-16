@@ -1,6 +1,7 @@
 ---
 import logo from '../assets/marcas/parador-el-camello.webp';
-import sprite from '../assets/marcas/camello-navegacion.webp';
+import sprite from '../assets/marcas/camello-arcilla.webp';
+import barraCrema from '../assets/marcas/barra-crema.webp';
 import WhatsApp from '../assets/marcas/whatsapp.svg';
 import type { EnlaceNavegacion } from '../data/navegacion.ts';
 import { resolverWhatsApp } from '../data/whatsapp.ts';
@@ -26,7 +27,7 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
       <img src={logo.src} width="48" height="48" alt="" />
     </a>
 
-    <nav class="navegacion-escritorio" aria-label="Principal" data-navegacion-escritorio>
+    <nav class="navegacion-escritorio" aria-label="Principal" data-navegacion-escritorio style={`--barra-crema: url('${barraCrema.src}')`}>
       <span class="camello" data-camello aria-hidden="true">
         <span class="sprite" data-camello-dibujo style={`--sprite: url('${sprite.src}')`}></span>
       </span>
@@ -97,13 +98,13 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     position: relative;
     display: flex;
     justify-self: center;
-    align-items: stretch;
+    align-items: center;
     gap: 2px;
-    padding: 4px 5px;
-    border: 1px solid color-mix(in srgb, var(--tinta) 20%, transparent);
-    border-radius: 999px;
-    background-color: var(--superficie);
-    box-shadow: 0 4px 14px rgb(37 39 22 / 13%);
+    padding: 4px 16px;
+    border: 1px solid transparent;
+    background: var(--barra-crema) center / 100% 100% no-repeat;
+    filter: drop-shadow(0 6px 7px rgb(49 24 13 / 25%));
+    transform-origin: center top;
     white-space: nowrap;
   }
   .enlace, .whatsapp, summary {
@@ -118,30 +119,35 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
     position: relative;
     isolation: isolate;
     padding-inline: clamp(7px, 1.05vw, 12px);
-    border-radius: 999px;
+    color: #71351f;
     font: 700 clamp(12px, 1.43vw, 14px)/1.2 var(--fuente-lectura);
-    transition: color 180ms ease;
+    text-shadow: 0 1px 0 rgb(255 210 166 / 25%);
+    transition: color 180ms ease, text-shadow 180ms ease;
   }
   .navegacion-escritorio .enlace::before {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    background: #f3dcba;
+    inset: 12% -10%;
+    background: radial-gradient(ellipse, rgb(255 207 145 / 78%) 0%, rgb(255 195 119 / 42%) 36%, transparent 75%);
     opacity: 0;
-    transform: scale(.86,.76);
-    transition: opacity 180ms ease, transform 220ms ease;
+    transition: opacity 180ms ease;
   }
-  .navegacion-escritorio .enlace:is(:hover, :focus-visible, [aria-current]) { color: #782a0d; }
-  .navegacion-escritorio .enlace:is(:hover, :focus-visible, [aria-current])::before { opacity: 1; transform: none; }
-  .navegacion-escritorio .enlace[aria-current]::before { background: #ead0ac; }
-  .navegacion-escritorio .enlace[data-entrada-pill]::before { animation: entrada-navegacion 340ms cubic-bezier(.2,.72,.29,1) both; }
-  @keyframes entrada-navegacion {
-    0% { opacity: .25; transform: scale(.75,.62); }
-    64% { opacity: 1; transform: scale(1.035,1.06); }
-    100% { opacity: 1; transform: none; }
+  .navegacion-escritorio .enlace:is(:hover, :focus-visible, [aria-current]) { color: #82451f; text-shadow: 0 1px 1px rgb(255 219 156 / 45%); }
+  .navegacion-escritorio .enlace:is(:hover, :focus-visible)::before { opacity: 1; }
+  .navegacion-escritorio .enlace::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 8% -8%;
+    background: radial-gradient(ellipse, #fff2c5 0%, #ffe2a5 38%, rgb(255 214 142 / 76%) 57%, transparent 78%);
+    filter: blur(2px);
+    opacity: 0;
+    transition: opacity 220ms ease;
   }
+  .navegacion-escritorio .enlace[data-luz]::after,
+  .navegacion-escritorio:not([data-luz-gestionada]) .enlace[aria-current]::after { opacity: 1; }
+  .navegacion-escritorio .enlace:focus-visible { outline: 2px solid #71351f; outline-offset: -4px; border-radius: 8px; }
   .camello {
     position: absolute;
     bottom: calc(100% - 4px);
@@ -153,18 +159,18 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
   .camello[data-listo] { visibility: visible; }
   .sprite {
     display: block;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 390 / 326;
     translate: -50%;
     background: var(--sprite) 0% 0 / 600% 100% no-repeat;
     filter: drop-shadow(0 1px 2px rgb(37 39 22 / 30%));
     transition: scale 165ms cubic-bezier(.23,.65,.3,1);
   }
   [data-hacia='izquierda'] .sprite { scale: -1 1; }
-  [data-caminando] .sprite { animation: pasos-camello 290ms steps(1, end) infinite; transition: none; }
+  [data-caminando] .sprite { animation: pasos-camello 300ms steps(1, end) infinite; transition: none; }
   @keyframes pasos-camello {
-    0%, 100% { background-position-x: 20%; }
-    25%, 75% { background-position-x: 40%; }
-    50% { background-position-x: 60%; }
+    0%, 50%, 100% { background-position-x: 0%; }
+    25% { background-position-x: 20%; }
+    75% { background-position-x: 60%; }
   }
   .whatsapp {
     gap: 8px;
@@ -211,18 +217,17 @@ const Accion = hrefWhatsApp ? 'a' : 'button';
       position: fixed;
       top: 34px;
       left: 50%;
-      background-image: none;
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(-50%, 0, 0) scale(1.2);
       pointer-events: auto;
       transition: transform 650ms cubic-bezier(.22,.68,.3,1), opacity 500ms ease;
     }
     .cabecera[data-navegacion-flotante][data-escondida] .navegacion-escritorio {
-      transform: translate3d(-50%, calc(-100% - 5rem), 0);
+      transform: translate3d(-50%, calc(-100% - 5rem), 0) scale(1.2);
       opacity: 0;
       pointer-events: none;
     }
     .cabecera[data-navegacion-flotante]:has(:focus-visible) .navegacion-escritorio {
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(-50%, 0, 0) scale(1.2);
       opacity: 1;
       pointer-events: auto;
     }

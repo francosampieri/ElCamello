@@ -37,6 +37,10 @@ Las fuentes están en [`public/fuentes`](../public/fuentes/) en WOFF2 con sus li
 
 Franco aprobó la transición de Instalaciones como referencia para el resto de la página: transformaciones continuas, guiadas por el avance del scroll y reversibles al subir. Este principio orienta la revisión de cada sección; su composición, amplitud y ritmo se deciden de forma interactiva. Se debe conservar el control del visitante, la lectura y la alternativa de movimiento reducido.
 
+La navegación de escritorio usa la barra de arcilla crema elegida por Franco y el camello de tela animado. Los textos comparten estilo y una luz cálida señala la sección actual y la opción bajo el cursor o el foco. El camello levanta una pata al apuntar a otra sección y empieza a caminar al hacer clic; la cortina entra antes en los trayectos cortos y cubre también la navbar. El menú móvil conserva su estructura.
+
+La barra desktop deja aire en sus extremos. La sección actual tiene un brillo cálido más intenso y ligeramente difuminado, que se apaga al partir el camello y se enciende al llegar; el hover conserva una luz más sutil.
+
 ## Decisiones pendientes
 
 - **Composición y controles.** Definir tamaños de imagen, tratamiento de botones, enlaces y menú, y jerarquía de texto cuando se revise cada sección.
